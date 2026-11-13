@@ -1,0 +1,173 @@
+2026-11-14 02:12:14,923	INFO worker.py:2007 -- Started a local Ray instance.
+/mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/ray/_private/worker.py:2046: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+Resident esmfold2-fast pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3788533)[0m {"timestamp": "2026-11-14T02:12:39+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: transformer_engine is not installed; falling back to pure-PyTorch LayerNorm+Linear / LayerNorm+MLP. Outputs will differ numerically — measured on the unnormalized residual stream (before the final LayerNorm), ~O(10) max-diff in fp32 and ~O(100) in bf16; after the final LayerNorm these shrink to a few ULP and perplexity stays within rounding noise. Install with `pip install transformer-engine[pytorch]` to enable fused fp32-reduction LayerNorm."}
+[36m(_ResourceOwner pid=3788533)[0m {"timestamp": "2026-11-14T02:12:39+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: neither xformers nor flash-attn is installed; falling back to PyTorch ``F.scaled_dot_product_attention``. The attention reduction order in bf16 differs from a fused kernel by ~1 bf16 ULP per attention block; compounded across the 80-block stack this reaches ~O(100) max-diff on the unnormalized residual stream. Install xformers (preferred) with `pip install xformers` for a fused attention kernel."}
+[36m(_ResourceOwner pid=3788533)[0m {"timestamp": "2026-11-14T02:12:39+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: flash-attn rotary kernel not installed; falling back to pure-PyTorch RoPE. For faster GPU inference run `pip install flash-attn`."}
+[36m(_ResourceOwner pid=3788533)[0m {"timestamp": "2026-11-14T02:12:39+08:00", "source": "esmfold2_native_stderr", "line": "`torch_dtype` is deprecated! Use `dtype` instead!"}
+[36m(pid=gcs_server)[0m [2026-11-14 02:12:42,500 E 3787170 3787170] (gcs_server) gcs_server.cc:303: Failed to establish connection to the event+metrics exporter agent. Events and metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[33m(raylet)[0m [2026-11-14 02:12:44,867 E 3787404 3787404] (raylet) main.cc:1032: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(pid=3787500)[0m [2026-11-14 02:12:46,548 E 3787500 3787896] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[2026-11-14 02:12:46,630 E 3786780 3787495] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3788533)[0m {"timestamp": "2026-11-14T02:12:49+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]"}
+[36m(_ResourceOwner pid=3788533)[0m {"timestamp": "2026-11-14T02:12:52+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  17%|█▋        | 1/6 [00:02<00:11,  2.38s/it]"}
+[36m(_ResourceOwner pid=3788533)[0m [2026-11-14 02:12:49,703 E 3788533 3788580] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14[32m [repeated 15x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(_ResourceOwner pid=3788533)[0m {"timestamp": "2026-11-14T02:12:54+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  33%|███▎      | 2/6 [00:04<00:09,  2.43s/it]"}
+[36m(_ResourceOwner pid=3788533)[0m {"timestamp": "2026-11-14T02:12:57+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  50%|█████     | 3/6 [00:07<00:07,  2.40s/it]"}
+[36m(_ResourceOwner pid=3788533)[0m {"timestamp": "2026-11-14T02:12:59+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  67%|██████▋   | 4/6 [00:09<00:05,  2.53s/it]"}
+[36m(_ResourceOwner pid=3788533)[0m {"timestamp": "2026-11-14T02:13:00+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  83%|████████▎ | 5/6 [00:12<00:02,  2.51s/it]"}
+[36m(_ResourceOwner pid=3788533)[0m {"timestamp": "2026-11-14T02:13:00+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  1.80s/it]"}
+[36m(_ResourceOwner pid=3788533)[0m {"timestamp": "2026-11-14T02:13:00+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  2.14s/it]"}
+{"timestamp": "2026-11-14T02:13:15+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.157875, "status": "complete"}
+[pdz-peptide-dock] round 1 proposal 1/2 (esmfold2-fast, predicted, passing=1)
+{"timestamp": "2026-11-14T02:13:15+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.144877, "status": "complete"}
+[pdz-peptide-dock] round 1 proposal 2/2 (esmfold2-fast, cache, passing=1)
+[pdz-peptide-dock] round_1: selected 1, optimized 0, continuing 1
+Resident esmfold2-fast pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3789543)[0m {"timestamp": "2026-11-14T02:13:45+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: transformer_engine is not installed; falling back to pure-PyTorch LayerNorm+Linear / LayerNorm+MLP. Outputs will differ numerically — measured on the unnormalized residual stream (before the final LayerNorm), ~O(10) max-diff in fp32 and ~O(100) in bf16; after the final LayerNorm these shrink to a few ULP and perplexity stays within rounding noise. Install with `pip install transformer-engine[pytorch]` to enable fused fp32-reduction LayerNorm."}
+[36m(_ResourceOwner pid=3789543)[0m {"timestamp": "2026-11-14T02:13:45+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: neither xformers nor flash-attn is installed; falling back to PyTorch ``F.scaled_dot_product_attention``. The attention reduction order in bf16 differs from a fused kernel by ~1 bf16 ULP per attention block; compounded across the 80-block stack this reaches ~O(100) max-diff on the unnormalized residual stream. Install xformers (preferred) with `pip install xformers` for a fused attention kernel."}
+[36m(_ResourceOwner pid=3789543)[0m {"timestamp": "2026-11-14T02:13:45+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: flash-attn rotary kernel not installed; falling back to pure-PyTorch RoPE. For faster GPU inference run `pip install flash-attn`."}
+[36m(_ResourceOwner pid=3789543)[0m {"timestamp": "2026-11-14T02:13:45+08:00", "source": "esmfold2_native_stderr", "line": "`torch_dtype` is deprecated! Use `dtype` instead!"}
+[36m(_ResourceOwner pid=3789543)[0m [2026-11-14 02:13:53,948 E 3789543 3789632] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3789543)[0m {"timestamp": "2026-11-14T02:13:54+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]"}
+[36m(_ResourceOwner pid=3789543)[0m {"timestamp": "2026-11-14T02:13:57+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  17%|█▋        | 1/6 [00:02<00:11,  2.38s/it]"}
+[36m(_ResourceOwner pid=3789543)[0m {"timestamp": "2026-11-14T02:13:59+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  33%|███▎      | 2/6 [00:04<00:09,  2.43s/it]"}
+[36m(_ResourceOwner pid=3789543)[0m {"timestamp": "2026-11-14T02:14:02+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  50%|█████     | 3/6 [00:07<00:07,  2.40s/it]"}
+[36m(_ResourceOwner pid=3789543)[0m {"timestamp": "2026-11-14T02:14:04+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  67%|██████▋   | 4/6 [00:09<00:04,  2.42s/it]"}
+[36m(_ResourceOwner pid=3789543)[0m {"timestamp": "2026-11-14T02:14:05+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  83%|████████▎ | 5/6 [00:12<00:02,  2.42s/it]"}
+[36m(_ResourceOwner pid=3789543)[0m {"timestamp": "2026-11-14T02:14:05+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  1.74s/it]"}
+[36m(_ResourceOwner pid=3789543)[0m {"timestamp": "2026-11-14T02:14:05+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  2.08s/it]"}
+{"timestamp": "2026-11-14T02:14:19+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.123623, "status": "complete"}
+[larp1-rna-dock] round 1 proposal 1/2 (esmfold2-fast, predicted, passing=0)
+{"timestamp": "2026-11-14T02:14:19+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.122154, "status": "complete"}
+[larp1-rna-dock] round 1 proposal 2/2 (esmfold2-fast, cache, passing=0)
+[larp1-rna-dock] round_1: selected 0, optimized 0, continuing 0
+Resident boltz2 pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3790441)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3790441)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3790441)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+[36m(_ResourceOwner pid=3790441)[0m [2026-11-14 02:14:57,051 E 3790441 3790528] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3790441)[0m Seed set to 20261113
+[36m(_ResourceOwner pid=3790441)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+[36m(_ResourceOwner pid=3790441)[0m   warnings.warn(
+{"timestamp": "2026-11-14T02:15:29+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.237424, "status": "complete"}
+[kras-hopping] round 1 proposal 1/2 (boltz2, predicted, passing=1)
+{"timestamp": "2026-11-14T02:15:30+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.234013, "status": "complete"}
+[kras-hopping] round 1 proposal 2/2 (boltz2, cache, passing=1)
+[kras-hopping] round_1: selected 1, optimized 0, continuing 1
+Resident boltz2 pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3791398)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3791398)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3791398)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+[36m(_ResourceOwner pid=3791398)[0m [2026-11-14 02:16:03,698 E 3791398 3791487] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3791398)[0m Seed set to 20261113
+[36m(_ResourceOwner pid=3791398)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+[36m(_ResourceOwner pid=3791398)[0m   warnings.warn(
+[36m(_ResourceOwner pid=3791398)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3791398)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+{"timestamp": "2026-11-14T02:16:33+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.240937, "status": "complete"}
+[36m(_ResourceOwner pid=3791398)[0m /home/megagatlingpea/workdir/partidesign-inference/community_models/boltz/source/src/boltz/data/feature/featurizerv2.py:1623: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+[36m(_ResourceOwner pid=3791398)[0m   deletion = np.pi / 2 * np.arctan(deletion / 3)
+[36m(_ResourceOwner pid=3791398)[0m Seed set to 20261113
+[kras-growth] round 1 proposal 1/2 (boltz2, predicted, passing=1)
+{"timestamp": "2026-11-14T02:16:46+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.234179, "status": "complete"}
+[kras-growth] round 1 proposal 2/2 (boltz2, predicted, passing=1)
+[kras-growth] round_1: selected 2, optimized 0, continuing 2
+Resident boltz2 pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3792635)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3792635)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3792635)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+[36m(_ResourceOwner pid=3792635)[0m [2026-11-14 02:17:20,057 E 3792635 3792723] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3792635)[0m Seed set to 20261113
+[36m(_ResourceOwner pid=3792635)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+[36m(_ResourceOwner pid=3792635)[0m   warnings.warn(
+{"timestamp": "2026-11-14T02:17:49+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.239979, "status": "complete"}
+[kras-two-sites] round 1 proposal 1/2 (boltz2, predicted, passing=1)
+{"timestamp": "2026-11-14T02:17:50+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.239287, "status": "complete"}
+[kras-two-sites] round 1 proposal 2/2 (boltz2, cache, passing=1)
+[kras-two-sites] round_1: selected 1, optimized 0, continuing 1
+Resident esmfold2-standard pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3793444)[0m {"timestamp": "2026-11-14T02:18:14+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: transformer_engine is not installed; falling back to pure-PyTorch LayerNorm+Linear / LayerNorm+MLP. Outputs will differ numerically — measured on the unnormalized residual stream (before the final LayerNorm), ~O(10) max-diff in fp32 and ~O(100) in bf16; after the final LayerNorm these shrink to a few ULP and perplexity stays within rounding noise. Install with `pip install transformer-engine[pytorch]` to enable fused fp32-reduction LayerNorm."}
+[36m(_ResourceOwner pid=3793444)[0m {"timestamp": "2026-11-14T02:18:14+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: neither xformers nor flash-attn is installed; falling back to PyTorch ``F.scaled_dot_product_attention``. The attention reduction order in bf16 differs from a fused kernel by ~1 bf16 ULP per attention block; compounded across the 80-block stack this reaches ~O(100) max-diff on the unnormalized residual stream. Install xformers (preferred) with `pip install xformers` for a fused attention kernel."}
+[36m(_ResourceOwner pid=3793444)[0m {"timestamp": "2026-11-14T02:18:14+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: flash-attn rotary kernel not installed; falling back to pure-PyTorch RoPE. For faster GPU inference run `pip install flash-attn`."}
+[36m(_ResourceOwner pid=3793444)[0m {"timestamp": "2026-11-14T02:18:14+08:00", "source": "esmfold2_native_stderr", "line": "`torch_dtype` is deprecated! Use `dtype` instead!"}
+[36m(_ResourceOwner pid=3793444)[0m [2026-11-14 02:18:23,691 E 3793444 3793533] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3793444)[0m {"timestamp": "2026-11-14T02:18:24+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]"}
+[36m(_ResourceOwner pid=3793444)[0m {"timestamp": "2026-11-14T02:18:26+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  17%|█▋        | 1/6 [00:02<00:11,  2.39s/it]"}
+[36m(_ResourceOwner pid=3793444)[0m {"timestamp": "2026-11-14T02:18:29+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  33%|███▎      | 2/6 [00:04<00:09,  2.44s/it]"}
+[36m(_ResourceOwner pid=3793444)[0m {"timestamp": "2026-11-14T02:18:31+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  50%|█████     | 3/6 [00:07<00:07,  2.41s/it]"}
+[36m(_ResourceOwner pid=3793444)[0m {"timestamp": "2026-11-14T02:18:33+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  67%|██████▋   | 4/6 [00:09<00:04,  2.43s/it]"}
+[36m(_ResourceOwner pid=3793444)[0m {"timestamp": "2026-11-14T02:18:34+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  83%|████████▎ | 5/6 [00:12<00:02,  2.42s/it]"}
+[36m(_ResourceOwner pid=3793444)[0m {"timestamp": "2026-11-14T02:18:34+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  1.75s/it]"}
+[36m(_ResourceOwner pid=3793444)[0m {"timestamp": "2026-11-14T02:18:34+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  2.09s/it]"}
+{"timestamp": "2026-11-14T02:18:52+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.148622, "status": "complete"}
+[pdz-peptide-dock] final proposal 1/1 (esmfold2-standard, predicted, passing=1)
+[pdz-peptide-dock] final: selected 1, optimized 0, continuing 1
+Resident boltz2 pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3794659)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+[36m(_ResourceOwner pid=3794659)[0m [2026-11-14 02:19:30,442 E 3794659 3794745] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3794659)[0m Seed set to 20261113
+{"timestamp": "2026-11-14T02:19:56+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.237739, "status": "complete"}
+[kras-hopping] final proposal 1/1 (boltz2, cache, passing=1)
+[kras-hopping] final: selected 1, optimized 0, continuing 1
+Resident boltz2 pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3795536)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3795536)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3795536)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+[36m(_ResourceOwner pid=3795536)[0m [2026-11-14 02:20:29,885 E 3795536 3795580] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3795536)[0m Seed set to 20261113
+[36m(_ResourceOwner pid=3795536)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+[36m(_ResourceOwner pid=3795536)[0m   warnings.warn(
+[36m(_ResourceOwner pid=3795536)[0m /home/megagatlingpea/workdir/partidesign-inference/community_models/boltz/source/src/boltz/data/feature/featurizerv2.py:1623: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+[36m(_ResourceOwner pid=3795536)[0m   deletion = np.pi / 2 * np.arctan(deletion / 3)
+[36m(_ResourceOwner pid=3795536)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+[36m(_ResourceOwner pid=3795536)[0m Seed set to 20261113
+[36m(_ResourceOwner pid=3795536)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3795536)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3795536)[0m Seed set to 20261113
+{"timestamp": "2026-11-14T02:21:46+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.241406, "status": "complete"}
+[kras-growth] final proposal 1/2 (boltz2, predicted, passing=1)
+[36m(_ResourceOwner pid=3795536)[0m Seed set to 20261113
+{"timestamp": "2026-11-14T02:22:12+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.237857, "status": "complete"}
+[kras-growth] final proposal 2/2 (boltz2, predicted, passing=1)
+[kras-growth] final: selected 2, optimized 0, continuing 2
+Resident boltz2 pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3797551)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3797551)[0m Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+[36m(_ResourceOwner pid=3797551)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+[36m(_ResourceOwner pid=3797551)[0m [2026-11-14 02:22:46,043 E 3797551 3797639] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3797551)[0m Seed set to 20261113
+[36m(_ResourceOwner pid=3797551)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/cuequivariance_ops_torch/triangle_attention.py:199: UserWarning: Non-SM100f kernel expects bias to be float32 so it's going to be cast to torch.float32. Check if you can change your code for maximum performance.
+[36m(_ResourceOwner pid=3797551)[0m   warnings.warn(
+[36m(_ResourceOwner pid=3797551)[0m /home/megagatlingpea/workdir/partidesign-inference/community_models/boltz/source/src/boltz/data/feature/featurizerv2.py:1623: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+[36m(_ResourceOwner pid=3797551)[0m   deletion = np.pi / 2 * np.arctan(deletion / 3)
+[36m(_ResourceOwner pid=3797551)[0m /mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.0.post0, which is newer than your current Lightning version: v2.5.0
+[36m(_ResourceOwner pid=3797551)[0m Seed set to 20261113
+{"timestamp": "2026-11-14T02:24:00+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.236218, "status": "complete"}
+[kras-two-sites] final proposal 1/1 (boltz2, predicted, passing=1)
+[kras-two-sites] final: selected 1, optimized 0, continuing 1
+Pipeline complete: /home/megagatlingpea/test_release/wiki-20261113/runs/pipeline-curated-five-release
+	Command being timed: "/mnt/software/miniforge3/envs/partidesign/bin/python -m partidesign pipeline /home/megagatlingpea/test_release/wiki-20261113/pipeline-curated-five-inputs/tasks.yaml --config /home/megagatlingpea/test_release/wiki-20261113/pipeline-curated-five-inputs/workflow.yaml --model-dir /home/megagatlingpea/workdir/partidesign-inference --seed 20261113 --batch-size 8 --num-workers 4 --worker-gpus 1 --msa off --from-run /home/megagatlingpea/test_release/wiki-20261113/pipeline-curated-five-inputs/from-run --out /home/megagatlingpea/test_release/wiki-20261113/runs/pipeline-curated-five-release --keep-cache"
+	User time (seconds): 78.17
+	System time (seconds): 26.29
+	Percent of CPU this job got: 14%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 12:01.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1260936
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1378488
+	Voluntary context switches: 748622
+	Involuntary context switches: 2332
+	Swaps: 0
+	File system inputs: 416
+	File system outputs: 7176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

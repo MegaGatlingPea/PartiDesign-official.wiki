@@ -1,0 +1,19 @@
+{
+  "runtime_commit": "02d49dfe070b53d9b4a56f630659998db4c2f1fd",
+  "runtime_tree": "3b729df702c0ddeb9847851e10ba4bfa51408e15",
+  "public_base": "38d3adc21e6e3d6ba63af58d2d0e253705d2dd3d",
+  "base_tree": "1783c25518853615542dba7bee19715da9f15c3d",
+  "patch_sha256": "d0d7a0483b02e954f3253939dd7a6aecf0ffdf305e2eb85dda228c33413c0a6b",
+  "patch_files": [
+    "src/design/rewards/af3_worker.py",
+    "src/pipeline/state.py",
+    "src/validate/esmfold2.py",
+    "src/validate/ligands.py",
+    "tests/chemistry/test_ligand_uid_restore.py",
+    "tests/esmfold2/test_named_ccd_design.py",
+    "tests/pipeline/test_named_ccd_restore.py"
+  ],
+  "clean_apply_tree": "3b729df702c0ddeb9847851e10ba4bfa51408e15",
+  "runtime_status": "",
+  "official_status": ""
+}

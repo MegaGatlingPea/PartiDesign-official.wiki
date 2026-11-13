@@ -1,0 +1,30 @@
+2026-11-13 23:06:32,869 INFO FM execution policy: {'requested_backend': 'auto', 'requested_compile': 'auto', 'resolved_backend': 'native', 'resolved_compile': False, 'reason': "BioIR startup unavailable: ModuleNotFoundError: No module named 'cutlass'", 'fm_samples': 38}
+2026-11-13 23:06:32,869 INFO FM execution policy startup completed in 0.033s
+2026-11-13 23:06:32,870 INFO runtime validation/preflight completed in 8.287s
+2026-11-13 23:06:32,870 INFO checkpoint context constraint preflight completed in 0.494s
+2026-11-13 23:06:32,870 INFO output leaf initialization completed in 0.150s
+2026-11-13 23:06:32,873 INFO checkpoint context_constraint_mode resolved auto -> flex
+2026-11-13 23:06:32,873 INFO global seed=20261113
+2026-11-13 23:06:32,873 INFO starting 2 expanded requests for task protein-motif
+2026-11-13 23:06:33,613 INFO checkpoint source=/home/megagatlingpea/workdir/partidesign-inference/ckpts/partidesign.ckpt branch=omni route=auto reason=mixed task preferences ligand,nuc,omni,pep,prot; one submission uses omni
+2026-11-13 23:06:33,613 INFO checkpoint model load completed in 0.740s
+2026-11-13 23:06:33,614 INFO model routing preference=omni reason=coordinate motif on a designed protein; submission member=omni
+2026-11-13 23:06:33,615 INFO FM inference optimization: {'sdpa': True, 'pair_bias': True, 'pair_condition': True, 'solver': True, 'float_one_hot': True, 'requested': 'auto', 'selected': 'fast', 'compiled': False, 'device': 'cpu', 'reason': 'native optimized operations enabled by configuration'}
+2026-11-13 23:06:33,615 INFO FM optimization configuration completed in 0.001s
+2026-11-13 23:06:33,615 INFO FM compile wrapper setup completed in 0.000s
+2026-11-13 23:06:33,616 INFO checkpoint load and compile wrapper setup completed in 0.742s
+2026-11-13 23:06:33,634 INFO predict data loader and trainer initialization completed in 0.761s
+2026-11-13 23:06:34,556 INFO predict progress: 0/5 rank-local batches
+2026-11-13 23:06:34 INFO Torch RNG seed rank=0/1: 20261113
+2026-11-13 23:07:06,544 INFO predict progress: 1/5 rank-local batches
+2026-11-13 23:07:25,883 INFO predict progress: 2/5 rank-local batches
+2026-11-13 23:07:44,216 INFO predict progress: 3/5 rank-local batches
+2026-11-13 23:08:00,534 INFO predict progress: 4/5 rank-local batches
+2026-11-13 23:08:16,246 INFO predict progress: 5/5 rank-local batches
+2026-11-13 23:08:17,810 INFO first predict batch (compile warmup + sampling) 24.006s
+2026-11-13 23:08:17,811 INFO steady predict batches n=4 median=17.316s range=[15.525, 19.328]s
+2026-11-13 23:08:17,830 INFO postprocess payload preparation completed in 0.018s candidates=6
+2026-11-13 23:08:37,179 INFO OpenMM postprocess execution completed in 19.349s jobs=6
+2026-11-13 23:08:40,390 INFO refined-output scoring completed in 3.210s
+2026-11-13 23:08:40,391 INFO postprocess completed succeeded=6 failed=0 total=22.579s
+2026-11-13 23:08:40,397 INFO completed succeeded=2 failed=0

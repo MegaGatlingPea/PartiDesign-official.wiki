@@ -1,0 +1,652 @@
+{
+  "case": "rna-backbone",
+  "sourcePublicPath": "assets/cases/rna-backbone/results/recorded/rna-backbone/sample1.cif",
+  "sourceSha256": "3744b30d98889759023a7392ab4f078d5540cd1b0edd9ebb68dce24f6d784477",
+  "pngSha256": "afdf4667cb61e23ce29c01ff855965cb7613739e063b1bb1f189b2e5c2274478",
+  "taskSha256": "936444c989ca4068b2dd81972a9f9035d28167df556adc50e8d2233b30ff6cb9",
+  "csvSha256": "e5b29ed2d889fbd4d8b25db07e7bb6409692b51d518a3f7c9bc24d740d304fdc",
+  "panels": [
+    {
+      "kind": "overview",
+      "scene": {
+        "width": 1400,
+        "height": 1050,
+        "background": "#ffffff",
+        "layers": [
+          {
+            "id": "designed-polymers",
+            "selection": [
+              {
+                "chain": "A"
+              }
+            ],
+            "representation": "cartoon",
+            "color": {
+              "mode": "uniform",
+              "value": "#159b99"
+            },
+            "params": {
+              "quality": "high",
+              "ignoreHydrogens": true,
+              "alpha": 1
+            }
+          },
+          {
+            "id": "designed-polymer-atoms",
+            "selection": [
+              {
+                "chain": "A"
+              }
+            ],
+            "representation": "ball-and-stick",
+            "color": {
+              "mode": "element",
+              "carbon": "#159b99"
+            },
+            "params": {
+              "quality": "high",
+              "ignoreHydrogens": true,
+              "alpha": 1,
+              "sizeFactor": 0.15,
+              "sizeAspectRatio": 0.65
+            }
+          }
+        ],
+        "camera": {
+          "focus": "all",
+          "padding": 1.08,
+          "direction": [
+            0.7811721029687163,
+            0.6069497514566097,
+            0.14622634766071763
+          ],
+          "up": [
+            -0.0444290020848255,
+            -0.17957950529396433,
+            0.9827396730834272
+          ]
+        },
+        "requiredBonds": []
+      },
+      "renderProvenance": {
+        "generatedAt": "2026-11-13T16:36:02.007Z",
+        "renderer": "Mol* HeadlessPluginContext; static export; CIF coordinates unmodified",
+        "input": {
+          "file": "/input/structure.cif",
+          "sha256": "3744b30d98889759023a7392ab4f078d5540cd1b0edd9ebb68dce24f6d784477",
+          "modelIndex": 0,
+          "atomCount": 322
+        },
+        "scene": {
+          "file": "/input/scene.json",
+          "sha256": "f5701362319b7db2c14b522625242ac8e24ab897f3a787b31cc95c07b1d55302",
+          "width": 1400,
+          "height": 1050
+        },
+        "packages": {
+          "molstar": "5.12.0",
+          "gl": "8.1.6",
+          "canvas": "2.11.2",
+          "pngjs": "6.0.0",
+          "jpeg-js": "0.4.4"
+        },
+        "node": "v22.16.0",
+        "platform": "linux",
+        "architecture": "x64",
+        "gl": {
+          "version": "WebGL 1.0 stack-gl 8.1.6",
+          "shadingLanguageVersion": "WebGL GLSL ES 1.0 stack-gl",
+          "vendor": "stack-gl",
+          "renderer": "ANGLE",
+          "unmaskedVendor": null,
+          "unmaskedRenderer": null
+        },
+        "container": {
+          "imageId": "sha256:561130457163f9c76a29a12adfaf1706f31774d151edb3d94d6e640a9aa52587",
+          "repoDigests": [],
+          "baseImageDigest": "sha256:048ed02c5fd52e86fda6fbd2f6a76cf0d4492fd6c6fee9e2c463ed5108da0e34",
+          "limits": {
+            "network": "none",
+            "cpus": 4,
+            "memoryBytes": 8589934592,
+            "memorySwapBytes": 8589934592,
+            "pids": 256,
+            "rootFilesystem": "read-only",
+            "tmpfsMiB": 512,
+            "sharedMemoryMiB": 256,
+            "capabilities": "none",
+            "noNewPrivileges": true,
+            "init": true
+          }
+        },
+        "source": {
+          "rendererSha256": "a74bd440a26fa00cdd2de844a083aa54af12d9561f59c3de85d9df1745d6bf77",
+          "lockSha256": "a90baeb81d23da90581e35ca1c9c08e7cee402522d032dd973fb144bb71e5766"
+        },
+        "camera": {
+          "mode": "orthographic",
+          "fov": 1.5707963267948966,
+          "position": [
+            -16.123529030651074,
+            -11.432335785659127,
+            -3.642208688294013
+          ],
+          "up": [
+            -0.0444290020848255,
+            -0.17957950529396433,
+            0.9827396730834272
+          ],
+          "target": [
+            -0.9889191172400171,
+            0.32684979000069875,
+            -0.8091854370829851
+          ],
+          "radius": 19.374232459011854,
+          "radiusMax": 35.87820825742936,
+          "fog": 0,
+          "clipFar": true,
+          "minNear": 1,
+          "minFar": 0
+        },
+        "layers": [
+          {
+            "id": "designed-polymers",
+            "representation": "cartoon",
+            "atomCount": 322,
+            "interUnitDirectedEdgeCount": 0,
+            "interUnitUniqueBondCount": 0
+          },
+          {
+            "id": "designed-polymer-atoms",
+            "representation": "ball-and-stick",
+            "atomCount": 322,
+            "interUnitDirectedEdgeCount": 0,
+            "interUnitUniqueBondCount": 0
+          }
+        ],
+        "cifBonds": {
+          "declaredRows": 14,
+          "resolvedRows": 14,
+          "covalent": [
+            {
+              "id": "covale_000001",
+              "a": {
+                "chain": "A",
+                "residue": 1,
+                "component": "A",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  -13.22674560546875,
+                  3.006948947906494,
+                  3.75736403465271
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 2,
+                "component": "U",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  -12.723889350891113,
+                  1.70489501953125,
+                  2.8555290699005127
+                ]
+              },
+              "distanceAngstrom": 1.661780716224271,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000002",
+              "a": {
+                "chain": "A",
+                "residue": 2,
+                "component": "U",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  -11.561779975891113,
+                  1.997864007949829,
+                  -2.8085339069366455
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 3,
+                "component": "C",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  -10.815756797790527,
+                  0.9271950125694275,
+                  -3.7250750064849854
+                ]
+              },
+              "distanceAngstrom": 1.594656786613802,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000003",
+              "a": {
+                "chain": "A",
+                "residue": 3,
+                "component": "C",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  -7.588216781616211,
+                  1.6107879877090454,
+                  -7.660621166229248
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 4,
+                "component": "A",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  -7.031132221221924,
+                  0.192671999335289,
+                  -7.813758850097656
+                ]
+              },
+              "distanceAngstrom": 1.5312894285965513,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000004",
+              "a": {
+                "chain": "A",
+                "residue": 4,
+                "component": "A",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  -2.011600971221924,
+                  -0.041703000664711,
+                  -9.884072303771973
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 5,
+                "component": "U",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  -1.644616961479187,
+                  -1.4443600177764893,
+                  -10.20015811920166
+                ]
+              },
+              "distanceAngstrom": 1.4839252723016811,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000005",
+              "a": {
+                "chain": "A",
+                "residue": 5,
+                "component": "U",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  3.1600699424743652,
+                  -2.9580318927764893,
+                  -9.88765811920166
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 6,
+                "component": "A",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  2.9859330654144287,
+                  -4.236255168914795,
+                  -10.504249572753906
+                ]
+              },
+              "distanceAngstrom": 1.4298123709800536,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000006",
+              "a": {
+                "chain": "A",
+                "residue": 6,
+                "component": "A",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  5.66171407699585,
+                  -7.830005168914795,
+                  -7.3011250495910645
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 7,
+                "component": "G",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  6.259357929229736,
+                  -8.80449104309082,
+                  -8.166963577270508
+                ]
+              },
+              "distanceAngstrom": 1.434042275909493,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000007",
+              "a": {
+                "chain": "A",
+                "residue": 7,
+                "component": "G",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  9.237874031066895,
+                  -10.396286964416504,
+                  -4.436493873596191
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 8,
+                "component": "G",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  8.0129976272583,
+                  -11.554642677307129,
+                  -3.7854340076446533
+                ]
+              },
+              "distanceAngstrom": 1.8072047784482688,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000008",
+              "a": {
+                "chain": "A",
+                "residue": 8,
+                "component": "G",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  2.94707989692688,
+                  -12.296830177307129,
+                  -1.9836759567260742
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 9,
+                "component": "A",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  3.325745105743408,
+                  -12.452160835266113,
+                  0.1319420039653778
+                ]
+              },
+              "distanceAngstrom": 2.1548443816828846,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000009",
+              "a": {
+                "chain": "A",
+                "residue": 9,
+                "component": "A",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  4.302308082580566,
+                  -8.418957710266113,
+                  4.028426170349121
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 10,
+                "component": "U",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  3.1157329082489014,
+                  -8.246655464172363,
+                  5.4003472328186035
+                ]
+              },
+              "distanceAngstrom": 1.8220362537547286,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000010",
+              "a": {
+                "chain": "A",
+                "residue": 10,
+                "component": "U",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  2.5395610332489014,
+                  -2.816967010498047,
+                  7.0702691078186035
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 11,
+                "component": "G",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  3.3512749671936035,
+                  -1.7867690324783325,
+                  7.284645080566406
+                ]
+              },
+              "distanceAngstrom": 1.328963672252729,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000011",
+              "a": {
+                "chain": "A",
+                "residue": 11,
+                "component": "G",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  7.4430718421936035,
+                  -0.5270040035247803,
+                  4.530738830566406
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 12,
+                "component": "U",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  6.695278167724609,
+                  1.1591190099716187,
+                  5.187932968139648
+                ]
+              },
+              "distanceAngstrom": 1.9580884379104675,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000012",
+              "a": {
+                "chain": "A",
+                "residue": 12,
+                "component": "U",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  7.359341144561768,
+                  4.938416004180908,
+                  1.6137139797210693
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 13,
+                "component": "G",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  6.401173114776611,
+                  6.430933952331543,
+                  1.664991021156311
+                ]
+              },
+              "distanceAngstrom": 1.7743520321042554,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000013",
+              "a": {
+                "chain": "A",
+                "residue": 13,
+                "component": "G",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  4.433399200439453,
+                  9.865992546081543,
+                  -1.538133978843689
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 14,
+                "component": "A",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  3.221561908721924,
+                  11.030734062194824,
+                  -0.9263299703598022
+                ]
+              },
+              "distanceAngstrom": 1.788708071696467,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            },
+            {
+              "id": "covale_000014",
+              "a": {
+                "chain": "A",
+                "residue": 14,
+                "component": "A",
+                "atom": "O3'",
+                "element": "O",
+                "position": [
+                  -0.9288290143013,
+                  13.208468437194824,
+                  -3.3286728858947754
+                ]
+              },
+              "b": {
+                "chain": "A",
+                "residue": 15,
+                "component": "U",
+                "atom": "P",
+                "element": "P",
+                "position": [
+                  -1.9969569444656372,
+                  14.436431884765625,
+                  -2.610630989074707
+                ]
+              },
+              "distanceAngstrom": 1.7788692108629234,
+              "graph": {
+                "kind": "intra-unit",
+                "order": 1,
+                "flags": 1
+              }
+            }
+          ]
+        },
+        "requiredBonds": [],
+        "measurements": [],
+        "outputs": {
+          "image": {
+            "file": "/output/rna-backbone-overview.png",
+            "sha256": "d550600e853f3b8b380e6ba2e0eaeeb0cdb9db1f2b4b87de45704a9f3b8fa5d6"
+          },
+          "state": {
+            "file": "/output/rna-backbone-overview.molj",
+            "sha256": "d687e8cea2b63504d5a3f58ce786092a30e136522c816b2d800e9978c36a6468"
+          }
+        }
+      }
+    }
+  ],
+  "checks": [],
+  "layout": "Molecular images retain their coordinates and MolStar bond graph. Outer white margins trimmed; titles and measurements added in separate caption space."
+}

@@ -1,0 +1,86 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "topology-sticks",
+      "selection": [
+        {
+          "chain": "A",
+          "residues": [
+            26
+          ]
+        },
+        {
+          "chain": "L"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbonByChain": {
+          "A": "#dba52d",
+          "L": "#159b99"
+        }
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.25,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    }
+  ],
+  "camera": {
+    "focus": [
+      {
+        "chain": "A",
+        "residues": [
+          26
+        ]
+      },
+      {
+        "chain": "L"
+      }
+    ],
+    "padding": 1.15,
+    "direction": [
+      0.7104290294213598,
+      0.6452290566946349,
+      -0.28101611795834097
+    ],
+    "up": [
+      0.6338602245709742,
+      -0.4131331298375071,
+      0.6538671369150613
+    ]
+  },
+  "requiredBonds": [
+    {
+      "id": "source-covale_000014",
+      "layer": "topology-sticks",
+      "a": [
+        {
+          "chain": "A",
+          "residues": [
+            26
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "L",
+          "atoms": [
+            "C25"
+          ]
+        }
+      ]
+    }
+  ]
+}

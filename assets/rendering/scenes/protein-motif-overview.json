@@ -1,0 +1,250 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "B",
+          "residues": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70
+          ]
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.55,
+        "includeParent": false,
+        "visuals": [
+          "polymer-trace"
+        ]
+      }
+    },
+    {
+      "id": "retained-motif",
+      "selection": [
+        {
+          "chain": "B",
+          "residues": [
+            41
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            42
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            43
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            44
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            45
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            46
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            47
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            48
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            49
+          ]
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#dba52d"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "includeParent": false,
+        "visuals": [
+          "polymer-trace"
+        ]
+      }
+    },
+    {
+      "id": "retained-motif-atoms",
+      "selection": [
+        {
+          "chain": "B",
+          "residues": [
+            41
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            42
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            43
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            44
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            45
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            46
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            47
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            48
+          ]
+        },
+        {
+          "chain": "B",
+          "residues": [
+            49
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#dba52d"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.18
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.08,
+    "direction": [
+      0.5977282507693404,
+      -0.10023018690239471,
+      0.7954086043447955
+    ],
+    "up": [
+      0.7746982573647992,
+      -0.1831086126361064,
+      -0.6052386686377725
+    ]
+  },
+  "requiredBonds": []
+}

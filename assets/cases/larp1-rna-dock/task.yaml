@@ -1,0 +1,14 @@
+larp1-rna-dock:
+  input: inputs/ssrna_dock_7sos_b0_1_4.cif
+  sample_num: 2
+  score: true
+  postprocess: true
+  design_chains:
+  - R: rna
+  condition:
+    sequence:
+      R: AAAA
+  crop:
+    include:
+    - A
+    - R

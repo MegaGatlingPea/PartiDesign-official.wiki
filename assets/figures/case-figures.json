@@ -1,0 +1,242 @@
+[
+  {
+    "case": "coa-pocket",
+    "figure": "assets/figures/coa-pocket.png",
+    "source": "assets/cases/coa-pocket/results/recorded/coa-pocket/sample1.cif",
+    "sha256": "e931de6785397a40ecfe98e03178ab367d5cac57b1b9c2c382eb9e57db651aa6"
+  },
+  {
+    "case": "dna-binding-protein",
+    "figure": "assets/figures/dna-binding-protein.png",
+    "source": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample4.cif",
+    "sha256": "4074150ed5d71bbbaf269e35f3d7e54563d46f0d9fa6a16dfcfbb320821a0f6a"
+  },
+  {
+    "case": "dna-known",
+    "figure": "assets/figures/dna-known.png",
+    "source": "assets/cases/dna-known/results/recorded/dna-known/sample1.cif",
+    "sha256": "fd3197bbd6b7afd978666b8c3f11b08f030353ccf5d363772626eb9a4b93e727"
+  },
+  {
+    "case": "glp1r-opt",
+    "figure": "assets/figures/glp1r-opt.png",
+    "source": "assets/cases/glp1r-opt/results/recorded/glp1r-opt/sample1.cif",
+    "sha256": "e44767db368b8dc2eb17def6402db62d52e1ea4f62a6001cc1c6916890c3871d"
+  },
+  {
+    "case": "glp1r-vhh",
+    "figure": "assets/figures/glp1r-vhh.png",
+    "source": "assets/cases/glp1r-vhh/results/recorded/glp1r-vhh/sample1.cif",
+    "sha256": "ca2f58b7b78d012840cbc3375bb042ae39dd5900fa14b064799e8e7149c0645b"
+  },
+  {
+    "case": "insr-binder",
+    "figure": "assets/figures/insr-binder.png",
+    "source": "assets/cases/insr-binder/results/recorded/insr-binder/sample1.cif",
+    "sha256": "9995e09509035c8bace56bfad27c1b1b3deaf20d2681fdb7a800316d802fe852"
+  },
+  {
+    "case": "insr-dna",
+    "figure": "assets/figures/insr-dna.png",
+    "source": "assets/cases/insr-dna/results/recorded/insr-dna/sample1.cif",
+    "sha256": "23f3f9f3d67a60392d0b928e9f9dc092e50b2865d222f9d4d25c320e0169b523"
+  },
+  {
+    "case": "insr-fixed-complex",
+    "figure": "assets/figures/insr-fixed-complex.png",
+    "source": "assets/cases/insr-fixed-complex/results/recorded/insr-fixed-complex/sample2_score_rank1.cif",
+    "sha256": "623b2b0e510c5f77a48ad42161bc74c7a59fbc862cfa440aca06de858ceb7650"
+  },
+  {
+    "case": "insr-rna",
+    "figure": "assets/figures/insr-rna.png",
+    "source": "assets/cases/insr-rna/results/recorded/insr-rna/sample1.cif",
+    "sha256": "96c526ffee83a625b6ae9a001eb89f1d436c823cc2fa2114b8e7ecf69b928418"
+  },
+  {
+    "case": "kras-growth",
+    "figure": "assets/figures/kras-growth.png",
+    "source": "assets/cases/kras-growth/results/recorded/kras-growth/sample1_score_rank1.cif",
+    "sha256": "3e40105c3e2b4109a00e626acfd351c78459c661cc19371c8f8a0dca0e029dd0"
+  },
+  {
+    "case": "kras-hopping",
+    "figure": "assets/figures/kras-hopping.png",
+    "source": "assets/cases/kras-hopping/results/recorded/kras-hopping/sample2_score_rank1.cif",
+    "sha256": "79b6dfb5b47dcd04f58f01ff496d6f85d1f6c00e89349c05434ebe7d45e5ed47"
+  },
+  {
+    "case": "kras-motif",
+    "figure": "assets/figures/kras-motif.png",
+    "source": "assets/cases/kras-motif/results/recorded/kras-motif/sample1_score_rank1.cif",
+    "sha256": "9aa3ec6063d5e81d0881bca33d57e8a86f1245b9c9b40338070860d67110948a"
+  },
+  {
+    "case": "kras-pocket",
+    "figure": "assets/figures/kras-pocket.png",
+    "source": "assets/cases/kras-pocket/results/recorded/kras-pocket/sample2_score_rank1.cif",
+    "sha256": "286a06e7689b83d64922b59235b32633f9084ba8bf49c9fcf7eb96937800bb18"
+  },
+  {
+    "case": "kras-pose-dock",
+    "figure": "assets/figures/kras-pose-dock.png",
+    "source": "assets/cases/kras-pose-dock/results/recorded/kras-pose-dock/sample2_score_rank1.cif",
+    "sha256": "7ba2fc924d39cebc3e7db4124a631c1515d26c475e0cc2428fbd0957d5674866"
+  },
+  {
+    "case": "kras-smiles-dock",
+    "figure": "assets/figures/kras-smiles-dock.png",
+    "source": "assets/cases/kras-smiles-dock/results/recorded/kras-smiles-dock/sample2_score_rank1.cif",
+    "sha256": "87effb273ea984cd182a2eaf499d90343be73f0b267dc203223fb347642410e4"
+  },
+  {
+    "case": "kras-two-sites",
+    "figure": "assets/figures/kras-two-sites.png",
+    "source": "assets/cases/kras-two-sites/results/recorded/kras-two-sites/sample2_score_rank1.cif",
+    "sha256": "94229ca2d8d6ab9c9e08b4a540d07db14f049fb6b7b25ba8e3f667f7d81f0b07"
+  },
+  {
+    "case": "larp1-rna-dock",
+    "figure": "assets/figures/larp1-rna-dock.png",
+    "source": "assets/cases/larp1-rna-dock/results/recorded/larp1-rna-dock/sample1_score_rank1.cif",
+    "sha256": "4f3022b7fdb4da6858cb91f28e45e7f50f9a729f290a9c02f52fe1187bff3d67"
+  },
+  {
+    "case": "mdm2-cyclic",
+    "figure": "assets/figures/mdm2-cyclic.png",
+    "source": "assets/cases/mdm2-cyclic/results/recorded/mdm2-cyclic/sample1_score_rank1.cif",
+    "sha256": "f2a3e497314f05dc1990484cbce8d35ea24761aa964b62880292fbdd9d9c20b3"
+  },
+  {
+    "case": "mdm2-cyclotide",
+    "figure": "assets/figures/mdm2-cyclotide.png",
+    "source": "assets/cases/mdm2-cyclotide/results/recorded/mdm2-cyclotide/sample1_score_rank1.cif",
+    "sha256": "5cf2a507b0615b8e5073b6cc2059ea85068322af931a60991fbab4b937d2b2ac"
+  },
+  {
+    "case": "mdm2-disulfide",
+    "figure": "assets/figures/mdm2-disulfide.png",
+    "source": "assets/cases/mdm2-disulfide/results/recorded/mdm2-disulfide/sample2_score_rank1.cif",
+    "sha256": "ee5f4dd9cc240b4eeb43b50c2400f309484063a998f5d9ed8bd1176df57b1d6e"
+  },
+  {
+    "case": "mdm2-isopeptide",
+    "figure": "assets/figures/mdm2-isopeptide.png",
+    "source": "assets/cases/mdm2-isopeptide/results/recorded/mdm2-isopeptide/sample2_score_rank1.cif",
+    "sha256": "f7a7b16fc5aa48cb178f98c8a7dbb6fc0f74d4e179cac72f21efea5748ea67ab"
+  },
+  {
+    "case": "mdm2-lactam",
+    "figure": "assets/figures/mdm2-lactam.png",
+    "source": "assets/cases/mdm2-lactam/results/recorded/mdm2-lactam/sample2_score_rank1.cif",
+    "sha256": "3708cc48b65a9e35f87b1110dc9060c3cf43c0b65b318eb9bc9ea7f904555daf"
+  },
+  {
+    "case": "mdm2-linear",
+    "figure": "assets/figures/mdm2-linear.png",
+    "source": "assets/cases/mdm2-linear/results/recorded/mdm2-linear/sample1.cif",
+    "sha256": "42d5e1652f15ebabb4d200730511b7f746420c13b59735c3b57fc84ec0328e85"
+  },
+  {
+    "case": "mdm2-mk8",
+    "figure": "assets/figures/mdm2-mk8.png",
+    "source": "assets/cases/mdm2-mk8/results/recorded/mdm2-mk8/sample2_score_rank1.cif",
+    "sha256": "28e84ddfbbaa1e2bd606aa9fc0599903583d66d7f0ca628ba48dc6e8363e153b"
+  },
+  {
+    "case": "mdm2-whl",
+    "figure": "assets/figures/mdm2-whl.png",
+    "source": "assets/cases/mdm2-whl/results/recorded/mdm2-whl/sample2_score_rank1.cif",
+    "sha256": "f505d9632335ca5d2af0f447fe100e9e6b0f9cc44ead5c2a05f3e56b439d96ab"
+  },
+  {
+    "case": "modified-peptide-motif",
+    "figure": "assets/figures/modified-peptide-motif.png",
+    "source": "assets/cases/modified-peptide-motif/results/recorded/modified-peptide-motif/sample2_score_rank1.cif",
+    "sha256": "1c5f7febe46fd61acfc7e33cc605f1099d202aa20d4a77cfb1afaf3368b627b4"
+  },
+  {
+    "case": "pdl1-cdr3",
+    "figure": "assets/figures/pdl1-cdr3.png",
+    "source": "assets/cases/pdl1-cdr3/results/recorded/pdl1-cdr3/sample1.cif",
+    "sha256": "0fe980ed51d5600c2b8fa42792728332039d4c3662349a6a300f969e17498684"
+  },
+  {
+    "case": "pdl1-framework",
+    "figure": "assets/figures/pdl1-framework.png",
+    "source": "assets/cases/pdl1-framework/results/recorded/pdl1-framework/sample1.cif",
+    "sha256": "f10257971e16eba0a8d8e01edbe26fd060de80eaffae766adbba0a5634d0d7e5"
+  },
+  {
+    "case": "pdl1-fv",
+    "figure": "assets/figures/pdl1-fv.png",
+    "source": "assets/cases/pdl1-fv/results/recorded/pdl1-fv/sample1.cif",
+    "sha256": "93f478c6c59390e663b49af556714612b2b401e8bf7b83f2e8ec4ebb54f56f72"
+  },
+  {
+    "case": "pdz-peptide-dock",
+    "figure": "assets/figures/pdz-peptide-dock.png",
+    "source": "assets/cases/pdz-peptide-dock/results/recorded/pdz-peptide-dock/sample2_score_rank1.cif",
+    "sha256": "148c60161bc9d24a88eb40c9bb34aa102b6f1973c07ae9c9f57ba979022fc303"
+  },
+  {
+    "case": "protein-backbone",
+    "figure": "assets/figures/protein-backbone.png",
+    "source": "assets/cases/protein-backbone/results/recorded/protein-backbone/sample1.cif",
+    "sha256": "f0f09ac77c4499eb0511b2e0ca513d57f46a726d8f65ba6680a1032755929eca"
+  },
+  {
+    "case": "protein-denovo",
+    "figure": "assets/figures/protein-denovo.png",
+    "source": "assets/cases/protein-denovo/results/recorded/protein-denovo/sample1.cif",
+    "sha256": "d812f70ddfc9135e484ee9b9280e8c4e7e25178cee066aaa9f07117cad847c4e"
+  },
+  {
+    "case": "protein-motif",
+    "figure": "assets/figures/protein-motif.png",
+    "source": "assets/cases/protein-motif/results/recorded/protein-motif/sample1.cif",
+    "sha256": "84fcf70720274865bfc8d51017f1859dbe431e8b3378dd751c24bd179b896229"
+  },
+  {
+    "case": "rna-backbone",
+    "figure": "assets/figures/rna-backbone.png",
+    "source": "assets/cases/rna-backbone/results/recorded/rna-backbone/sample1.cif",
+    "sha256": "afdf4667cb61e23ce29c01ff855965cb7613739e063b1bb1f189b2e5c2274478"
+  },
+  {
+    "case": "rna-binding-protein",
+    "figure": "assets/figures/rna-binding-protein.png",
+    "source": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample3.cif",
+    "sha256": "d22bd0ab686133fd58e064b7555a55c0a7e18b71a114b4da901b39b8772e5c5b"
+  },
+  {
+    "case": "rna-denovo",
+    "figure": "assets/figures/rna-denovo.png",
+    "source": "assets/cases/rna-denovo/results/recorded/rna-denovo/sample1.cif",
+    "sha256": "c66a55b9f288d8286026c5a9f4c8c2bba60b7396e1171634175fa35068e0adcf"
+  },
+  {
+    "case": "rna-ethyl-maltol",
+    "figure": "assets/figures/rna-ethyl-maltol.png",
+    "source": "assets/cases/rna-ethyl-maltol/results/recorded/rna-ethyl-maltol/sample1.cif",
+    "sha256": "2d01016f077bee03eb8bcebf167d01e3698846c8d697623eaeaf37f0d5a5d3c5"
+  },
+  {
+    "case": "rna-motif",
+    "figure": "assets/figures/rna-motif.png",
+    "source": "assets/cases/rna-motif/results/recorded/rna-motif/sample1.cif",
+    "sha256": "9955c81b62a4c3008e444d8f939cb2d9542e7aa2eb833b0ec85d0fc0708e85c8"
+  },
+  {
+    "case": "rna-ss",
+    "figure": "assets/figures/rna-ss.png",
+    "source": "assets/cases/rna-ss/results/recorded/rna-ss/sample1.cif",
+    "sha256": "e46385c477ced0428d4804c302de2902256cab0ffdab29b974885413fde791f1"
+  },
+  {
+    "case": "tnfr1-scaffolds",
+    "figure": "assets/figures/tnfr1-scaffolds.png",
+    "source": "assets/cases/tnfr1-scaffolds/results/recorded/tnfr1-scaffolds/sample1.cif",
+    "sha256": "234761dffa3505d8a4d523add50dab7442113a2672f340f391478e44ef2c079e"
+  }
+]

@@ -1,0 +1,239 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "P"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.06,
+        "includeParent": false
+      }
+    },
+    {
+      "id": "context-A",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#4d78b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.06,
+        "includeParent": false
+      }
+    },
+    {
+      "id": "nucleic-atoms-A",
+      "selection": [
+        {
+          "chain": "A",
+          "residues": [
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#4d78b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.17,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "protein-contact-residues",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            81,
+            50,
+            80,
+            18
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.17,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    }
+  ],
+  "camera": {
+    "focus": [
+      {
+        "chain": "A",
+        "residues": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "chain": "P",
+        "residues": [
+          81,
+          50,
+          80,
+          18
+        ]
+      }
+    ],
+    "padding": 1.2,
+    "direction": [
+      0.810034758738414,
+      0.5717447448416313,
+      0.13019844999683097
+    ],
+    "up": [
+      -0.5841662405472959,
+      0.8061140938183413,
+      0.09449799549341309
+    ]
+  },
+  "requiredBonds": [],
+  "labels": [
+    {
+      "selection": [
+        {
+          "chain": "A",
+          "residues": [
+            7
+          ],
+          "atoms": [
+            "C4'"
+          ]
+        }
+      ],
+      "text": "RNA A7",
+      "color": "#24466d",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 1.5511185136955987,
+        "scaleByRadius": false,
+        "fontWeight": "bold",
+        "fontQuality": 3,
+        "borderWidth": 0.1,
+        "borderColor": 16777215,
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "offsetZ": 10.419770967361503,
+        "offsetX": 0.45,
+        "offsetY": 0.5,
+        "attachment": "bottom-right"
+      }
+    },
+    {
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            81
+          ],
+          "atoms": [
+            "CA"
+          ]
+        }
+      ],
+      "text": "P81 ASN",
+      "color": "#064e4b",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 1.5511185136955987,
+        "scaleByRadius": false,
+        "fontWeight": "bold",
+        "fontQuality": 3,
+        "borderWidth": 0.1,
+        "borderColor": 16777215,
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "offsetZ": 10.39285532805907,
+        "offsetX": 0.45,
+        "offsetY": 0.5,
+        "attachment": "top-right"
+      }
+    }
+  ],
+  "measurements": [
+    {
+      "a": [
+        {
+          "chain": "A",
+          "residues": [
+            7
+          ],
+          "atoms": [
+            "C1'"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            81
+          ],
+          "atoms": [
+            "ND2"
+          ]
+        }
+      ],
+      "color": "#374350",
+      "params": {
+        "textSize": 0.6,
+        "sizeFactor": 1.5511185136955987,
+        "attachment": "bottom-left",
+        "offsetX": 0.7,
+        "offsetY": 0.8,
+        "offsetZ": 11.864076376954612,
+        "fontWeight": "bold",
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "borderColor": 16777215,
+        "borderWidth": 0.1,
+        "linesColor": 5858933,
+        "linesSize": 0.035,
+        "dashLength": 0.15
+      }
+    }
+  ]
+}

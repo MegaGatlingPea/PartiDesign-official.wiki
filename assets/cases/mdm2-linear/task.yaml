@@ -1,0 +1,11 @@
+mdm2-linear:
+  input: inputs/mdm2.pdb
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  design_length:
+    P:
+    - 15
+  hotspot: A29/A33/A36-37/A42/A47/A68/A71
+  score: false
+  postprocess: false

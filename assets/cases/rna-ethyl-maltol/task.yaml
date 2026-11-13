@@ -1,0 +1,19 @@
+rna-ethyl-maltol:
+  input: inputs/ethyl_maltol.cif
+  sample_num: 2
+  score: false
+  design_chains:
+  - R: rna
+  design_length:
+    R:
+    - 30
+  condition:
+    ligand:
+      L:
+        mode: smiles
+        smiles: CCC1=C(C(=O)C=CO1)O
+    secondary_structure:
+      coarse:
+        R: unpaired
+  hotspot: null
+  postprocess: true

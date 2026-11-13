@@ -1,0 +1,17 @@
+pdz-peptide-dock:
+  cyclic_offset: false
+  input: inputs/pep_dock_prot.cif
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  condition:
+    sequence:
+      P: YKKTEV
+  postprocess: true
+  score: true
+  crop:
+    include:
+    - A
+  design_length:
+    P:
+    - 6

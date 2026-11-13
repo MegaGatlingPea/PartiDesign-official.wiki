@@ -1,0 +1,394 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "context",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.18
+      }
+    },
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "P"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.25
+      }
+    },
+    {
+      "id": "topology-sticks",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            1
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            34
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            4
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            26
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            13
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            30
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            20
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            32
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbonByChain": {
+          "A": "#dba52d",
+          "P": "#dba52d"
+        }
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.25,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.08,
+    "direction": [
+      0.5187552203254943,
+      -0.5401207184999148,
+      0.6626934667191037
+    ],
+    "up": [
+      -0.23042981438012586,
+      0.6581265791293752,
+      0.7167785616829001
+    ]
+  },
+  "requiredBonds": [
+    {
+      "id": "bond_1",
+      "layer": "topology-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            1
+          ],
+          "atoms": [
+            "N"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            34
+          ],
+          "atoms": [
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bond_2",
+      "layer": "topology-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            4
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            26
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bond_3",
+      "layer": "topology-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            13
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            30
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bond_4",
+      "layer": "topology-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            20
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            32
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            1
+          ],
+          "atoms": [
+            "N"
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            34
+          ],
+          "atoms": [
+            "C"
+          ]
+        }
+      ],
+      "text": "P1 N–P34 C",
+      "color": "#664a82",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 2.8486854385693223,
+        "scaleByRadius": false,
+        "fontWeight": "bold",
+        "fontQuality": 3,
+        "borderWidth": 0.1,
+        "borderColor": 16777215,
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "offsetZ": 2.3597565991002485,
+        "offsetX": 0.45,
+        "offsetY": 0.5,
+        "attachment": "bottom-right"
+      }
+    },
+    {
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            4
+          ],
+          "atoms": [
+            "SG"
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            26
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "text": "P4 SG–P26 SG",
+      "color": "#795a16",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 2.8486854385693223,
+        "scaleByRadius": false,
+        "fontWeight": "bold",
+        "fontQuality": 3,
+        "borderWidth": 0.1,
+        "borderColor": 16777215,
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "offsetZ": 8.149409894345627,
+        "offsetX": 0.45,
+        "offsetY": 0.5,
+        "attachment": "bottom-left"
+      }
+    },
+    {
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            13
+          ],
+          "atoms": [
+            "SG"
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            30
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "text": "P13 SG–P30 SG",
+      "color": "#795a16",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 2.8486854385693223,
+        "scaleByRadius": false,
+        "fontWeight": "bold",
+        "fontQuality": 3,
+        "borderWidth": 0.1,
+        "borderColor": 16777215,
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "offsetZ": 14.352455468890597,
+        "offsetX": 0.45,
+        "offsetY": 0.5,
+        "attachment": "top-right"
+      }
+    },
+    {
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            20
+          ],
+          "atoms": [
+            "SG"
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            32
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "text": "P20 SG–P32 SG",
+      "color": "#795a16",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 2.8486854385693223,
+        "scaleByRadius": false,
+        "fontWeight": "bold",
+        "fontQuality": 3,
+        "borderWidth": 0.1,
+        "borderColor": 16777215,
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "offsetZ": 7.508192528305842,
+        "offsetX": 0.45,
+        "offsetY": 0.5,
+        "attachment": "top-right"
+      }
+    }
+  ]
+}

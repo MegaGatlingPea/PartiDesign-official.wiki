@@ -1,0 +1,27 @@
+2026-11-14 01:10:10,939 INFO FM execution policy: {'requested_backend': 'auto', 'requested_compile': 'auto', 'resolved_backend': 'native', 'resolved_compile': False, 'reason': "BioIR startup unavailable: ModuleNotFoundError: No module named 'cutlass'", 'fm_samples': 6}
+2026-11-14 01:10:10,939 INFO FM execution policy startup completed in 0.027s
+2026-11-14 01:10:10,939 INFO runtime validation/preflight completed in 14.953s
+2026-11-14 01:10:10,939 INFO checkpoint context constraint preflight completed in 0.109s
+2026-11-14 01:10:10,940 INFO output leaf initialization completed in 0.019s
+2026-11-14 01:10:10,942 INFO checkpoint context_constraint_mode resolved auto -> flex
+2026-11-14 01:10:10,942 INFO global seed=20261113
+2026-11-14 01:10:10,942 INFO starting 2 expanded requests for task kras-hop-reference
+2026-11-14 01:10:11,201 INFO checkpoint source=/home/megagatlingpea/workdir/partidesign-inference/ckpts/partidesign.ckpt branch=omni route=auto reason=mixed task preferences ligand,nuc,pep; one submission uses omni
+2026-11-14 01:10:11,201 INFO checkpoint model load completed in 0.259s
+2026-11-14 01:10:11,201 INFO model routing preference=ligand reason=ligand-only design roles; submission member=omni
+2026-11-14 01:10:11,202 INFO FM inference optimization: {'sdpa': True, 'pair_bias': True, 'pair_condition': True, 'solver': True, 'float_one_hot': True, 'requested': 'auto', 'selected': 'fast', 'compiled': False, 'device': 'cpu', 'reason': 'native optimized operations enabled by configuration'}
+2026-11-14 01:10:11,203 INFO FM optimization configuration completed in 0.001s
+2026-11-14 01:10:11,203 INFO FM compile wrapper setup completed in 0.000s
+2026-11-14 01:10:11,203 INFO checkpoint load and compile wrapper setup completed in 0.261s
+2026-11-14 01:10:11,221 INFO predict data loader and trainer initialization completed in 0.279s
+2026-11-14 01:10:12,366 INFO predict progress: 0/1 rank-local batches
+2026-11-14 01:10:12 INFO Torch RNG seed rank=0/1: 20261113
+2026-11-14 01:10:27,439 INFO predict progress: 1/1 rank-local batches
+2026-11-14 01:10:29,687 INFO first predict batch (compile warmup + sampling) 12.707s
+2026-11-14 01:10:29,704 INFO postprocess payload preparation completed in 0.017s candidates=6
+2026-11-14 01:10:47,555 INFO OpenMM postprocess execution completed in 17.850s jobs=6
+2026-11-14 01:10:51,130 INFO refined-output scoring completed in 3.575s
+2026-11-14 01:10:51,131 INFO kras-hop-reference/sample1.cif stage=postprocess initial_energy_kj_mol=10020.62 final_energy_kj_mol=-22547.685 rms_force_kj_mol_nm=156.60844 diagnostic_only=true
+2026-11-14 01:10:51,131 INFO kras-hop-reference/sample2.cif stage=postprocess initial_energy_kj_mol=9247.1596 final_energy_kj_mol=-22553.261 rms_force_kj_mol_nm=156.80751 diagnostic_only=true
+2026-11-14 01:10:51,131 INFO postprocess completed succeeded=6 failed=0 total=21.444s
+2026-11-14 01:10:51,136 INFO completed succeeded=2 failed=0 scored=2 score_failed=0

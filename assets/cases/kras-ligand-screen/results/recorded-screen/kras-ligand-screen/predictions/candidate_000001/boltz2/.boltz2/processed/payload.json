@@ -1,0 +1,152 @@
+{
+  "name": "screen_000001",
+  "protocol": "complex",
+  "rng_seeds": [
+    101
+  ],
+  "chains": [
+    {
+      "id": "A",
+      "role": "context",
+      "modality": "protein",
+      "sequence": "GMTEYKLVVVGACGVGKSALTIQLIQNHFVDEYDPTIEDSYRKQVVIDGETSLLDILDTAGQEEYSAMRDQYMRTGEGFLLVFAINNTKSFEDIHHYREQIKRVKDVPMVLVGNKSDLPSRTVDTKQAQDLARSYGIPFIETSAKTRQGVDDAFYTLVREIRKHKEK",
+      "source_id": "A",
+      "input_semantics": "sequence"
+    },
+    {
+      "id": "D",
+      "role": "design",
+      "modality": "ligand",
+      "smiles": "OCC1C(O)C(O)C(O)C2OC1C(O)C(O)C(O)C(O)C(O)C2O",
+      "source_id": "D",
+      "input_semantics": "sequence",
+      "ccd_ids": [
+        "LIG1"
+      ]
+    }
+  ],
+  "design_chains": [
+    "D"
+  ],
+  "sequence_request": {
+    "version": 1,
+    "name": "screen_000001",
+    "chains": [
+      {
+        "id": "A",
+        "role": "context",
+        "modality": "protein",
+        "sequence": "GMTEYKLVVVGACGVGKSALTIQLIQNHFVDEYDPTIEDSYRKQVVIDGETSLLDILDTAGQEEYSAMRDQYMRTGEGFLLVFAINNTKSFEDIHHYREQIKRVKDVPMVLVGNKSDLPSRTVDTKQAQDLARSYGIPFIETSAKTRQGVDDAFYTLVREIRKHKEK",
+        "msa": {
+          "mode": "off",
+          "source": "colabfold",
+          "server_url": "https://api.colabfold.com",
+          "cache_dir": ".cache/af3_msa",
+          "cache_profile": null,
+          "database_dir": null,
+          "binaries_dir": null,
+          "search_workers": 2,
+          "cpu_budget": "auto",
+          "jackhmmer_n_cpu": 7,
+          "nhmmer_n_cpu": 7,
+          "timeout_seconds": 14400,
+          "database_revision": null,
+          "refresh": false,
+          "templates": false,
+          "max_template_date": "2021-09-30"
+        }
+      },
+      {
+        "id": "D",
+        "role": "design",
+        "modality": "ligand",
+        "smiles": "OCC1C(O)C(O)C(O)C2OC1C(O)C(O)C(O)C(O)C(O)C2O",
+        "canonical_isomeric_smiles": "OCC1C(O)C(O)C(O)C2OC1C(O)C(O)C(O)C(O)C(O)C2O"
+      }
+    ],
+    "design_chains": [
+      "D"
+    ]
+  },
+  "source_to_native_chain": {
+    "A": [
+      "A"
+    ],
+    "D": [
+      "D"
+    ]
+  },
+  "native_to_source_chain": {
+    "A": "A",
+    "D": "D"
+  },
+  "bonded_atom_pairs": [],
+  "user_ccd": null,
+  "cyclic_chains": [],
+  "msa_context": {
+    "chains": [],
+    "per_chain_policy": {
+      "A": {
+        "mode": "off",
+        "source": "colabfold",
+        "server_url": "https://api.colabfold.com",
+        "cache_dir": ".cache/af3_msa",
+        "cache_profile": null,
+        "database_dir": null,
+        "binaries_dir": null,
+        "search_workers": 2,
+        "cpu_budget": "auto",
+        "jackhmmer_n_cpu": 7,
+        "nhmmer_n_cpu": 7,
+        "timeout_seconds": 14400,
+        "database_revision": null,
+        "refresh": false,
+        "templates": false,
+        "max_template_date": "2021-09-30"
+      }
+    },
+    "resolve_msa_overlaps": false,
+    "max_templates": 0,
+    "policy": {
+      "mode": "off",
+      "templates": false
+    }
+  },
+  "pocket_state": {
+    "requested": {},
+    "applied": false,
+    "reason": null
+  },
+  "native_ligand_chemistry": {
+    "D": {
+      "component_id": "LIG1",
+      "canonical_isomeric_smiles": "OCC1C(O)C(O)C(O)C2OC1C(O)C(O)C(O)C(O)C(O)C2O",
+      "smiles_atom_to_native_name": [
+        "O25",
+        "C36",
+        "C48",
+        "C46",
+        "O34",
+        "C44",
+        "O32",
+        "C42",
+        "O30",
+        "C40",
+        "O35",
+        "C47",
+        "C45",
+        "O33",
+        "C43",
+        "O31",
+        "C41",
+        "O29",
+        "C39",
+        "O28",
+        "C37",
+        "O26",
+        "C38",
+        "O27"
+      ]
+    }
+  }
+}

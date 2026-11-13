@@ -1,0 +1,263 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "context",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.3,
+        "includeParent": false
+      }
+    },
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "P"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.45,
+        "includeParent": false
+      }
+    },
+    {
+      "id": "recognition-pocket",
+      "selection": [
+        {
+          "chain": "A",
+          "residues": [
+            14,
+            15,
+            16,
+            18,
+            69
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#929ba8"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.13,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "tyr1-anchor",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            1
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.13,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "terminal-motif-sticks",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.16,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "motif-thr4",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            4
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#de9b37"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.19,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "motif-glu5",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            5
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#9254b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.19,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "motif-val6",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            6
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#dba52d"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.19,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.08,
+    "direction": [
+      -0.21246716573936578,
+      -0.9718565016882815,
+      0.10174794154623608
+    ],
+    "up": [
+      0.88107709383611,
+      -0.23556030476161574,
+      -0.41013960737525657
+    ]
+  },
+  "requiredBonds": [
+    {
+      "id": "native_P4_P5",
+      "layer": "terminal-motif-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            4
+          ],
+          "atoms": [
+            "C"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            5
+          ],
+          "atoms": [
+            "N"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "native_P5_P6",
+      "layer": "terminal-motif-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            5
+          ],
+          "atoms": [
+            "C"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            6
+          ],
+          "atoms": [
+            "N"
+          ]
+        }
+      ]
+    }
+  ]
+}

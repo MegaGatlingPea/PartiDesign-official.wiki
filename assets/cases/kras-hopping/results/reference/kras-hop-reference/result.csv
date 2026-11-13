@@ -1,0 +1,3 @@
+filename,design_chains,base_sample_id,design_modality,design_chain_id,token_length,reward_method,global_rank,design_sequence,contig_string,tip_atoms,fixed_restypes,bond_constraints,final_partiscore,score_rank,postprocess_status,error
+sample1_score_rank1.cif,"[{""chain"":""L"",""modality"":""ligand"",""sequence"":""Cc1ccc(O)cc1F"",""residue_count"":1}]",1,ligand,L,9,,,Cc1ccc(O)cc1F,,,[],[],2.0676426529664753,1,succeeded,
+sample2_score_rank2.cif,"[{""chain"":""L"",""modality"":""ligand"",""sequence"":""Cc1ccc(O)cc1F"",""residue_count"":1}]",2,ligand,L,9,,,Cc1ccc(O)cc1F,,,[],[],1.8861385027428055,2,succeeded,

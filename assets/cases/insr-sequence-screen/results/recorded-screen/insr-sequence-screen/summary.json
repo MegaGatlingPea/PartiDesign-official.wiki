@@ -1,0 +1,1 @@
+{"candidates": 2, "metric_units": {"binder_iptm": "0..1", "boltz2_affinity_pred_value": "log10(IC50 in micromolar)", "design_ipsae": "0..1", "design_plddt": "0..1", "ligand_iptm": "0..1"}, "pocket_filter": false, "requested_jobs": 2, "requested_structures": 2, "statuses": {"complete": 2}, "task": "insr-sequence-screen"}

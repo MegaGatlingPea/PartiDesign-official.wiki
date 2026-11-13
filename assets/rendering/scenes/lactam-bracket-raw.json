@@ -1,0 +1,170 @@
+{
+  "width": 900,
+  "height": 900,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "peptide",
+      "selection": [
+        {
+          "chain": "P"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "alpha": 0.1
+      }
+    },
+    {
+      "id": "endpoints",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            1,
+            9
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "sizeFactor": 0.2,
+        "ignoreHydrogens": true,
+        "quality": "high"
+      }
+    },
+    {
+      "id": "bond",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            1
+          ],
+          "atoms": [
+            "N"
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            9
+          ],
+          "atoms": [
+            "CD"
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "uniform",
+        "value": "#db8e35"
+      },
+      "params": {
+        "sizeFactor": 0.23,
+        "quality": "high"
+      }
+    }
+  ],
+  "camera": {
+    "focus": [
+      {
+        "chain": "P",
+        "residues": [
+          1,
+          9
+        ]
+      }
+    ],
+    "padding": 1.25,
+    "direction": [
+      -0.34344153614243833,
+      -0.9391740580170015,
+      0.0
+    ],
+    "up": [
+      0.153357927676322,
+      -0.056080640016808826,
+      0.986578079948125
+    ],
+    "radius": 8.5
+  },
+  "requiredBonds": [
+    {
+      "id": "lactam",
+      "layer": "endpoints",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            1
+          ],
+          "atoms": [
+            "N"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            9
+          ],
+          "atoms": [
+            "CD"
+          ]
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            1
+          ],
+          "atoms": [
+            "N"
+          ]
+        }
+      ],
+      "text": "N1",
+      "color": "#233446",
+      "params": {
+        "textSize": 0.6,
+        "scaleByRadius": false,
+        "offsetZ": 3
+      }
+    },
+    {
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            9
+          ],
+          "atoms": [
+            "CD"
+          ]
+        }
+      ],
+      "text": "CD9",
+      "color": "#233446",
+      "params": {
+        "textSize": 0.6,
+        "scaleByRadius": false,
+        "offsetZ": 3
+      }
+    }
+  ]
+}

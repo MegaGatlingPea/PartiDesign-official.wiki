@@ -1,0 +1,2 @@
+candidate_id,parent_id,family_id,design_score,selected,reason,duplicate_of,cluster_id,representative_id
+final_c0000001,r001_c0000001,r001_c0000001,0.7194344444444443,True,selected,,,final_c0000001

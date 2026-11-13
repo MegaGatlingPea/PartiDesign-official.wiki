@@ -1,0 +1,39 @@
+pdl1-fv:
+  format: antibody
+  sample_num: 2
+  antibody:
+    scaffold:
+    - adalimumab.6cr1
+    - belimumab.5y9k
+    chains:
+      VH: H
+      VL: L
+    template: true
+    design:
+      VH:
+        cdrs:
+        - CDR1
+        - CDR2
+        - CDR3
+        lengths:
+          CDR1: official
+          CDR2: official
+          CDR3: official
+        framework: false
+      VL:
+        cdrs:
+        - CDR1
+        - CDR2
+        - CDR3
+        lengths:
+          CDR1: official
+          CDR2: official
+          CDR3: official
+        framework: false
+  antigen:
+    input: inputs/7uxq.cif
+    crop:
+      include:
+      - A
+  score: false
+  postprocess: false

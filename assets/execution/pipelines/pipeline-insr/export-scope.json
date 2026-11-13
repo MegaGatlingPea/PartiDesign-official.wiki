@@ -1,0 +1,58 @@
+{
+  "run": "pipeline-insr",
+  "source": "/home/megagatlingpea/test_release/wiki-20261113/runs/pipeline-insr",
+  "whole_run_status": "complete",
+  "scope": "whole completed pipeline",
+  "stages": [
+    {
+      "case": "insr-binder",
+      "stage": "final",
+      "native_state_path": "insr-binder/final/.work/state.json",
+      "summary": {
+        "task": "insr-binder",
+        "stage": "final",
+        "method": "esmfold2-standard",
+        "parent_count": 1,
+        "proposal_count": 1,
+        "unique_sequence_count": 1,
+        "unique_request_count": 1,
+        "cache_hits": 0,
+        "actual_prediction_count": 1,
+        "passing_count": 0,
+        "duplicate_count": 0,
+        "selected_count": 0,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    },
+    {
+      "case": "insr-binder",
+      "stage": "round_1",
+      "native_state_path": "insr-binder/round_1/.work/state.json",
+      "summary": {
+        "task": "insr-binder",
+        "stage": "round_1",
+        "method": "esmfold2-fast",
+        "parent_count": 2,
+        "proposal_count": 4,
+        "unique_sequence_count": 4,
+        "unique_request_count": 4,
+        "cache_hits": 0,
+        "actual_prediction_count": 4,
+        "passing_count": 1,
+        "duplicate_count": 0,
+        "selected_count": 1,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    }
+  ]
+}

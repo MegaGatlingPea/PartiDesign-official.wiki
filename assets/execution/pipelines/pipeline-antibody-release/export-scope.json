@@ -1,0 +1,83 @@
+{
+  "run": "pipeline-antibody-release",
+  "source": "/home/megagatlingpea/test_release/wiki-20261113/runs/pipeline-antibody-release",
+  "whole_run_status": "complete",
+  "scope": "whole completed pipeline",
+  "stages": [
+    {
+      "case": "pdl1-cdr3",
+      "stage": "round_1",
+      "native_state_path": "pdl1-cdr3/round_1/.work/state.json",
+      "summary": {
+        "task": "pdl1-cdr3",
+        "stage": "round_1",
+        "method": "esmfold2-fast",
+        "parent_count": 2,
+        "proposal_count": 4,
+        "unique_sequence_count": 4,
+        "unique_request_count": 4,
+        "cache_hits": 0,
+        "actual_prediction_count": 4,
+        "passing_count": 0,
+        "duplicate_count": 0,
+        "selected_count": 0,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    },
+    {
+      "case": "pdl1-framework",
+      "stage": "round_1",
+      "native_state_path": "pdl1-framework/round_1/.work/state.json",
+      "summary": {
+        "task": "pdl1-framework",
+        "stage": "round_1",
+        "method": "esmfold2-fast",
+        "parent_count": 2,
+        "proposal_count": 4,
+        "unique_sequence_count": 4,
+        "unique_request_count": 4,
+        "cache_hits": 0,
+        "actual_prediction_count": 4,
+        "passing_count": 0,
+        "duplicate_count": 0,
+        "selected_count": 0,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    },
+    {
+      "case": "tnfr1-scaffolds",
+      "stage": "round_1",
+      "native_state_path": "tnfr1-scaffolds/round_1/.work/state.json",
+      "summary": {
+        "task": "tnfr1-scaffolds",
+        "stage": "round_1",
+        "method": "esmfold2-fast",
+        "parent_count": 3,
+        "proposal_count": 6,
+        "unique_sequence_count": 6,
+        "unique_request_count": 6,
+        "cache_hits": 0,
+        "actual_prediction_count": 6,
+        "passing_count": 0,
+        "duplicate_count": 0,
+        "selected_count": 0,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+preset: antibody
+recycle: 1
+initial:
+  partial:
+    enabled: true
+    fraction: 0.625
+    replicas: 1
+    include_parent: true
+rounds:
+  1:
+    sequence:
+      mpnn:
+        count: 1
+final:
+  validation:
+    mol1_constraint:
+      samples: 1

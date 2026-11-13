@@ -1,0 +1,135 @@
+2026-11-14 00:31:40,964	INFO worker.py:2007 -- Started a local Ray instance.
+/mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/ray/_private/worker.py:2046: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+Resident mpnn pool: 2 workers, 0.0625 GPU / 1 CPU each
+[mdm2-whl] round 1 MPNN: 2/2 parents
+Resident esmfold2-fast pool: 1 workers, 1 GPU / 1 CPU each
+[36m(pid=gcs_server)[0m [2026-11-14 00:32:08,486 E 3618879 3618879] (gcs_server) gcs_server.cc:303: Failed to establish connection to the event+metrics exporter agent. Events and metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[33m(raylet)[0m [2026-11-14 00:32:10,903 E 3619168 3619168] (raylet) main.cc:1032: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(pid=3619260)[0m [2026-11-14 00:32:12,598 E 3619260 3619610] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[2026-11-14 00:32:12,736 E 3618447 3619259] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3620803)[0m {"timestamp": "2026-11-14T00:32:26+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: transformer_engine is not installed; falling back to pure-PyTorch LayerNorm+Linear / LayerNorm+MLP. Outputs will differ numerically — measured on the unnormalized residual stream (before the final LayerNorm), ~O(10) max-diff in fp32 and ~O(100) in bf16; after the final LayerNorm these shrink to a few ULP and perplexity stays within rounding noise. Install with `pip install transformer-engine[pytorch]` to enable fused fp32-reduction LayerNorm."}
+[36m(_ResourceOwner pid=3620803)[0m {"timestamp": "2026-11-14T00:32:26+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: neither xformers nor flash-attn is installed; falling back to PyTorch ``F.scaled_dot_product_attention``. The attention reduction order in bf16 differs from a fused kernel by ~1 bf16 ULP per attention block; compounded across the 80-block stack this reaches ~O(100) max-diff on the unnormalized residual stream. Install xformers (preferred) with `pip install xformers` for a fused attention kernel."}
+[36m(_ResourceOwner pid=3620803)[0m {"timestamp": "2026-11-14T00:32:26+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: flash-attn rotary kernel not installed; falling back to pure-PyTorch RoPE. For faster GPU inference run `pip install flash-attn`."}
+[36m(_ResourceOwner pid=3620803)[0m {"timestamp": "2026-11-14T00:32:26+08:00", "source": "esmfold2_native_stderr", "line": "`torch_dtype` is deprecated! Use `dtype` instead!"}
+[36m(pid=3619263)[0m [2026-11-14 00:32:12,642 E 3619263 3620033] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14[32m [repeated 13x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(_ResourceOwner pid=3620803)[0m {"timestamp": "2026-11-14T00:32:36+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]"}
+[36m(_ResourceOwner pid=3620803)[0m [2026-11-14 00:32:26,899 E 3620803 3621032] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3620803)[0m {"timestamp": "2026-11-14T00:32:38+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  17%|█▋        | 1/6 [00:02<00:11,  2.39s/it]"}
+[36m(_ResourceOwner pid=3620803)[0m {"timestamp": "2026-11-14T00:32:41+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  33%|███▎      | 2/6 [00:04<00:09,  2.43s/it]"}
+[36m(_ResourceOwner pid=3620803)[0m {"timestamp": "2026-11-14T00:32:43+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  50%|█████     | 3/6 [00:07<00:07,  2.41s/it]"}
+[36m(_ResourceOwner pid=3620803)[0m {"timestamp": "2026-11-14T00:32:46+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  67%|██████▋   | 4/6 [00:09<00:04,  2.42s/it]"}
+[36m(_ResourceOwner pid=3620803)[0m {"timestamp": "2026-11-14T00:32:46+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  83%|████████▎ | 5/6 [00:12<00:02,  2.41s/it]"}
+[36m(_ResourceOwner pid=3620803)[0m {"timestamp": "2026-11-14T00:32:46+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  1.73s/it]"}
+[36m(_ResourceOwner pid=3620803)[0m {"timestamp": "2026-11-14T00:32:46+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  2.08s/it]"}
+{"timestamp": "2026-11-14T00:33:06+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.223449, "status": "complete"}
+[mdm2-whl] round 1 proposal 1/4 (esmfold2-fast, predicted, passing=0)
+{"timestamp": "2026-11-14T00:33:08+08:00", "phase": "metrics_finished", "seq_index": 1, "seconds": 0.212411, "status": "complete"}
+[mdm2-whl] round 1 proposal 2/4 (esmfold2-fast, predicted, passing=1)
+{"timestamp": "2026-11-14T00:33:17+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.216737, "status": "complete"}
+[mdm2-whl] round 1 proposal 3/4 (esmfold2-fast, predicted, passing=0)
+{"timestamp": "2026-11-14T00:33:19+08:00", "phase": "metrics_finished", "seq_index": 1, "seconds": 0.211904, "status": "complete"}
+[mdm2-whl] round 1 proposal 4/4 (esmfold2-fast, predicted, passing=0)
+[mdm2-whl] round_1: selected 1, optimized 0, continuing 1
+Resident mpnn pool: 2 workers, 0.0625 GPU / 1 CPU each
+[mdm2-multibridge] round 1 MPNN: 2/2 parents
+Resident esmfold2-fast pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3625784)[0m [2026-11-14 00:34:10,794 E 3625784 3625869] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3625784)[0m {"timestamp": "2026-11-14T00:34:11+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: transformer_engine is not installed; falling back to pure-PyTorch LayerNorm+Linear / LayerNorm+MLP. Outputs will differ numerically — measured on the unnormalized residual stream (before the final LayerNorm), ~O(10) max-diff in fp32 and ~O(100) in bf16; after the final LayerNorm these shrink to a few ULP and perplexity stays within rounding noise. Install with `pip install transformer-engine[pytorch]` to enable fused fp32-reduction LayerNorm."}
+[36m(_ResourceOwner pid=3625784)[0m {"timestamp": "2026-11-14T00:34:11+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: neither xformers nor flash-attn is installed; falling back to PyTorch ``F.scaled_dot_product_attention``. The attention reduction order in bf16 differs from a fused kernel by ~1 bf16 ULP per attention block; compounded across the 80-block stack this reaches ~O(100) max-diff on the unnormalized residual stream. Install xformers (preferred) with `pip install xformers` for a fused attention kernel."}
+[36m(_ResourceOwner pid=3625784)[0m {"timestamp": "2026-11-14T00:34:11+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: flash-attn rotary kernel not installed; falling back to pure-PyTorch RoPE. For faster GPU inference run `pip install flash-attn`."}
+[36m(_ResourceOwner pid=3625784)[0m {"timestamp": "2026-11-14T00:34:11+08:00", "source": "esmfold2_native_stderr", "line": "`torch_dtype` is deprecated! Use `dtype` instead!"}
+[36m(_ResourceOwner pid=3625784)[0m {"timestamp": "2026-11-14T00:34:21+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]"}
+[36m(_ResourceOwner pid=3625784)[0m {"timestamp": "2026-11-14T00:34:23+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  17%|█▋        | 1/6 [00:02<00:11,  2.39s/it]"}
+[36m(_ResourceOwner pid=3625784)[0m {"timestamp": "2026-11-14T00:34:25+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  33%|███▎      | 2/6 [00:04<00:09,  2.43s/it]"}
+[36m(_ResourceOwner pid=3625784)[0m {"timestamp": "2026-11-14T00:34:28+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  50%|█████     | 3/6 [00:07<00:07,  2.40s/it]"}
+[36m(_ResourceOwner pid=3625784)[0m {"timestamp": "2026-11-14T00:34:30+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  67%|██████▋   | 4/6 [00:09<00:04,  2.42s/it]"}
+[36m(_ResourceOwner pid=3625784)[0m {"timestamp": "2026-11-14T00:34:31+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  83%|████████▎ | 5/6 [00:12<00:02,  2.42s/it]"}
+[36m(_ResourceOwner pid=3625784)[0m {"timestamp": "2026-11-14T00:34:31+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  1.74s/it]"}
+[36m(_ResourceOwner pid=3625784)[0m {"timestamp": "2026-11-14T00:34:31+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  2.09s/it]"}
+{"timestamp": "2026-11-14T00:34:51+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.856579, "status": "complete"}
+[mdm2-multibridge] round 1 proposal 1/4 (esmfold2-fast, predicted, passing=0)
+{"timestamp": "2026-11-14T00:34:53+08:00", "phase": "metrics_finished", "seq_index": 1, "seconds": 0.242219, "status": "complete"}
+[mdm2-multibridge] round 1 proposal 2/4 (esmfold2-fast, predicted, passing=0)
+{"timestamp": "2026-11-14T00:34:55+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.246926, "status": "complete"}
+[mdm2-multibridge] round 1 proposal 3/4 (esmfold2-fast, predicted, passing=0)
+{"timestamp": "2026-11-14T00:34:58+08:00", "phase": "metrics_finished", "seq_index": 1, "seconds": 0.437387, "status": "complete"}
+[mdm2-multibridge] round 1 proposal 4/4 (esmfold2-fast, predicted, passing=0)
+[mdm2-multibridge] round_1: selected 0, optimized 0, continuing 0
+Resident esmfold2-fast pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3629614)[0m [2026-11-14 00:35:36,293 E 3629614 3630129] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3629614)[0m {"timestamp": "2026-11-14T00:35:39+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: transformer_engine is not installed; falling back to pure-PyTorch LayerNorm+Linear / LayerNorm+MLP. Outputs will differ numerically — measured on the unnormalized residual stream (before the final LayerNorm), ~O(10) max-diff in fp32 and ~O(100) in bf16; after the final LayerNorm these shrink to a few ULP and perplexity stays within rounding noise. Install with `pip install transformer-engine[pytorch]` to enable fused fp32-reduction LayerNorm."}
+[36m(_ResourceOwner pid=3629614)[0m {"timestamp": "2026-11-14T00:35:39+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: neither xformers nor flash-attn is installed; falling back to PyTorch ``F.scaled_dot_product_attention``. The attention reduction order in bf16 differs from a fused kernel by ~1 bf16 ULP per attention block; compounded across the 80-block stack this reaches ~O(100) max-diff on the unnormalized residual stream. Install xformers (preferred) with `pip install xformers` for a fused attention kernel."}
+[36m(_ResourceOwner pid=3629614)[0m {"timestamp": "2026-11-14T00:35:39+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: flash-attn rotary kernel not installed; falling back to pure-PyTorch RoPE. For faster GPU inference run `pip install flash-attn`."}
+[36m(_ResourceOwner pid=3629614)[0m {"timestamp": "2026-11-14T00:35:39+08:00", "source": "esmfold2_native_stderr", "line": "`torch_dtype` is deprecated! Use `dtype` instead!"}
+[36m(_ResourceOwner pid=3629614)[0m {"timestamp": "2026-11-14T00:35:50+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]"}
+[36m(_ResourceOwner pid=3629614)[0m {"timestamp": "2026-11-14T00:35:52+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  17%|█▋        | 1/6 [00:02<00:11,  2.38s/it]"}
+[36m(_ResourceOwner pid=3629614)[0m {"timestamp": "2026-11-14T00:35:55+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  33%|███▎      | 2/6 [00:04<00:09,  2.42s/it]"}
+[36m(_ResourceOwner pid=3629614)[0m {"timestamp": "2026-11-14T00:35:57+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  50%|█████     | 3/6 [00:07<00:07,  2.41s/it]"}
+[36m(_ResourceOwner pid=3629614)[0m {"timestamp": "2026-11-14T00:35:59+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  67%|██████▋   | 4/6 [00:09<00:04,  2.43s/it]"}
+[36m(_ResourceOwner pid=3629614)[0m {"timestamp": "2026-11-14T00:36:00+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  83%|████████▎ | 5/6 [00:12<00:02,  2.43s/it]"}
+[36m(_ResourceOwner pid=3629614)[0m {"timestamp": "2026-11-14T00:36:00+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  1.75s/it]"}
+[36m(_ResourceOwner pid=3629614)[0m {"timestamp": "2026-11-14T00:36:00+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  2.09s/it]"}
+{"timestamp": "2026-11-14T00:36:16+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.186989, "status": "complete"}
+[kras-pose-dock] round 1 proposal 1/2 (esmfold2-fast, predicted, passing=1)
+{"timestamp": "2026-11-14T00:36:28+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.185003, "status": "complete"}
+[kras-pose-dock] round 1 proposal 2/2 (esmfold2-fast, cache, passing=1)
+[kras-pose-dock] round_1: selected 1, optimized 0, continuing 1
+Resident esmfold2-standard pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3635106)[0m [2026-11-14 00:37:07,520 E 3635106 3635400] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3635106)[0m {"timestamp": "2026-11-14T00:37:08+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: transformer_engine is not installed; falling back to pure-PyTorch LayerNorm+Linear / LayerNorm+MLP. Outputs will differ numerically — measured on the unnormalized residual stream (before the final LayerNorm), ~O(10) max-diff in fp32 and ~O(100) in bf16; after the final LayerNorm these shrink to a few ULP and perplexity stays within rounding noise. Install with `pip install transformer-engine[pytorch]` to enable fused fp32-reduction LayerNorm."}
+[36m(_ResourceOwner pid=3635106)[0m {"timestamp": "2026-11-14T00:37:08+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: neither xformers nor flash-attn is installed; falling back to PyTorch ``F.scaled_dot_product_attention``. The attention reduction order in bf16 differs from a fused kernel by ~1 bf16 ULP per attention block; compounded across the 80-block stack this reaches ~O(100) max-diff on the unnormalized residual stream. Install xformers (preferred) with `pip install xformers` for a fused attention kernel."}
+[36m(_ResourceOwner pid=3635106)[0m {"timestamp": "2026-11-14T00:37:08+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: flash-attn rotary kernel not installed; falling back to pure-PyTorch RoPE. For faster GPU inference run `pip install flash-attn`."}
+[36m(_ResourceOwner pid=3635106)[0m {"timestamp": "2026-11-14T00:37:08+08:00", "source": "esmfold2_native_stderr", "line": "`torch_dtype` is deprecated! Use `dtype` instead!"}
+[36m(_ResourceOwner pid=3635106)[0m {"timestamp": "2026-11-14T00:37:18+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]"}
+[36m(_ResourceOwner pid=3635106)[0m {"timestamp": "2026-11-14T00:37:20+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  17%|█▋        | 1/6 [00:02<00:11,  2.40s/it]"}
+[36m(_ResourceOwner pid=3635106)[0m {"timestamp": "2026-11-14T00:37:23+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  33%|███▎      | 2/6 [00:04<00:09,  2.44s/it]"}
+[36m(_ResourceOwner pid=3635106)[0m {"timestamp": "2026-11-14T00:37:25+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  50%|█████     | 3/6 [00:07<00:07,  2.41s/it]"}
+[36m(_ResourceOwner pid=3635106)[0m {"timestamp": "2026-11-14T00:37:28+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  67%|██████▋   | 4/6 [00:09<00:04,  2.43s/it]"}
+[36m(_ResourceOwner pid=3635106)[0m {"timestamp": "2026-11-14T00:37:28+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  83%|████████▎ | 5/6 [00:12<00:02,  2.41s/it]"}
+[36m(_ResourceOwner pid=3635106)[0m {"timestamp": "2026-11-14T00:37:28+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  1.73s/it]"}
+[36m(_ResourceOwner pid=3635106)[0m {"timestamp": "2026-11-14T00:37:28+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  2.08s/it]"}
+{"timestamp": "2026-11-14T00:37:51+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.237786, "status": "complete"}
+[mdm2-whl] final proposal 1/1 (esmfold2-standard, predicted, passing=1)
+[mdm2-whl] final: selected 1, optimized 0, continuing 1
+Resident esmfold2-standard pool: 1 workers, 1 GPU / 1 CPU each
+[36m(_ResourceOwner pid=3636805)[0m [2026-11-14 00:38:29,096 E 3636805 3636886] core_worker_process.cc:842: Failed to establish connection to the metrics exporter agent. Metrics will not be exported. Exporter agent status: RpcError: Running out of retries to initialize the metrics agent. rpc_code: 14
+[36m(_ResourceOwner pid=3636805)[0m {"timestamp": "2026-11-14T00:38:32+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: transformer_engine is not installed; falling back to pure-PyTorch LayerNorm+Linear / LayerNorm+MLP. Outputs will differ numerically — measured on the unnormalized residual stream (before the final LayerNorm), ~O(10) max-diff in fp32 and ~O(100) in bf16; after the final LayerNorm these shrink to a few ULP and perplexity stays within rounding noise. Install with `pip install transformer-engine[pytorch]` to enable fused fp32-reduction LayerNorm."}
+[36m(_ResourceOwner pid=3636805)[0m {"timestamp": "2026-11-14T00:38:32+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: neither xformers nor flash-attn is installed; falling back to PyTorch ``F.scaled_dot_product_attention``. The attention reduction order in bf16 differs from a fused kernel by ~1 bf16 ULP per attention block; compounded across the 80-block stack this reaches ~O(100) max-diff on the unnormalized residual stream. Install xformers (preferred) with `pip install xformers` for a fused attention kernel."}
+[36m(_ResourceOwner pid=3636805)[0m {"timestamp": "2026-11-14T00:38:32+08:00", "source": "esmfold2_native_stderr", "line": "ESMC: flash-attn rotary kernel not installed; falling back to pure-PyTorch RoPE. For faster GPU inference run `pip install flash-attn`."}
+[36m(_ResourceOwner pid=3636805)[0m {"timestamp": "2026-11-14T00:38:32+08:00", "source": "esmfold2_native_stderr", "line": "`torch_dtype` is deprecated! Use `dtype` instead!"}
+[36m(_ResourceOwner pid=3636805)[0m {"timestamp": "2026-11-14T00:38:41+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]"}
+[36m(_ResourceOwner pid=3636805)[0m {"timestamp": "2026-11-14T00:38:44+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  17%|█▋        | 1/6 [00:02<00:11,  2.38s/it]"}
+[36m(_ResourceOwner pid=3636805)[0m {"timestamp": "2026-11-14T00:38:46+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  33%|███▎      | 2/6 [00:04<00:09,  2.43s/it]"}
+[36m(_ResourceOwner pid=3636805)[0m {"timestamp": "2026-11-14T00:38:49+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  50%|█████     | 3/6 [00:07<00:07,  2.40s/it]"}
+[36m(_ResourceOwner pid=3636805)[0m {"timestamp": "2026-11-14T00:38:51+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  67%|██████▋   | 4/6 [00:09<00:04,  2.43s/it]"}
+[36m(_ResourceOwner pid=3636805)[0m {"timestamp": "2026-11-14T00:38:52+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards:  83%|████████▎ | 5/6 [00:12<00:02,  2.42s/it]"}
+[36m(_ResourceOwner pid=3636805)[0m {"timestamp": "2026-11-14T00:38:52+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  1.74s/it]"}
+[36m(_ResourceOwner pid=3636805)[0m {"timestamp": "2026-11-14T00:38:52+08:00", "source": "esmfold2_native_stderr", "line": "Loading checkpoint shards: 100%|██████████| 6/6 [00:12<00:00,  2.09s/it]"}
+{"timestamp": "2026-11-14T00:39:11+08:00", "phase": "metrics_finished", "seq_index": 0, "seconds": 0.178943, "status": "complete"}
+[kras-pose-dock] final proposal 1/1 (esmfold2-standard, predicted, passing=1)
+[kras-pose-dock] final: selected 1, optimized 0, continuing 1
+Pipeline complete: /home/megagatlingpea/test_release/wiki-20261113/runs/pipeline-covalent-release
+	Command being timed: "/mnt/software/miniforge3/envs/partidesign/bin/python -m partidesign pipeline covalent-acceptance-tasks.yaml --config covalent-release-workflow.yaml --model-dir /home/megagatlingpea/workdir/partidesign-inference --from-run runs/all-design --out runs/pipeline-covalent-release --seed 20261113 --batch-size 8 --num-workers 4 --worker-gpus 1 --msa off --keep-cache"
+	User time (seconds): 86.85
+	System time (seconds): 21.87
+	Percent of CPU this job got: 23%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:51.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2966664
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2977927
+	Voluntary context switches: 502530
+	Involuntary context switches: 4203
+	Swaps: 0
+	File system inputs: 336
+	File system outputs: 4752
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

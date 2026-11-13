@@ -1,0 +1,99 @@
+{
+  "chains": [
+    {
+      "native_id": "A",
+      "source_id": "A",
+      "role": "context",
+      "modality": "protein",
+      "native_msa_depth": 1,
+      "query_only": true,
+      "tokens": 167,
+      "shared_reference": null,
+      "feature_nonquery_residues": 0,
+      "template_counts": {
+        "template_mask": 0,
+        "template_mask_cb": 0,
+        "template_mask_frame": 0
+      }
+    },
+    {
+      "native_id": "D",
+      "source_id": "D",
+      "role": "design",
+      "modality": "ligand",
+      "native_msa_depth": 1,
+      "query_only": true,
+      "tokens": 24,
+      "shared_reference": null,
+      "feature_nonquery_residues": 0,
+      "template_counts": {
+        "template_mask": 0,
+        "template_mask_cb": 0,
+        "template_mask_frame": 0
+      }
+    }
+  ],
+  "msa_feature_shape": [
+    1,
+    191
+  ],
+  "shared_paired_msa_file_used": false,
+  "template_feature_shapes": {
+    "template_mask": [
+      1,
+      191
+    ],
+    "template_mask_cb": [
+      1,
+      191
+    ],
+    "template_mask_frame": [
+      1,
+      191
+    ]
+  },
+  "msa_context": {
+    "chains": [],
+    "per_chain_policy": {
+      "A": {
+        "mode": "off",
+        "source": "colabfold",
+        "server_url": "https://api.colabfold.com",
+        "cache_dir": ".cache/af3_msa",
+        "cache_profile": null,
+        "database_dir": null,
+        "binaries_dir": null,
+        "search_workers": 2,
+        "cpu_budget": "auto",
+        "jackhmmer_n_cpu": 7,
+        "nhmmer_n_cpu": 7,
+        "timeout_seconds": 14400,
+        "database_revision": null,
+        "refresh": false,
+        "templates": false,
+        "max_template_date": "2021-09-30"
+      }
+    },
+    "resolve_msa_overlaps": false,
+    "max_templates": 0,
+    "policy": {
+      "mode": "off",
+      "templates": false
+    }
+  },
+  "private_input_compatibility": {
+    "applied": false
+  },
+  "chemistry_inventory": null,
+  "pocket_conditioning": {
+    "declared": false,
+    "applied": false
+  },
+  "adapter_revision": "shared_context_exact_templates_v1",
+  "phase": "structure",
+  "seed": 101,
+  "recycling_steps": 3,
+  "sampling_steps": 200,
+  "diffusion_samples": 1,
+  "max_parallel_samples": 1
+}

@@ -1,0 +1,1828 @@
+diff --git a/src/design/rewards/af3_worker.py b/src/design/rewards/af3_worker.py
+index 55a8513..28c9e14 100644
+--- a/src/design/rewards/af3_worker.py
++++ b/src/design/rewards/af3_worker.py
+@@ -1284,11 +1284,18 @@ def _add_authoritative_component_graphs(
+         rows_by_native_name.setdefault(
+             str(row.get("native_atom_name", "")).strip(), []
+         ).append(row)
++      # A native CCD graph uses native atom names.  Its restored rows already
++      # carry the verified UID aliases, including names that collide at source.
++      primary_rows, fallback_rows = (
++          (rows_by_native_name, rows_by_name)
++          if graph["component_id"] in native_components
++          else (rows_by_name, rows_by_native_name)
++      )
+       for atom in graph["atoms"]:
+         graph_name = str(atom["name"])
+-        candidates = rows_by_name.get(graph_name, [])
++        candidates = primary_rows.get(graph_name, [])
+         if len(candidates) != 1:
+-          candidates = rows_by_native_name.get(graph_name, [])
++          candidates = fallback_rows.get(graph_name, [])
+         if (not candidates and graph_name == "OXT" and atom["element"] == "O"
+             and all(row.get("mol_type") == "protein" for row in instance)):
+           # Product polymer inventories may omit terminal oxygen. Keep its
+@@ -1729,31 +1736,34 @@ def _restore_authoritative_cif(
+         raise AF3InputError(f"native chain {native_chain!r} has no valid modality")
+       modality = next(iter(modality_values))
+     native_res_name = str(atom.get("res_name", ""))
+-    source_atom = source_atoms_by_key.get((*source_key, native_atom_name))
+-    if source_atom is None:
+-      mapped_uid = native_atom_source_uids.get((native_chain, native_atom_name))
+-      if mapped_uid is not None:
+-        candidate = source_atoms_by_uid.get(mapped_uid)
+-        if candidate is None:
+-          raise AF3InputError(
+-              f"native atom {native_chain!r}/{native_atom_name!r} maps to "
+-              f"unknown source atom UID {mapped_uid}"
+-          )
+-        if (
+-            str(candidate.get("chain_id", "")) != source_chain
+-            or int(candidate.get("res_id", 0)) != source_res_id
+-            or str(candidate.get("ins_code", "")) != source_ins_code
+-        ):
+-          raise AF3InputError(
+-              f"native atom {native_chain!r}/{native_atom_name!r} maps outside "
+-              "its source residue"
+-          )
+-        candidate_element = str(candidate.get("element", "")).strip().upper()
+-        if candidate_element and atom_elements and candidate_element != atom_elements[atom_index]:
+-          raise AF3InputError(
+-              f"native atom {native_chain!r}/{native_atom_name!r} changed source element"
+-          )
+-        source_atom = candidate
++    # Verified native aliases are authoritative even when their atom names
++    # coincide with a different source atom in the same residue.
++    mapped_uid = native_atom_source_uids.get((native_chain, native_atom_name))
++    source_atom = None
++    if mapped_uid is not None:
++      candidate = source_atoms_by_uid.get(mapped_uid)
++      if candidate is None:
++        raise AF3InputError(
++            f"native atom {native_chain!r}/{native_atom_name!r} maps to "
++            f"unknown source atom UID {mapped_uid}"
++        )
++      if (
++          str(candidate.get("chain_id", "")) != source_chain
++          or int(candidate.get("res_id", 0)) != source_res_id
++          or str(candidate.get("ins_code", "")) != source_ins_code
++      ):
++        raise AF3InputError(
++            f"native atom {native_chain!r}/{native_atom_name!r} maps outside "
++            "its source residue"
++        )
++      candidate_element = str(candidate.get("element", "")).strip().upper()
++      if candidate_element and atom_elements and candidate_element != atom_elements[atom_index]:
++        raise AF3InputError(
++            f"native atom {native_chain!r}/{native_atom_name!r} changed source element"
++        )
++      source_atom = candidate
++    else:
++      source_atom = source_atoms_by_key.get((*source_key, native_atom_name))
+     if (modality == "protein" and native_atom_name == "OXT" and source_atom is None
+         and source_key in occupied_carbonyls):
+       omitted_native_oxt.add((native_chain, native_res_id, native_res_name, native_atom_name))
+diff --git a/src/pipeline/state.py b/src/pipeline/state.py
+index 72ba750..c083fa3 100644
+--- a/src/pipeline/state.py
++++ b/src/pipeline/state.py
+@@ -472,6 +472,29 @@ def _protected_ligand_chains(record,chains,labels):
+     return protected_ligand_chains(record,chains,labels)
+ 
+ 
++def _named_ccd_atom_maps(record,target):
++    """Prove both complete authored CCD graphs before giving names authority."""
++    from src.validate.ligands import resolve_design_ccd_ligands
++    from src.validate.ligand_metrics import atom_mapping, named_atom_mapping
++    source=record.atoms
++    named_ccd=resolve_design_ccd_ligands(record,source,
++        design_chains=record.design_chains)[0]
++    if not named_ccd:
++        return {}
++    target_ccd=resolve_design_ccd_ligands(record,target,
++        design_chains=tuple(named_ccd))[0]
++    if target_ccd!=named_ccd:
++        raise ValueError("refold changed authored design ligand CCD identity")
++    return {chain:atom_mapping(source,target,chain,chain,
++                authoritative_mapping=named_atom_mapping(source,target,chain))
++            for chain in named_ccd}
++
++
++def _ligand_graphs(atoms,chains):
++    from src.validate.ligand_metrics import _adjacency, _heavy_indices
++    return {chain:_adjacency(atoms,_heavy_indices(atoms,chain)[0]) for chain in chains}
++
++
+ def restore_context_aliases(parent_record,target_cif,*,atoms=None):
+     """Restore public ligand aliases using the native chemical mapping."""
+     import numpy as np
+@@ -495,11 +518,15 @@ def restore_context_aliases(parent_record,target_cif,*,atoms=None):
+             entries[chain]=designed[chain]
+     protected=_protected_ligand_chains(parent_record,
+         [chain for chain in chains if chain in parent_record.design_chains],labels)
++    named_maps=_named_ccd_atom_maps(parent_record,target)
+     replacements={}
+     for chain in chains:
+         try:
+-            mapping=atom_mapping(source,target,chain,chain,trusted_smiles=entries[chain].get("smiles"),
+-                allow_symmetric_graph=chain in parent_record.design_chains and chain not in protected)
++            if chain in named_maps:
++                mapping=named_maps[chain]
++            else:
++                mapping=atom_mapping(source,target,chain,chain,trusted_smiles=entries[chain].get("smiles"),
++                    allow_symmetric_graph=chain in parent_record.design_chains and chain not in protected)
+         except ValueError as exc:
+             if chain in protected and "ambiguous" in str(exc):
+                 raise ValueError(f"protected design ligand {chain!r} atom correspondence is ambiguous") from exc
+@@ -520,9 +547,18 @@ class _InvariantBaseline:
+     special_edges: tuple
+     context: _ContextBaseline
+     ligand_identity: tuple
++    named_ligand_chains: frozenset[str]
++
++
++def _ligand_charge(atoms,index,*,witness=None):
++    charges=getattr(atoms,"formal_charge",None)
++    known=getattr(atoms,"formal_charge_known",None)
++    if charges is None or charges[index] is None or (known is not None and not known[index]):
++        return witness
++    return int(charges[index])
+ 
+ 
+-def _ligand_invariants(record):
++def _ligand_invariants(record,*,named_graphs=None,named_charges=None):
+     """Refolding must preserve each designed ligand's authoritative graph."""
+     from .selection import sequence_key
+     atoms=record.atoms
+@@ -538,20 +574,19 @@ def _ligand_invariants(record):
+             raise ValueError(f"design ligand {chain!r} lacks authoritative SMILES metadata")
+         identity=sequence_key((LigandIdentity(chain,entries[chain]["smiles"]),))
+         locators={i:(str(atoms.atom_name[i]),str(atoms.element[i])) for i in rows}
+-        charges=getattr(atoms,"formal_charge",None)
+-        known=getattr(atoms,"formal_charge_known",None)
+-        inventory=tuple(sorted((locators[i],None if charges is None or charges[i] is None or
+-            (known is not None and not known[i]) else int(charges[i])) for i in rows))
+-        # Compare aromatic/Kekule witnesses in the trusted molecule's graph;
+-        # never change the stored source or prediction bond representation.
+-        from src.design.rewards.af3_chemistry import molecule_graph, trusted_smiles
+-        trusted=molecule_graph(trusted_smiles(entries[chain]["smiles"]))
+-        graph=None
+-        if any(order==9 for _,_,order in trusted.bonds):
+-            from src.validate.ligand_metrics import _heavy_indices, _trusted_smiles_graphs
+-            heavy,_=_heavy_indices(atoms,chain)
+-            graph,_=_trusted_smiles_graphs(atoms,atoms,heavy,heavy,entries[chain]["smiles"],
+-                                           comparison_only=True)
++        inventory=tuple(sorted((locators[i],_ligand_charge(atoms,i,
++            witness=(named_charges or {}).get(i))) for i in rows))
++        # A fresh strict named CCD witness can compare in the parent's graph.
++        # Other ligands retain the existing trusted-SMILES normalization.
++        graph=(named_graphs or {}).get(chain)
++        if graph is None:
++            from src.design.rewards.af3_chemistry import molecule_graph, trusted_smiles
++            trusted=molecule_graph(trusted_smiles(entries[chain]["smiles"]))
++            if any(order==9 for _,_,order in trusted.bonds):
++                from src.validate.ligand_metrics import _heavy_indices, _trusted_smiles_graphs
++                heavy,_=_heavy_indices(atoms,chain)
++                graph,_=_trusted_smiles_graphs(atoms,atoms,heavy,heavy,entries[chain]["smiles"],
++                                               comparison_only=True)
+         edges=tuple(sorted((tuple(sorted((locators[int(a)],locators[int(b)]))),
+                             int(graph[int(a)][int(b)]) if graph is not None and int(a) in graph and int(b) in graph
+                             else int(order))
+@@ -588,6 +623,10 @@ def prepare_invariants(parent):
+     the input record or changing its atom inventory, graph, or conditions.
+     """
+     from src.validate.inputs import _locator_rows
++    from src.validate.ligands import resolve_design_ccd_ligands
++    named_ccd=resolve_design_ccd_ligands(parent,parent.atoms,
++        design_chains=parent.design_chains)[0]
++    named_graphs=_ligand_graphs(parent.atoms,named_ccd)
+     fixed=tuple(frozenset(parent.atoms.res_name[_locator_rows(parent.atoms,entry)])
+                 for entry in parent.fixed_restypes)
+     motifs=[]
+@@ -597,7 +636,8 @@ def prepare_invariants(parent):
+                       for pos in positions)
+     return _InvariantBaseline(parent,
+         tuple(len(residues(parent.atoms,chain)) for chain in parent.design_chains),
+-        fixed,tuple(motifs),special_edges(parent),_prepare_context(parent),_ligand_invariants(parent))
++        fixed,tuple(motifs),special_edges(parent),_prepare_context(parent),
++        _ligand_invariants(parent,named_graphs=named_graphs),frozenset(named_graphs))
+ 
+ 
+ def assert_invariants(parent,child,*,prepared=None):
+@@ -606,8 +646,24 @@ def assert_invariants(parent,child,*,prepared=None):
+         raise ValueError("prepared invariants belong to a different input record")
+     if parent.design_chains!=child.design_chains:
+         raise ValueError("refold changed design chain roles")
+-    ligand_identity=_ligand_invariants(parent) if prepared is None else prepared.ligand_identity
+-    if not _same_ligand_invariants(ligand_identity,_ligand_invariants(child)):
++    # Restoration is not an invariant proof: resolve both structures again and
++    # validate the complete named mapping, including available chemical facts.
++    named_maps=_named_ccd_atom_maps(parent,child.atoms)
++    named_graphs=_ligand_graphs(parent.atoms,named_maps)
++    if prepared is not None and prepared.named_ligand_chains!=frozenset(named_maps):
++        raise ValueError("prepared design ligand CCD authority changed")
++    child_graphs={chain:{mapping[left]:{mapping[right]:order for right,order in neighbors.items()}
++                        for left,neighbors in named_graphs[chain].items()}
++                  for chain,mapping in named_maps.items()}
++    # Complete proofs against the same CCD establish its charge identity even
++    # when refolding omits charge annotations. Use proven source facts only in
++    # this comparison; explicit conflicting target facts were rejected above.
++    child_charges={target:charge for mapping in named_maps.values() for source,target in mapping.items()
++                   if (charge:=_ligand_charge(parent.atoms,source)) is not None}
++    ligand_identity=(_ligand_invariants(parent,named_graphs=named_graphs) if prepared is None
++                     else prepared.ligand_identity)
++    if not _same_ligand_invariants(ligand_identity,_ligand_invariants(child,
++            named_graphs=child_graphs,named_charges=child_charges)):
+         raise ValueError("refold changed designed ligand SMILES or atom graph")
+     for index,chain in enumerate(parent.design_chains):
+         length=(len(residues(parent.atoms,chain)) if prepared is None
+diff --git a/src/validate/esmfold2.py b/src/validate/esmfold2.py
+index 048137b..73042e1 100644
+--- a/src/validate/esmfold2.py
++++ b/src/validate/esmfold2.py
+@@ -18,8 +18,8 @@ from partidesign.paths import (community_source, community_asset, asset_root, ca
+ from typing import Any, Iterator, Mapping
+ 
+ from .sequences import _decode_jsonish, _field, _initial_sequences, _row_field
+-from .ligands import (LigandResolutionError, resolve_context_ligands,
+-                      resolve_context_ligand_components)
++from .ligands import (LigandResolutionError, resolve_design_ccd_ligands,
++                      resolve_context_ligands, resolve_context_ligand_components)
+ 
+ 
+ class ESMFold2Error(RuntimeError):
+@@ -481,6 +481,14 @@ def _generic_payload(
+         except LigandResolutionError as exc:
+             raise ESMFold2Error(str(exc)) from exc
+         ligands.update(resolved_ligands)
++    try:
++        design_ligands, design_atom_names = resolve_design_ccd_ligands(
++            input_record, atoms, design_chains=design,
++        )
++    except LigandResolutionError as exc:
++        raise ESMFold2Error(str(exc)) from exc
++    ligands.update(design_ligands)
++    ligand_atom_names.update(design_atom_names)
+     row_design_sequence = _row_field(input_record, "design_sequence", "")
+     entity_values = getattr(atoms, "entity_uid", None)
+     if entity_values is None:
+diff --git a/src/validate/ligands.py b/src/validate/ligands.py
+index 4d69048..6b90345 100644
+--- a/src/validate/ligands.py
++++ b/src/validate/ligands.py
+@@ -259,7 +259,8 @@ def _canonical_fact(value: Any) -> Any | None:
+     if isinstance(value, np.generic):
+         value = value.item()
+     text = str(value).strip().lower()
+-    if text in {"", ".", "?", "none", "unknown", "unspecified", "nan"}:
++    if text in {"", ".", "?", "none", "unknown", "unspecified", "nan",
++                "n", "chi_unspecified"}:
+         return None
+     try:
+         number = float(value)
+@@ -277,7 +278,7 @@ def _atom_facts(atoms: Any, rows: Sequence[int]) -> tuple[tuple[tuple[str, Any],
+         charges = formal_charge_values(atoms, rows=rows)
+     except ValueError as exc:
+         raise LigandResolutionError(str(exc)) from exc
+-    fields: dict[str, np.ndarray] = {}
++    fields: dict[str, list[tuple[str, np.ndarray]]] = {}
+     length = len(np.asarray(getattr(atoms, "element")))
+     for field, names in _ATOM_FACT_ANNOTATIONS.items():
+         if field == "charge":
+@@ -286,18 +287,31 @@ def _atom_facts(atoms: Any, rows: Sequence[int]) -> tuple[tuple[tuple[str, Any],
+             if not hasattr(atoms, name):
+                 continue
+             values = np.asarray(getattr(atoms, name), dtype=object)
+-            if values.ndim == 1 and len(values) >= length:
+-                fields[field] = values
+-                break
++            if values.shape != (length,):
++                raise LigandResolutionError(
++                    f"ligand {field} annotation {name!r} has shape {values.shape}, expected {(length,)}"
++                )
++            fields.setdefault(field, []).append((name, values))
+     result = []
+     for position, row in enumerate(rows.tolist()):
+         values = []
+         if charges is not None and charges[position] is not None:
+             values.append(("charge", charges[position]))
+-        for field, array in fields.items():
+-            value = _canonical_fact(array[int(row)])
+-            if value is not None:
+-                values.append((field, value))
++        for field, aliases in fields.items():
++            known = None
++            known_alias = None
++            for alias, array in aliases:
++                value = _canonical_fact(array[int(row)])
++                if value is None:
++                    continue
++                if known is not None and known != value:
++                    raise LigandResolutionError(
++                        f"conflicting ligand {field} aliases at row {row}: "
++                        f"{known_alias}={known!r} versus {alias}={value!r}"
++                    )
++                known, known_alias = value, alias
++            if known is not None:
++                values.append((field, known))
+         result.append(tuple(sorted(values)))
+     return tuple(result)
+ 
+@@ -432,9 +446,9 @@ def _rdkit_graph(molecule: Any, *, preserve_kekule: bool = False) -> _Graph:
+         # zero so a target-side explicit non-zero charge cannot be accepted as
+         # an unspecified fact.
+         facts.append(("charge", charge))
+-        chiral = str(atom.GetChiralTag())
+-        if chiral != "CHI_UNSPECIFIED":
+-            facts.append(("stereo", chiral.lower()))
++        chiral = _canonical_fact(str(atom.GetChiralTag()))
++        if chiral is not None:
++            facts.append(("stereo", chiral))
+         isotope = int(atom.GetIsotope())
+         if isotope:
+             facts.append(("isotope", isotope))
+@@ -1105,6 +1119,159 @@ def resolve_context_ligand_components(
+     return entries, atom_names
+ 
+ 
++def resolve_design_ccd_ligands(
++    record: Any,
++    atoms: Any,
++    *,
++    design_chains: Sequence[str],
++) -> tuple[dict[str, dict[str, Any]], dict[int, str]]:
++    """Recover authored fixed CCD design ligands by exact named graph proof.
++
++    A saved CCD condition or independently verified complete type_bond source
++    authorizes this representation. ESMFold2's own CCD must match every
++    current named heavy atom, internal edge and available chemical fact.
++    Coordinates and symmetric graph mappings never supply atom identity.
++    """
++    labels = _canonical_chains(atoms)
++    modalities = np.asarray(atoms.mol_type).astype(str)
++    selected_chains = [str(chain) for chain in design_chains if np.any(
++        (labels == str(chain)) & (modalities == "ligand"))]
++    if not selected_chains:
++        return {}, {}
++    from .metadata import authoring_dir
++
++    task = authoring_dir(record)
++    if task is None:
++        return {}, {}
++    _, task_config, source_path = _task_config(task, allow_missing=True)
++    authored_design = _design_chains(task_config)
++    requests: dict[str, tuple[str, np.ndarray, Any | None]] = {}
++    source = None
++    for chain in selected_chains:
++        spec = _condition_for_chain(task_config, chain)
++        if spec is None or spec.get("mode") not in {"ccd", "type_bond"}:
++            continue
++        if chain not in authored_design:
++            raise LigandResolutionError(f"design ligand {chain!r} has no authored design authority")
++        rows = _rows_for_chain(atoms, chain)
++        if len(_component_rows(atoms, rows)) != 1:
++            raise LigandResolutionError(f"design ligand {chain!r} requires one complete CCD component")
++        source_component = None
++        if spec["mode"] == "type_bond":
++            from src.design.utils.ligand_identity import (
++                match_ligand_component_against_ccd, ligand_identity_matches_component,
++            )
++            if source_path is None:
++                raise LigandResolutionError(f"type_bond design ligand {chain!r} has no authoritative source")
++            if source is None:
++                source = _load_source(source_path)
++            source_rows = _rows_for_chain(source, chain)
++            source_component = source[source_rows].copy()
++            source_component.identity_condition[:] = True
++            identity = match_ligand_component_against_ccd(
++                source_component, range(len(source_component)),
++            )
++            if identity is None:
++                # type_bond also supports complete non-CCD source chemistry.
++                # It gains no named CCD authority from a component name alone.
++                continue
++            current = atoms[rows].copy()
++            current.identity_condition[:] = True
++            if not ligand_identity_matches_component(current, range(len(current)), identity):
++                raise LigandResolutionError(
++                    f"type_bond design ligand {chain!r} differs from its complete named source graph"
++                )
++            component = identity.component_id
++        else:
++            component = spec.get("ccd")
++            if (set(spec) != {"mode", "ccd"} or not isinstance(component, str)
++                    or not component or not component.isascii() or not component.isalnum()
++                    or component != component.upper()):
++                raise LigandResolutionError(f"design ligand {chain!r} lacks an exact authored CCD identity")
++        if set(np.asarray(atoms.res_name)[rows].astype(str)) != {component}:
++            raise LigandResolutionError(
++                f"design ligand {chain!r} does not retain its authored CCD component {component!r}"
++            )
++        _graph_from_atoms(atoms, rows)
++        heavy = rows[~np.isin(np.char.upper(np.asarray(atoms.element)[rows].astype(str)),
++                              ["H", "D", "T"])]
++        requests[chain] = (component, heavy, source_component)
++    if not requests:
++        return {}, {}
++
++    from partidesign.paths import community_asset
++    from rdkit import Chem
++    from src.design.rewards.af3_chemistry import (
++        source_graph, materialize_trusted_molecule, _explicit_atom_names,
++    )
++    from src.design.utils.notebook import _trusted_ccd_preview
++    from .sequences import _field, _row_field
++
++    supplied_entries = _field(record, "ligand_entries", {}) or {}
++    path = community_asset("esmfold2", Path(__file__).resolve().parents[2]) / "common" / "ccd.pkl"
++    try:
++        # Reuse the isolated cached asset reader; retain only requested RDKit
++        # binaries. No model, geometry inference or download is involved.
++        trusted = _trusted_ccd_preview(
++            str(path), tuple(sorted({component for component, _, _ in requests.values()})),
++            path.stat().st_mtime_ns,
++        )
++        entries: dict[str, dict[str, Any]] = {}
++        atom_names: dict[int, str] = {}
++        for chain, (component, rows, source_component) in requests.items():
++            molecule = Chem.RemoveHs(Chem.Mol(trusted[component].rdkit_binary))
++            native_names = tuple(atom.GetProp("name") for atom in molecule.GetAtoms())
++            if _explicit_atom_names(molecule) != native_names:
++                raise LigandResolutionError(f"CCD {component!r} lacks consistent exact native atom names")
++            supplied = supplied_entries.get(chain, {}) if isinstance(supplied_entries, Mapping) else {}
++            smiles = supplied.get("smiles") if isinstance(supplied, Mapping) else None
++            if (smiles is None or smiles == "") and len(selected_chains) == 1 and _row_field(record, "design_modality", "") == "ligand":
++                smiles = _row_field(record, "design_sequence", None)
++            if smiles is not None and smiles != "":
++                if not isinstance(smiles, str) or not smiles.strip():
++                    raise LigandResolutionError(f"design ligand {chain!r} has invalid authoritative SMILES")
++                declared = Chem.MolFromSmiles(smiles)
++                if declared is None or declared.GetNumAtoms() == 0:
++                    raise LigandResolutionError(f"design ligand {chain!r} has invalid authoritative SMILES")
++                # This checks complete chemical identity only; it supplies no
++                # atom correspondence. Direct canonical/isomeric comparison
++                # retains charge, isotopes and stereo without capping or
++                # tautomer/hydrogen changes to make a row fit the CCD.
++                if Chem.MolToSmiles(declared, canonical=True, isomericSmiles=True) != Chem.MolToSmiles(
++                    molecule, canonical=True, isomericSmiles=True,
++                ):
++                    raise LigandResolutionError(
++                        f"design ligand {chain!r} authoritative SMILES chemical identity differs from CCD {component!r}"
++                    )
++            native_facts = dict(zip(native_names, _rdkit_graph(molecule).atom_facts, strict=True))
++            proofs = [(atoms, rows)]
++            if source_component is not None:
++                proofs.append((source_component, np.arange(len(source_component))))
++            for current, selected in proofs:
++                graph = source_graph(current, selected, preserve_aromatic_orders=True)
++                if len(graph.names) != len(native_names) or set(graph.names) != set(native_names):
++                    raise LigandResolutionError(
++                        f"design ligand {chain!r} named heavy inventory differs from CCD {component!r}"
++                    )
++                # Exact name equality above forces this helper's named path;
++                # its whole-molecule aromatic proof retains known base orders,
++                # charges and hydrogen identity without an automorphism search.
++                materialize_trusted_molecule(graph, molecule)
++                for row, facts in zip(selected, _atom_facts(current, selected), strict=True):
++                    name = str(current.atom_name[row]).strip()
++                    if any(dict(native_facts[name]).get(field) != value
++                           for field, value in facts if field == "stereo"):
++                        raise LigandResolutionError(
++                            f"design ligand {chain!r} atom {name!r} stereo differs from CCD {component!r}"
++                        )
++            atom_names.update({int(atoms.atom_uid[row]): str(atoms.atom_name[row]).strip()
++                               for row in rows})
++            entries[chain] = {"ccd": [component]}
++        return entries, atom_names
++    except (OSError, ValueError) as exc:
++        raise LigandResolutionError(f"cannot resolve authored design CCD ligand: {exc}") from exc
++
++
+ def resolve_context_ligands(
+     task: Path,
+     atoms: Any,
+@@ -1224,6 +1391,7 @@ def ligand_request_identity(task: Path) -> dict[str, Any]:
+ __all__ = [
+     "LigandResolutionError",
+     "ligand_request_identity",
++    "resolve_design_ccd_ligands",
+     "resolve_context_ligand_components",
+     "resolve_context_ligands",
+ ]
+diff --git a/tests/chemistry/test_ligand_uid_restore.py b/tests/chemistry/test_ligand_uid_restore.py
+new file mode 100644
+index 0000000..a0b68e5
+--- /dev/null
++++ b/tests/chemistry/test_ligand_uid_restore.py
+@@ -0,0 +1,228 @@
++"""CPU restoration of verified ligand UIDs when native/source names collide."""
++from copy import deepcopy
++import csv
++import json
++import os
++from pathlib import Path
++from types import SimpleNamespace
++
++import numpy as np
++import pytest
++from biotite.structure import BondList
++from biotite.structure.io import pdbx
++from rdkit import Chem
++
++from src.design.rewards.af3_input import AF3InputError
++from src.design.rewards.af3_worker import _restore_authoritative_cif
++from src.design.utils.atoms import create_atom_array
++from src.design.utils.reader import read_structure
++from src.pipeline.state import assert_invariants, prepare_invariants, restore_context_aliases
++from src.validate.boltz2 import _BoltzCCD, _native_structure_view
++from src.validate.inputs import load_input
++
++SMILES = "Cc1ccc(O)cn1"
++NATIVE_NAMES = ("C15", "C11", "C12", "C13", "C14", "O9", "C10", "N8")
++SOURCE_NAMES = ("C9", "C13", "C12", "C11", "N5", "C10", "X1", "X2")
++COMPILER_INDICES = (2, 3, 4, 6, 7, 1, 5, 0)
++SOURCE_BY_NATIVE = {NATIVE_NAMES[index]: name
++                    for name, index in zip(SOURCE_NAMES, COMPILER_INDICES, strict=True)}
++
++
++def _edges(atoms, chain="L"):
++    names = {i: str(atoms.atom_name[i]) for i in range(len(atoms))
++             if str(atoms.label_asym_id[i]) == chain}
++    return {tuple(sorted((names[int(a)], names[int(b)]))): int(order)
++            for a, b, order in atoms.bonds.as_array()
++            if int(a) in names and int(b) in names}
++
++
++def _fixture(*, map_name="smiles_atom_map", legacy=False):
++    molecule = Chem.MolFromSmiles(SMILES)
++    native_names = tuple(SOURCE_BY_NATIVE[name] for name in NATIVE_NAMES) if legacy else NATIVE_NAMES
++    atoms = create_atom_array(len(native_names))
++    atoms.chain_id[:] = atoms.label_asym_id[:] = atoms.auth_asym_id[:] = "L"
++    atoms.res_id[:] = 1
++    atoms.res_name[:] = "LIG1"
++    atoms.mol_type[:] = "ligand"
++    atoms.atom_name[:] = native_names
++    atoms.coord[:] = np.arange(len(atoms) * 3).reshape(-1, 3)
++    atoms.coord_valid[:] = True
++    for atom, name in zip(molecule.GetAtoms(), native_names, strict=True):
++        atom.SetProp("name", name)
++        atoms.element[atom.GetIdx()] = atom.GetSymbol().upper()
++    orders = {Chem.BondType.SINGLE: 1, Chem.BondType.DOUBLE: 2, Chem.BondType.AROMATIC: 9}
++    atoms.bonds = BondList(len(atoms), np.asarray([
++        (bond.GetBeginAtomIdx(), bond.GetEndAtomIdx(), orders[bond.GetBondType()])
++        for bond in molecule.GetBonds()], dtype=np.uint32))
++    document = pdbx.CIFFile()
++    pdbx.set_structure(document, atoms, data_block="collision", include_bonds=True)
++    native_atoms = [dict(chain_id="L", res_id=1, res_name="LIG1", atom_name=name,
++                         atom_element=str(atoms.element[index]))
++                    for index, name in enumerate(native_names)]
++    locators = dict(chain_id="L", res_id=1, ins_code="", label_asym_id="L",
++                    label_seq_id=".", auth_asym_id="L", auth_seq_id="303",
++                    auth_ins_code="", source_format="cif")
++    ledger = [dict(locators, row=row, atom_uid=1336 + row, atom_name=name,
++                   res_name="LIG01", element=molecule.GetAtomWithIdx(index).GetSymbol().upper(),
++                   mol_type="ligand", is_design=True)
++              for row, (name, index) in enumerate(zip(SOURCE_NAMES, COMPILER_INDICES, strict=True))]
++    entry = dict(id="L", source_id="L", modality="ligand", role="design",
++                 input_semantics="ligand", ccd_ids=["LIG1"], smiles=SMILES)
++    if not legacy:
++        entry[map_name] = [dict(source_row=row, source_atom_uid=1336 + row,
++                               source_atom_name=name, compiler_atom_index=index,
++                               compiler_atom_name=f"A{index + 1}", native_atom_name=NATIVE_NAMES[index])
++                          for row, (name, index) in enumerate(zip(SOURCE_NAMES, COMPILER_INDICES, strict=True))]
++    payload = dict(chains=[entry], source_to_native_chain={"L": ["L"]},
++                   native_to_source_chain={"L": "L"}, source_atom_ledger=ledger,
++                   source_inter_residue_bonds=[], source_polymer_sequences={},
++                   source_residue_map={"L": [dict(locators, source_chain_id="L", source_res_id=1,
++                       source_ins_code="", source_observed_index=0, source_residue_uid=167,
++                       source_token_uid=167, row_indices=list(range(8)), source_polymer_position=0,
++                       source_break_before=False, source_graph_complete=True, source_entity_id="2")]},
++                   native_component_map={"LIG01": "LIG1"}, user_ccd=None)
++    return SimpleNamespace(payload=payload, text=document.serialize(),
++                           structure=SimpleNamespace(iter_atoms=lambda: iter(native_atoms)),
++                           ccd=_BoltzCCD({"LIG1": molecule}), atoms=atoms)
++
++
++@pytest.mark.parametrize("map_name", ["smiles_atom_map", "molecule_atom_map"])
++def test_verified_uid_mapping_precedes_coincident_native_name(tmp_path, map_name):
++    fixture = _fixture(map_name=map_name)
++    original = deepcopy(fixture.payload)
++    restored, _, rows = _restore_authoritative_cif(
++        fixture.structure, fixture.payload, fixture.text, ccd=fixture.ccd)
++    assert fixture.payload == original
++    assert [row["atom_name"] for row in rows] == [SOURCE_BY_NATIVE[name] for name in NATIVE_NAMES]
++    assert len({row["source_atom_uid"] for row in rows}) == 8
++    assert {row["source_atom_uid"] for row in rows} == set(range(1336, 1344))
++    for row in rows:
++        source = fixture.payload["source_atom_ledger"][row["source_atom_uid"] - 1336]
++        assert row["atom_name"] == source["atom_name"]
++    path = tmp_path / "restored.cif"
++    path.write_text(restored)
++    published = read_structure(path)
++    assert set(published.atom_name) == set(SOURCE_NAMES)
++    assert len(published) == len(set(published.atom_name)) == 8
++    expected = fixture.atoms.copy()
++    expected.atom_name[:] = [SOURCE_BY_NATIVE[name] for name in NATIVE_NAMES]
++    assert _edges(published) == _edges(expected)
++    np.testing.assert_array_equal(published.coord, fixture.atoms.coord)
++
++
++def test_missing_uid_map_preserves_legacy_name_matching(tmp_path):
++    fixture = _fixture(legacy=True)
++    restored, _, rows = _restore_authoritative_cif(
++        fixture.structure, fixture.payload, fixture.text, ccd=fixture.ccd)
++    path = tmp_path / "legacy.cif"
++    path.write_text(restored)
++    published = read_structure(path)
++    assert len({row["source_atom_uid"] for row in rows}) == 8
++    assert _edges(published) == _edges(fixture.atoms)
++
++
++@pytest.mark.parametrize("change,message", [
++    ("missing_uid", "no source atom UID"),
++    ("invalid_uid", "no source atom UID"),
++    ("unknown_uid", "unknown source atom UID"),
++    ("outside_residue", "maps outside its source residue"),
++    ("wrong_element", "changed source element"),
++    ("duplicate_uid", "duplicate atom"),
++    ("conflicting_map", "conflicting source atom UIDs"),
++    ("duplicate_ledger_uid", "duplicate source atom UID"),
++])
++def test_invalid_provided_uid_cannot_hide_behind_matching_name(change, message):
++    fixture = _fixture()
++    payload = fixture.payload
++    mapping = payload["chains"][0]["smiles_atom_map"]
++    # Native C12 also exists as a different source atom: each invalid record
++    # must be checked even though the legacy name lookup would find that atom.
++    row = mapping[0]
++    assert row["native_atom_name"] == "C12"
++    if change == "missing_uid":
++        del row["source_atom_uid"]
++    elif change == "invalid_uid":
++        row["source_atom_uid"] = "invalid"
++    elif change == "unknown_uid":
++        row["source_atom_uid"] = 90000
++    elif change == "outside_residue":
++        other = dict(payload["source_atom_ledger"][0], row=8, atom_uid=90000,
++                     chain_id="Q", label_asym_id="Q", auth_asym_id="Q")
++        payload["source_atom_ledger"].append(other)
++        row["source_atom_uid"] = 90000
++    elif change == "wrong_element":
++        row["source_atom_uid"] = 1342
++    elif change == "duplicate_uid":
++        row["source_atom_uid"] = 1337
++    elif change == "conflicting_map":
++        mapping.append(dict(row, source_atom_uid=1337))
++    elif change == "duplicate_ledger_uid":
++        payload["source_atom_ledger"][1]["atom_uid"] = 1336
++    with pytest.raises(AF3InputError, match=message):
++        _restore_authoritative_cif(fixture.structure, payload, fixture.text, ccd=fixture.ccd)
++
++
++@pytest.mark.parametrize("filename", ["sample1_score_rank2.cif", "sample2_score_rank1.cif"])
++def test_real_eight_atom_parents_replay_native_and_pipeline_state(tmp_path, filename):
++    root_text = os.environ.get("PARTIDESIGN_LIGAND_UID_REPLAY_ROOT")
++    if root_text is None:
++        pytest.skip("Set PARTIDESIGN_LIGAND_UID_REPLAY_ROOT to the saved wiki campaign")
++    root = Path(root_text)
++    run = root / "runs/pipeline-ordinary-tail"
++    design = run / "kras-two-sites/design"
++    with (design / "result.csv").open() as stream:
++        row = next(row for row in csv.DictReader(stream) if Path(row["filename"]).name == filename)
++    parent = load_input(design / filename, row, design)
++    native_root = run / ".work/prediction_cache/request_6/native"
++    processed = native_root / ".boltz2/processed"
++    payload_path = processed / "payload.json"
++    payload = json.loads(payload_path.read_text())
++    native_path = native_root / "complex_sample0/request_seq0_complex_sample0.native.cif"
++    molecule_path = processed / "native_molecules.json"
++    originals = {path: path.read_bytes() for path in (parent.path, payload_path, native_path, molecule_path)}
++    molecules = {name: Chem.Mol(bytes.fromhex(binary))
++                 for name, binary in json.loads(molecule_path.read_text()).items()}
++    source_by_uid = {int(uid): str(name) for uid, name in zip(parent.atoms.atom_uid, parent.atoms.atom_name)}
++    mapping = next(chain for chain in payload["chains"] if chain["id"] == "L")["smiles_atom_map"]
++    assert {entry["source_atom_name"] for entry in mapping} == set(SOURCE_NAMES)
++    assert all(source_by_uid[entry["source_atom_uid"]] == entry["source_atom_name"] for entry in mapping)
++    restored, _, rows = _restore_authoritative_cif(
++        _native_structure_view(native_path), payload, native_path.read_text(), ccd=_BoltzCCD(molecules))
++    ligand_rows = [row for row in rows if row["mol_type"] == "ligand"]
++    expected = {entry["native_atom_name"]: entry["source_atom_uid"] for entry in mapping}
++    assert len(ligand_rows) == len({row["atom_name"] for row in ligand_rows}) == 8
++    assert len({row["source_atom_uid"] for row in ligand_rows}) == 8
++    assert all(row["source_atom_uid"] == expected[row["native_atom_name"]] for row in ligand_rows)
++    path = tmp_path / (Path(filename).stem + "_replayed.cif")
++    path.write_text(restored)
++    published = read_structure(path)
++    native_site = next(iter(pdbx.CIFFile.deserialize(native_path.read_text()).values()))["atom_site"]
++    native_coordinates = np.column_stack([native_site[axis].as_array(float)
++                                          for axis in ("Cartn_x", "Cartn_y", "Cartn_z")]).astype(np.float32)
++    np.testing.assert_array_equal(published.coord,
++                                  native_coordinates[[row["native_atom_index"] for row in rows]])
++    names = {entry["native_atom_name"]: entry["source_atom_name"] for entry in mapping}
++    molecule = molecules["LIG1"]
++    orders = {Chem.BondType.SINGLE: 1, Chem.BondType.DOUBLE: 2,
++              Chem.BondType.TRIPLE: 3, Chem.BondType.AROMATIC: 9}
++    expected_edges = {tuple(sorted((names[bond.GetBeginAtom().GetProp("name")],
++                                    names[bond.GetEndAtom().GetProp("name")]))): orders[bond.GetBondType()]
++                      for bond in molecule.GetBonds()}
++    # The native CCD uses generic aromatic order 9; the authored parent uses
++    # aromatic Kekule 5/6. Check the exact native graph and every source edge,
++    # then exercise the existing trusted-SMILES chemistry proof below.
++    assert _edges(published) == expected_edges
++    assert set(_edges(published)) == set(_edges(parent.atoms))
++    assert all(expected_edges[edge] == order or (expected_edges[edge] == 9 and order in {5, 6, 7})
++               for edge, order in _edges(parent.atoms).items())
++    restored_atoms = restore_context_aliases(parent, path, atoms=published)
++    child = load_input(path, row, tmp_path)
++    assert set(restored_atoms.atom_name[restored_atoms.mol_type == "ligand"]) == set(SOURCE_NAMES)
++    assert_invariants(parent, child)
++    assert_invariants(parent, child, prepared=prepare_invariants(parent))
++    assert all(path.read_bytes() == content for path, content in originals.items())
++    print(json.dumps({"parent": str(parent.path), "replay": str(path),
++                      "ligand_atom_count": len(ligand_rows), "distinct_source_uids": 8,
++                      "source_uid_by_native_name": expected, "ligand_bonds": len(_edges(published)),
++                      "ligand_bond_orders": [[*edge, order] for edge, order in sorted(expected_edges.items())],
++                      "pipeline_restore_and_invariants": "passed"}))
+diff --git a/tests/esmfold2/test_named_ccd_design.py b/tests/esmfold2/test_named_ccd_design.py
+new file mode 100644
+index 0000000..2f8e958
+--- /dev/null
++++ b/tests/esmfold2/test_named_ccd_design.py
+@@ -0,0 +1,588 @@
++"""Exact named CCD linker proofs and native CPU endpoint resolution."""
++from dataclasses import replace
++from copy import deepcopy
++import csv
++import json
++import os
++from pathlib import Path
++
++import numpy as np
++import pytest
++import yaml
++from biotite.structure import BondList
++from rdkit import Chem
++
++from src.design.utils.atoms import create_atom_array, PROTEIN_RES_ATOMS
++from src.design.utils.chemistry import TrustedCCDComponent
++from src.validate.esmfold2 import ESMFold2Error, _build_payload
++from src.validate.inputs import ValidationInput, _finalize_loaded_identity, load_input
++from src.validate.sequences import _initial_sequences
++
++
++NAMES = ("CA", "CB", "NB", "OB", "CG", "CD", "CE", "CH", "CC", "CF", "CJ", "CK", "NA", "OA")
++ELEMENTS = ("C", "C", "N", "O", "C", "C", "C", "C", "C", "C", "C", "C", "N", "O")
++EDGES = ((0, 1, 9), (0, 9, 9), (1, 8, 9), (2, 8, 1), (2, 10, 1),
++         (3, 4, 2), (4, 7, 1), (4, 12, 1), (5, 6, 9), (5, 8, 9),
++         (6, 9, 9), (9, 12, 1), (10, 11, 1), (10, 13, 2))
++SMILES = "CC(=O)Nc1ccc(NC(C)=O)cc1"
++
++
++def whl_molecule():
++    editable = Chem.RWMol()
++    for name, element in zip(NAMES, ELEMENTS, strict=True):
++        atom = Chem.Atom(element)
++        atom.SetProp("name", name)
++        editable.AddAtom(atom)
++    for left, right, order in EDGES:
++        editable.AddBond(left, right, {1: Chem.BondType.SINGLE, 2: Chem.BondType.DOUBLE,
++                                      9: Chem.BondType.AROMATIC}[order])
++        if order == 9:
++            editable.GetAtomWithIdx(left).SetIsAromatic(True)
++            editable.GetAtomWithIdx(right).SetIsAromatic(True)
++    molecule = editable.GetMol()
++    Chem.SanitizeMol(molecule)
++    assert Chem.MolToSmiles(molecule) == SMILES
++    return molecule
++
++
++def synthetic_record(directory, source_index):
++    sequence = ("CAGAC", "CGGAC")[source_index]
++    rows, edges, lookup = [], [], {}
++    for position, letter in enumerate(sequence, 1):
++        residue = {"C": "CYS", "A": "ALA", "G": "GLY"}[letter]
++        for name in PROTEIN_RES_ATOMS[residue]:
++            lookup[position, name] = len(rows)
++            rows.append(("P", position, residue, name, name[0], "protein"))
++        for a, b, order in (("N", "CA", 1), ("CA", "C", 1), ("C", "O", 2),
++                            ("CA", "CB", 1), ("CB", "SG", 1)):
++            if (position, a) in lookup and (position, b) in lookup:
++                edges.append((lookup[position, a], lookup[position, b], order))
++        if position > 1:
++            edges.append((lookup[position - 1, "C"], lookup[position, "N"], 1))
++    offset = len(rows)
++    rows.extend(("W", 1, "WHL", name, element, "ligand")
++                for name, element in zip(NAMES, ELEMENTS, strict=True))
++    edges.extend((offset + a, offset + b, order) for a, b, order in EDGES)
++    edges.extend((lookup[position, "SG"], offset + NAMES.index(name), 1)
++                 for position, name in ((1, "CK"), (5, "CH")))
++    atoms = create_atom_array(len(rows))
++    atoms.coord[:] = np.arange(len(atoms) * 3, dtype=np.float32).reshape(-1, 3)
++    atoms.coord_valid[:] = True
++    for i, (chain, position, residue, name, element, modality) in enumerate(rows):
++        atoms.chain_id[i] = atoms.label_asym_id[i] = atoms.auth_asym_id[i] = chain
++        atoms.res_id[i] = position
++        atoms.label_seq_id[i] = atoms.auth_seq_id[i] = str(position)
++        atoms.res_name[i], atoms.atom_name[i] = residue, name
++        atoms.element[i], atoms.mol_type[i], atoms.formal_charge[i] = element, modality, 0
++    atoms.bonds = BondList(len(atoms), np.asarray(edges, dtype=np.uint32))
++    atoms = _finalize_loaded_identity(atoms, ("P", "W"))
++    row = {"filename": f"sample{source_index + 1}.cif", "design_modality": "joint",
++           "design_chains": json.dumps([
++               {"chain": "P", "modality": "protein", "sequence": sequence, "residue_count": 5},
++               {"chain": "W", "modality": "ligand", "sequence": SMILES, "residue_count": 1}]),
++           "fixed_restypes": "[]", "bond_constraints": "[]"}
++    return ValidationInput(path=directory / row["filename"], task_dir=directory,
++        sample_id=Path(row["filename"]).stem, row=row, atoms=atoms, design_chains=("P", "W"),
++        fixed_restypes=[], bond_constraints=[], contig_string="", tip_atoms="",
++        cyclic_chains=(), fixed_positions={}, motif_positions={}, tip_positions={})
++
++
++@pytest.fixture(params=[0, 1], ids=["source1", "source2"])
++def record(request, tmp_path, monkeypatch):
++    directory = tmp_path / "whl"
++    directory.mkdir()
++    source_root = os.environ.get("PARTIDESIGN_NAMED_CCD_TASK")
++    if source_root:
++        source_root = Path(source_root)
++        rows = list(csv.DictReader((source_root / "result.csv").open()))
++        assert len(rows) == 2, "explicit Wiki fixture must include both WHL sources"
++        row = rows[request.param]
++        item = replace(load_input(row["filename"], row, source_root), task_dir=directory)
++        config = yaml.safe_load((source_root / "resolved_config.yaml").read_text())
++        task = config["tasks"][source_root.name]
++    else:
++        item = synthetic_record(directory, request.param)
++        task = {"input": None, "design_chains": [{"P": "peptide"}, {"W": "ligand"}],
++                "condition": {"ligand": {"W": {"mode": "ccd", "ccd": "WHL"}}}}
++    (directory / "resolved_config.yaml").write_text(yaml.safe_dump({"tasks": {"whl": task}}))
++    asset_root = tmp_path / "native"
++    (asset_root / "common").mkdir(parents=True)
++    (asset_root / "common" / "ccd.pkl").write_bytes(b"unit-test-asset")
++    monkeypatch.setattr("partidesign.paths.community_asset", lambda *args: asset_root)
++    from src.design.utils import notebook
++    molecule = whl_molecule()
++    component = TrustedCCDComponent("WHL", bytes(molecule.ToBinary(Chem.PropertyPickleOptions.AllProps)))
++    calls = []
++
++    def trusted(path, ids, modified_ns):
++        calls.append(ids)
++        assert ids == ("WHL",)
++        return {"WHL": component}
++
++    monkeypatch.setattr(notebook, "_trusted_ccd_preview", trusted)
++    return item, calls, molecule
++
++
++def variant(item, source):
++    sequences = _initial_sequences(item)
++    if source == "mpnn":
++        position = next(i for i, aa in enumerate(sequences["P"]) if aa != "C")
++        sequence = sequences["P"]
++        sequences["P"] = sequence[:position] + ("G" if sequence[position] != "G" else "A") + sequence[position + 1:]
++    return {"source": source, "seq_index": int(source == "mpnn"), "sequences": sequences}
++
++
++def permute(item):
++    order = np.arange(len(item.atoms))
++    selected = np.flatnonzero(item.atoms.label_asym_id == "W")
++    order[selected] = selected[::-1]
++    # Carry the original public serial identity into stable in-memory UIDs
++    # before reordering rows. The source CSV/file itself remains unchanged.
++    bonds = deepcopy(item.bond_constraints)
++    for bond in bonds:
++        for key in ("atom1", "atom2"):
++            endpoint = bond.get(key, {})
++            if endpoint.get("atom_id") is not None:
++                endpoint["atom_uid"] = int(item.atoms.atom_uid[int(endpoint.pop("atom_id")) - 1])
++    return replace(item, atoms=item.atoms[order], bond_constraints=bonds)
++
++
++def snapshot(atoms):
++    return ({name: atoms.get_annotation(name).copy() for name in atoms.get_annotation_categories()},
++            atoms.coord.copy(), atoms.bonds.as_array().copy())
++
++
++def unchanged(atoms, before):
++    annotations, coordinates, bonds = before
++    assert set(atoms.get_annotation_categories()) == set(annotations)
++    for name, values in annotations.items():
++        actual = atoms.get_annotation(name)
++        if values.dtype.kind == "O":
++            for observed, expected in zip(actual, values, strict=True):
++                np.testing.assert_equal(observed, expected)
++        else:
++            np.testing.assert_array_equal(actual, values)
++    np.testing.assert_array_equal(atoms.coord, coordinates)
++    np.testing.assert_array_equal(atoms.bonds.as_array(), bonds)
++
++
++@pytest.mark.parametrize("source", ["gt", "mpnn"])
++@pytest.mark.parametrize("permuted", [False, True])
++def test_exact_named_ccd_uses_native_endpoints_for_every_sequence(record, source, permuted, monkeypatch):
++    monkeypatch.setattr("src.design.rewards.af3_chemistry._map_source_to_graph",
++                        lambda *args, **kwargs: pytest.fail("named CCD must never use graph-search correspondence"))
++    item, calls, molecule = record
++    item = permute(item) if permuted else item
++    before = snapshot(item.atoms)
++    payload = _build_payload(item, variant(item, source))
++    linker = next(entry for entry in payload["sequences"] if entry["chain_id"] == "W")
++    assert linker["ccd"] == ["WHL"] and "smiles" not in linker and linker["role"] == "design"
++    assert item.ligand_entries["W"]["smiles"] == SMILES
++    assert calls == [("WHL",)] and len(payload["covalent_bonds"]) == 2
++    assert {endpoint["atom_name"] for bond in payload["covalent_bonds"]
++            for endpoint in (bond["endpoint1"], bond["endpoint2"])
++            if endpoint["chain_id"] == "W"} == {"CK", "CH"}
++    import esm.models.esmfold2 as native
++    from esm.models.esmfold2 import conformers
++    from esm.models.esmfold2.prepare_input import build_chains_from_input
++    from partidesign.paths import community_source
++    monkeypatch.syspath_prepend(str(community_source("pipetools", Path(__file__).resolve().parents[2])))
++    from pipetools.workers import esmfold2 as worker
++    monkeypatch.setattr(conformers, "_CCD_MOLECULES", {"WHL": molecule})
++    for name in ("_CCD_CONFORMERS", "_CCD_ATOM_CACHE", "_CCD_BONDS_CACHE",
++                 "_CCD_LEAVING_ATOMS_CACHE", "_IDEALIZED_POS_CACHE", "_LIGAND_IDEALIZED_POS_CACHE"):
++        monkeypatch.setattr(conformers, name, {})
++    for mode in ("fast", "standard"):
++        structure, _, edges = worker._structure_input_from_payload(
++            payload, native, build_chains_from_input, seed=101,
++            ccd_molecules={"WHL": molecule}, mode=mode)
++        chains, tokens, atoms = build_chains_from_input(structure, seed=101)
++        assert len(edges) == len(structure.covalent_bonds) == 2
++        for bond in payload["covalent_bonds"]:
++            for key in ("endpoint1", "endpoint2"):
++                endpoint = bond[key]
++                chain = next(chain for chain in chains if chain.chain_id == endpoint["chain_id"])
++                assert sum(atom.name == endpoint["atom_name"]
++                           and tokens[atom.token_index].residue_index == endpoint["residue_index"]
++                           and tokens[atom.token_index].asym_id == chain.asym_id
++                           for atom in atoms) == 1
++    unchanged(item.atoms, before)
++
++
++@pytest.mark.parametrize("change", ["element", "charge", "bond_order", "missing_bond", "extra_bond",
++                                    "atom_name", "component", "stereo"])
++def test_ccd_mismatch_never_falls_back_to_result_smiles(record, change):
++    item, _, _ = record
++    item = replace(item, atoms=item.atoms.copy())
++    rows = np.flatnonzero(item.atoms.label_asym_id == "W")
++    if change == "element":
++        item.atoms.element[rows[0]] = "N"
++    elif change == "charge":
++        item.atoms.formal_charge[rows[0]] = 1
++    elif change == "atom_name":
++        item.atoms.atom_name[rows[0]] = "BAD"
++    elif change == "component":
++        item.atoms.res_name[rows] = "UNL"
++    elif change == "stereo":
++        stereo = np.full(len(item.atoms), "", dtype="U32")
++        stereo[rows[0]] = "r"
++        item.atoms.set_annotation("atom_stereo", stereo)
++    else:
++        bonds = item.atoms.bonds.as_array().copy()
++        internal = np.flatnonzero(np.isin(bonds[:, 0], rows) & np.isin(bonds[:, 1], rows))
++        if change == "bond_order":
++            bonds[internal[0], 2] = 3
++        elif change == "missing_bond":
++            bonds = np.delete(bonds, internal[0], axis=0)
++        else:
++            by_name = {str(item.atoms.atom_name[row]): int(row) for row in rows}
++            bonds = np.vstack([bonds, [by_name["CA"], by_name["CE"], 1]]).astype(np.uint32)
++        item.atoms.bonds = BondList(len(item.atoms), bonds)
++    before = snapshot(item.atoms)
++    with pytest.raises(ESMFold2Error, match="design ligand|CCD|ligand component"):
++        _build_payload(item, variant(item, "gt"))
++    unchanged(item.atoms, before)
++
++
++def test_generated_free_ligand_keeps_result_smiles_without_ccd_resolution(record):
++    item, calls, _ = record
++    config = {"tasks": {"whl": {"input": None,
++              "design_chains": [{"P": "protein"}, {"W": "ligand"}]}}}
++    (item.task_dir / "resolved_config.yaml").write_text(yaml.safe_dump(config))
++    item = replace(item, atoms=item.atoms.copy(), bond_constraints=[])
++    rows = np.flatnonzero(item.atoms.label_asym_id == "W")
++    bonds = item.atoms.bonds.as_array()
++    keep = np.isin(bonds[:, 0], rows) == np.isin(bonds[:, 1], rows)
++    item.atoms.bonds = BondList(len(item.atoms), bonds[keep])
++    item.atoms.atom_name[rows] = [f"X{i + 1}" for i in range(len(rows))]
++    item.atoms.res_name[rows] = "UNL"
++    before = snapshot(item.atoms)
++    payload = _build_payload(item, variant(item, "gt"))
++    linker = next(entry for entry in payload["sequences"] if entry["chain_id"] == "W")
++    assert linker["smiles"] == SMILES and "ccd" not in linker
++    assert not payload["covalent_bonds"] and not calls
++    unchanged(item.atoms, before)
++
++
++def type_bond_source(item, monkeypatch):
++    from src.design.utils.reader import _ccd_topologies, _DEFAULT_COMPACT_CCD_PATH
++    source = item.atoms.copy()
++    rows = np.flatnonzero(source.label_asym_id == "W")
++    topology = _ccd_topologies(_DEFAULT_COMPACT_CCD_PATH)["WHL"]
++    orders = {tuple(sorted((left, right))): order for left, right, order in topology.bonds}
++    bonds = source.bonds.as_array().copy()
++    for i, (left, right, order) in enumerate(bonds):
++        if left in rows and right in rows and order == 9:
++            # Keep a concrete aromatic witness identical to packaged WHL.
++            pair = tuple(sorted((str(source.atom_name[left]), str(source.atom_name[right]))))
++            bonds[i, 2] = orders[pair] + 4
++    source.bonds = BondList(len(source), bonds)
++    source.coord += 1234.5
++    config = {"tasks": {"whl": {"input": str(item.task_dir / "source.cif"),
++        "design_chains": [{"P": "peptide"}, {"W": "ligand"}],
++        "condition": {"ligand": {"W": {"mode": "type_bond"}}}}}}
++    (item.task_dir / "resolved_config.yaml").write_text(yaml.safe_dump(config))
++    monkeypatch.setattr("src.validate.ligands._load_source", lambda path: source)
++    return source
++
++
++def test_type_bond_complete_named_source_can_authorize_native_ccd(record, monkeypatch):
++    item, _, _ = record
++    source = type_bond_source(item, monkeypatch)
++    before, source_before = snapshot(item.atoms), snapshot(source)
++    payload = _build_payload(item, variant(item, "gt"))
++    linker = next(entry for entry in payload["sequences"] if entry["chain_id"] == "W")
++    assert linker["ccd"] == ["WHL"] and "smiles" not in linker
++    unchanged(item.atoms, before)
++    unchanged(source, source_before)
++
++
++@pytest.mark.parametrize("authority", ["source", "current"])
++def test_type_bond_known_charge_conflict_is_rejected(record, monkeypatch, authority):
++    item, _, _ = record
++    item = replace(item, atoms=item.atoms.copy())
++    source = type_bond_source(item, monkeypatch)
++    changed = source if authority == "source" else item.atoms
++    row = np.flatnonzero(changed.label_asym_id == "W")[0]
++    changed.formal_charge[row] = 1
++    with pytest.raises(ESMFold2Error, match="trusted ligand.*charges"):
++        _build_payload(item, variant(item, "gt"))
++
++
++def test_unproven_type_bond_source_does_not_gain_ccd_identity(record, monkeypatch):
++    from src.validate.ligands import _PLACEHOLDER_COMPONENTS, resolve_design_ccd_ligands
++    item, calls, _ = record
++    source = type_bond_source(item, monkeypatch)
++    source.atom_name[np.flatnonzero(source.label_asym_id == "W")[0]] = "BAD"
++    assert resolve_design_ccd_ligands(item, item.atoms, design_chains=item.design_chains) == ({}, {})
++    assert not calls
++    assert "MOV" in _PLACEHOLDER_COMPONENTS
++
++
++def test_named_ccd_missing_native_asset_never_falls_back(record):
++    from partidesign.paths import community_asset
++    item, calls, _ = record
++    (community_asset("esmfold2") / "common" / "ccd.pkl").unlink()
++    with pytest.raises(ESMFold2Error, match="cannot resolve authored design CCD ligand"):
++        _build_payload(item, variant(item, "gt"))
++    assert not calls
++
++
++def stereo_alias(atoms, alias, row, value):
++    values = np.full(len(atoms), None, dtype=object)
++    values[row] = value
++    atoms.set_annotation(alias, values)
++
++
++@pytest.mark.parametrize("unknown", ["", ".", "?", None, "unknown", "unspecified",
++                                     "CHI_UNSPECIFIED", "N", float("nan")])
++def test_empty_or_unknown_stereo_alias_cannot_hide_later_known_fact(record, unknown):
++    from src.validate.ligands import _atom_facts
++    item, _, _ = record
++    item = replace(item, atoms=item.atoms.copy())
++    row = int(np.flatnonzero(item.atoms.label_asym_id == "W")[0])
++    stereo_alias(item.atoms, "atom_stereo", row, unknown)
++    stereo_alias(item.atoms, "stereo_config", row, " r ")
++    assert dict(_atom_facts(item.atoms, [row])[0])["stereo"] == "r"
++    before = snapshot(item.atoms)
++    with pytest.raises(ESMFold2Error, match="stereo differs from CCD"):
++        _build_payload(item, variant(item, "gt"))
++    unchanged(item.atoms, before)
++
++
++def test_all_consistent_stereo_aliases_merge_with_the_same_normalization(record):
++    from src.validate.ligands import _ATOM_FACT_ANNOTATIONS, _atom_facts
++    item, _, _ = record
++    atoms = item.atoms.copy()
++    row = int(np.flatnonzero(atoms.label_asym_id == "W")[0])
++    for i, alias in enumerate(_ATOM_FACT_ANNOTATIONS["stereo"]):
++        stereo_alias(atoms, alias, row, " R " if i % 2 else "r")
++    facts = _atom_facts(atoms, [row])[0]
++    assert [value for field, value in facts if field == "stereo"] == ["r"]
++
++
++@pytest.mark.parametrize("late_alias", ["stereo", "stereochemistry", "stereo_config",
++                                        "chirality", "pdbx_stereo_config"])
++def test_conflicting_known_stereo_aliases_are_rejected_before_ccd_authorization(record, late_alias):
++    from src.validate.ligands import LigandResolutionError, _atom_facts
++    item, calls, _ = record
++    item = replace(item, atoms=item.atoms.copy())
++    row = int(np.flatnonzero(item.atoms.label_asym_id == "W")[0])
++    stereo_alias(item.atoms, "atom_stereo", row, "R")
++    stereo_alias(item.atoms, late_alias, row, "s")
++    with pytest.raises(LigandResolutionError, match="conflicting ligand stereo aliases"):
++        _atom_facts(item.atoms, [row])
++    with pytest.raises(ESMFold2Error, match="conflicting ligand stereo aliases"):
++        _build_payload(item, variant(item, "gt"))
++    assert not calls
++
++
++def chiral_native_record(record, monkeypatch):
++    item, _, _ = record
++    molecule = Chem.MolFromSmiles("C[C@H](O)C(=O)O")
++    atoms = create_atom_array(molecule.GetNumAtoms())
++    atoms.coord[:] = np.arange(len(atoms) * 3, dtype=np.float32).reshape(-1, 3)
++    atoms.coord_valid[:] = True
++    atoms.chain_id[:] = atoms.label_asym_id[:] = atoms.auth_asym_id[:] = "W"
++    atoms.res_id[:] = 1
++    atoms.res_name[:] = "TST"
++    atoms.mol_type[:] = "ligand"
++    atoms.label_seq_id[:] = atoms.auth_seq_id[:] = "1"
++    for atom in molecule.GetAtoms():
++        i = atom.GetIdx()
++        name = f"{atom.GetSymbol().upper()}{i + 1}"
++        atom.SetProp("name", name)
++        atoms.atom_name[i], atoms.element[i], atoms.formal_charge[i] = name, atom.GetSymbol(), 0
++    atoms.bonds = BondList(len(atoms), np.asarray([
++        (bond.GetBeginAtomIdx(), bond.GetEndAtomIdx(), int(bond.GetBondTypeAsDouble()))
++        for bond in molecule.GetBonds()], dtype=np.uint32))
++    atoms = _finalize_loaded_identity(atoms, ("W",))
++    smiles = Chem.MolToSmiles(molecule)
++    row = {"filename": "chiral.cif", "design_modality": "ligand",
++           "design_chains": json.dumps([
++               {"chain": "W", "modality": "ligand", "sequence": smiles, "residue_count": 1}]),
++           "fixed_restypes": "[]", "bond_constraints": "[]"}
++    item = replace(item, atoms=atoms, design_chains=("W",), row=row,
++                   fixed_restypes=[], bond_constraints=[])
++    config = {"tasks": {"whl": {"input": None, "design_chains": [{"W": "ligand"}],
++              "condition": {"ligand": {"W": {"mode": "ccd", "ccd": "TST"}}}}}}
++    (item.task_dir / "resolved_config.yaml").write_text(yaml.safe_dump(config))
++    component = TrustedCCDComponent("TST", bytes(molecule.ToBinary(Chem.PropertyPickleOptions.AllProps)))
++    monkeypatch.setattr("src.design.utils.notebook._trusted_ccd_preview",
++                        lambda *args: {"TST": component})
++    return item, molecule
++
++
++def test_consistent_normalized_aliases_match_known_native_chiral_fact(record, monkeypatch):
++    from src.validate.ligands import _ATOM_FACT_ANNOTATIONS, _atom_facts, _rdkit_graph
++    item, molecule = chiral_native_record(record, monkeypatch)
++    center = next(atom.GetIdx() for atom in molecule.GetAtoms()
++                  if atom.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED)
++    native = dict(_rdkit_graph(molecule).atom_facts[center])["stereo"]
++    for i, alias in enumerate(_ATOM_FACT_ANNOTATIONS["stereo"]):
++        stereo_alias(item.atoms, alias, center, f" {native.upper()} " if i % 2 else native)
++    assert dict(_atom_facts(item.atoms, [center])[0])["stereo"] == native
++    before = snapshot(item.atoms)
++    payload = _build_payload(item, {"source": "gt", "seq_index": 0, "sequences": {}})
++    assert payload["sequences"][0]["ccd"] == ["TST"]
++    unchanged(item.atoms, before)
++
++
++def test_known_native_chiral_fact_does_not_hide_a_conflicting_later_alias(record, monkeypatch):
++    from src.validate.ligands import _rdkit_graph
++    item, molecule = chiral_native_record(record, monkeypatch)
++    center = next(atom.GetIdx() for atom in molecule.GetAtoms()
++                  if atom.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED)
++    native = dict(_rdkit_graph(molecule).atom_facts[center])["stereo"]
++    stereo_alias(item.atoms, "atom_stereo", center, native)
++    opposite = "chi_tetrahedral_cw" if native == "chi_tetrahedral_ccw" else "chi_tetrahedral_ccw"
++    stereo_alias(item.atoms, "stereo_config", center, opposite)
++    with pytest.raises(ESMFold2Error, match="conflicting ligand stereo aliases"):
++        _build_payload(item, {"source": "gt", "seq_index": 0, "sequences": {}})
++
++
++def changed_smiles_row(item, chain, smiles):
++    row = dict(item.row)
++    entries = json.loads(row["design_chains"])
++    for entry in entries:
++        if entry["chain"] == chain:
++            entry["sequence"] = smiles
++    row["design_chains"] = json.dumps(entries)
++    if row.get("design_modality") == "ligand":
++        row["design_sequence"] = smiles
++    return row
++
++
++def ensure_loadable_source(item):
++    if item.path.is_file():
++        if not item.path.is_relative_to(item.task_dir):
++            # The WHL fixture uses a copied authoring snapshot for unit tests;
++            # row reloads must retain the real file's permitted task boundary.
++            return replace(item, task_dir=item.path.parent)
++        return item
++    from src.design.utils.ligand_identity import (
++        build_validated_ligand_identity, compute_ligand_component_signature,
++    )
++    from src.design.utils.writer import write_cif
++    atoms = item.atoms.copy()
++    identities = {}
++    for uid in set(atoms.component_uid[atoms.mol_type == "ligand"].tolist()):
++        rows = np.flatnonzero(atoms.component_uid == uid)
++        atoms.identity_condition[rows] = True
++        signature = compute_ligand_component_signature(atoms, rows)
++        assert signature is not None
++        identities[int(uid)] = build_validated_ligand_identity(str(atoms.res_name[rows[0]]), *signature)
++    write_cif(atoms, item.path, entry_id="named_ccd", validated_ligand_identities=identities)
++    return load_input(item.path, item.row, item.task_dir)
++
++
++BAD_WHL_SMILES = ["CC(=O)[NH2+]c1ccc(NC(C)=O)cc1",
++                  "[13CH3]C(=O)Nc1ccc(NC(C)=O)cc1", "CC"]
++
++
++@pytest.mark.parametrize("smiles", BAD_WHL_SMILES, ids=["charge", "isotope", "graph"])
++def test_row_smiles_conflict_is_rejected_after_loading_the_unchanged_source(record, smiles):
++    item, _, _ = record
++    item = ensure_loadable_source(item)
++    before = snapshot(item.atoms)
++    changed = load_input(item.path, changed_smiles_row(item, "W", smiles), item.task_dir)
++    assert not changed.reasons
++    changed_before = snapshot(changed.atoms)
++    with pytest.raises(ESMFold2Error, match="authoritative SMILES chemical identity differs from CCD"):
++        _build_payload(changed, variant(changed, "gt"))
++    unchanged(item.atoms, before)
++    unchanged(changed.atoms, changed_before)
++
++
++def check_same_bad_row_invariants(item, chain, smiles):
++    from src.pipeline.state import assert_invariants, prepare_invariants
++    item = ensure_loadable_source(item)
++    row = changed_smiles_row(item, chain, smiles)
++    parent = load_input(item.path, row, item.task_dir)
++    child = load_input(item.path, dict(row), item.task_dir)
++    assert not parent.reasons and not child.reasons
++    parent_before, child_before = snapshot(parent.atoms), snapshot(child.atoms)
++    source_bytes = item.path.read_bytes()
++    with pytest.raises(ValueError, match="authoritative SMILES chemical identity differs from CCD"):
++        assert_invariants(parent, child)
++    with pytest.raises(ValueError, match="authoritative SMILES chemical identity differs from CCD"):
++        prepare_invariants(parent)
++    clean = load_input(item.path, dict(item.row), item.task_dir)
++    prepared = prepare_invariants(clean)
++    # Keep prepared.owner unchanged while giving both records the same bad
++    # row. A cached baseline must not authorize contradictory chemistry.
++    clean.row.update(row)
++    with pytest.raises(ValueError, match="authoritative SMILES chemical identity differs from CCD"):
++        assert_invariants(clean, child, prepared=prepared)
++    unchanged(parent.atoms, parent_before)
++    unchanged(child.atoms, child_before)
++    assert item.path.read_bytes() == source_bytes
++
++
++@pytest.mark.parametrize("smiles", BAD_WHL_SMILES, ids=["charge", "isotope", "graph"])
++def test_same_bad_parent_child_row_does_not_authorize_chemical_invariants(record, smiles):
++    item, _, _ = record
++    check_same_bad_row_invariants(item, "W", smiles)
++
++
++def test_equivalent_noncanonical_row_smiles_retains_named_ccd(record):
++    item, _, _ = record
++    row = changed_smiles_row(item, "W", "O=C(C)Nc1ccc(NC(=O)C)cc1")
++    changed = replace(item, row=row)
++    payload = _build_payload(changed, variant(changed, "gt"))
++    linker = next(entry for entry in payload["sequences"] if entry["chain_id"] == "W")
++    assert linker["ccd"] == ["WHL"] and "smiles" not in linker
++
++
++def test_authored_named_ccd_without_row_smiles_remains_legal(record):
++    item, _, _ = record
++    changed = replace(item, row={})
++    payload = _build_payload(changed, variant(changed, "gt"))
++    linker = next(entry for entry in payload["sequences"] if entry["chain_id"] == "W")
++    assert linker["ccd"] == ["WHL"] and "smiles" not in linker
++
++
++def test_legacy_single_ligand_smiles_cannot_bypass_named_ccd_identity(record):
++    item, _, _ = record
++    changed = replace(item, design_chains=("W",),
++                      row={"design_modality": "ligand", "design_sequence": "CC"})
++    with pytest.raises(ESMFold2Error, match="authoritative SMILES chemical identity differs from CCD"):
++        _build_payload(changed, {"source": "gt", "seq_index": 0, "sequences": _initial_sequences(changed)})
++
++
++@pytest.fixture(params=[0, 1], ids=["chiral_source1", "chiral_source2"])
++def chiral_row_source(request, tmp_path, monkeypatch):
++    source_root = os.environ.get("PARTIDESIGN_NAMED_CCD_MOV_TASK")
++    if source_root:
++        from partidesign.paths import community_asset
++        from src.design.utils.notebook import _trusted_ccd_preview
++        source_root = Path(source_root)
++        rows = list(csv.DictReader((source_root / "result.csv").open()))
++        assert len(rows) == 2
++        row = rows[request.param]
++        item = load_input(row["filename"], row, source_root)
++        path = community_asset("esmfold2", Path(__file__).resolve().parents[2]) / "common" / "ccd.pkl"
++        component = _trusted_ccd_preview(str(path), ("MOV",), path.stat().st_mtime_ns)["MOV"]
++        return item, Chem.RemoveHs(Chem.Mol(component.rdkit_binary)), "L"
++    root = tmp_path / "native"
++    (root / "common").mkdir(parents=True)
++    (root / "common" / "ccd.pkl").write_bytes(b"unit-test-asset")
++    monkeypatch.setattr("partidesign.paths.community_asset", lambda *args: root)
++    item = synthetic_record(tmp_path, request.param)
++    item, molecule = chiral_native_record((item, [], None), monkeypatch)
++    return item, molecule, "W"
++
++
++def test_chiral_row_smiles_enantiomer_conflict_is_rejected_before_named_ccd(chiral_row_source):
++    item, molecule, chain = chiral_row_source
++    item = ensure_loadable_source(item)
++    opposite = Chem.Mol(molecule)
++    center = next(atom for atom in opposite.GetAtoms()
++                  if atom.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED)
++    center.InvertChirality()
++    smiles = Chem.MolToSmiles(opposite, canonical=True, isomericSmiles=True)
++    changed = load_input(item.path, changed_smiles_row(item, chain, smiles), item.task_dir)
++    assert not changed.reasons
++    with pytest.raises(ESMFold2Error, match="authoritative SMILES chemical identity differs from CCD"):
++        _build_payload(changed, {"source": "gt", "seq_index": 0, "sequences": _initial_sequences(changed)})
++    check_same_bad_row_invariants(item, chain, smiles)
+diff --git a/tests/pipeline/test_named_ccd_restore.py b/tests/pipeline/test_named_ccd_restore.py
+new file mode 100644
+index 0000000..d789d9a
+--- /dev/null
++++ b/tests/pipeline/test_named_ccd_restore.py
+@@ -0,0 +1,482 @@
++"""Pipeline alias restoration requires independent, complete named CCD proofs."""
++from dataclasses import replace
++import csv
++import json
++import os
++from pathlib import Path
++import shutil
++
++import numpy as np
++import pytest
++import yaml
++from biotite.structure import BondList
++from rdkit import Chem
++
++from src.design.utils.atoms import create_atom_array
++from src.design.utils.chemistry import TrustedCCDComponent
++from src.design.utils.reader import read_structure
++from src.design.utils.writer import write_cif
++from src.pipeline.state import assert_invariants, prepare_invariants, restore_context_aliases
++from src.validate.inputs import ValidationInput, _finalize_loaded_identity, load_input
++from src.validate.ligand_metrics import named_atom_mapping
++
++
++NAMES = ("CA", "CB", "NB", "OB", "CG", "CD", "CE", "CH", "CC", "CF", "CJ", "CK", "NA", "OA")
++ELEMENTS = ("C", "C", "N", "O", "C", "C", "C", "C", "C", "C", "C", "C", "N", "O")
++EDGES = ((0, 1, 9), (0, 9, 9), (1, 8, 9), (2, 8, 1), (2, 10, 1),
++         (3, 4, 2), (4, 7, 1), (4, 12, 1), (5, 6, 9), (5, 8, 9),
++         (6, 9, 9), (9, 12, 1), (10, 11, 1), (10, 13, 2))
++SMILES = "CC(=O)Nc1ccc(NC(C)=O)cc1"
++
++
++def _snapshot(atoms):
++    return ({name: atoms.get_annotation(name).copy() for name in atoms.get_annotation_categories()},
++            atoms.coord.copy(), atoms.bonds.as_array().copy())
++
++
++def _unchanged(atoms, before):
++    annotations, coordinates, bonds = before
++    assert set(atoms.get_annotation_categories()) == set(annotations)
++    for name, values in annotations.items():
++        np.testing.assert_equal(atoms.get_annotation(name), values)
++    np.testing.assert_array_equal(atoms.coord, coordinates)
++    np.testing.assert_array_equal(atoms.bonds.as_array(), bonds)
++
++
++def _permuted(atoms, chain, enabled):
++    order = np.arange(len(atoms))
++    rows = np.flatnonzero(atoms.label_asym_id == chain)
++    if enabled:
++        order[rows] = rows[::-1]
++    return atoms[order]
++
++
++def _config(record, ligand):
++    task = {"input": None, "design_chains": [{"W": "ligand"}]}
++    if ligand is not None:
++        task["condition"] = {"ligand": {"W": ligand}}
++    (record.task_dir / "resolved_config.yaml").write_text(yaml.safe_dump({"tasks": {"whl": task}}))
++
++
++@pytest.fixture
++def whl(tmp_path, monkeypatch):
++    directory = tmp_path / "whl"
++    directory.mkdir()
++    atoms = create_atom_array(6 + len(NAMES))
++    atoms.coord[:] = np.arange(len(atoms) * 3, dtype=np.float32).reshape(-1, 3)
++    atoms.coord_valid[:] = True
++    for row in range(len(atoms)):
++        chain = "P" if row < 6 else "W"
++        position = 1 + row // 3 if row < 6 else 1
++        atoms.chain_id[row] = atoms.label_asym_id[row] = atoms.auth_asym_id[row] = chain
++        atoms.res_id[row] = position
++        atoms.label_seq_id[row] = atoms.auth_seq_id[row] = str(position)
++        atoms.res_name[row] = "CYS" if row < 6 else "WHL"
++        atoms.atom_name[row] = ("CA", "CB", "SG")[row % 3] if row < 6 else NAMES[row - 6]
++        atoms.element[row] = ("C", "C", "S")[row % 3] if row < 6 else ELEMENTS[row - 6]
++        atoms.mol_type[row] = "protein" if row < 6 else "ligand"
++        atoms.formal_charge[row] = 0
++    atoms.identity_condition[6:] = True
++    edges = [(0, 1, 1), (1, 2, 1), (3, 4, 1), (4, 5, 1),
++             (2, 6 + NAMES.index("CK"), 1), (5, 6 + NAMES.index("CH"), 1)]
++    edges.extend((6 + a, 6 + b, order) for a, b, order in EDGES)
++    atoms.bonds = BondList(len(atoms), np.asarray(edges, dtype=np.uint32))
++    atoms = _finalize_loaded_identity(atoms, ("W",))
++    row = {"filename": "source.cif", "design_modality": "ligand",
++           "design_chains": json.dumps([{"chain": "W", "modality": "ligand",
++                                          "sequence": SMILES, "residue_count": 1}]),
++           "fixed_restypes": "[]", "bond_constraints": "[]"}
++    record = ValidationInput(path=directory / "source.cif", task_dir=directory,
++        sample_id="source", row=row, atoms=atoms, design_chains=("W",), fixed_restypes=[],
++        bond_constraints=[], contig_string="", tip_atoms="", cyclic_chains=(),
++        fixed_positions={}, motif_positions={}, tip_positions={})
++    _config(record, {"mode": "ccd", "ccd": "WHL"})
++    editable = Chem.RWMol()
++    for name, element in zip(NAMES, ELEMENTS, strict=True):
++        atom = Chem.Atom(element)
++        atom.SetProp("name", name)
++        editable.AddAtom(atom)
++    for a, b, order in EDGES:
++        editable.AddBond(a, b, {1: Chem.BondType.SINGLE, 2: Chem.BondType.DOUBLE,
++                                9: Chem.BondType.AROMATIC}[order])
++        if order == 9:
++            editable.GetAtomWithIdx(a).SetIsAromatic(True)
++            editable.GetAtomWithIdx(b).SetIsAromatic(True)
++    molecule = editable.GetMol()
++    Chem.SanitizeMol(molecule)
++    assert Chem.MolToSmiles(molecule) == SMILES
++    component = TrustedCCDComponent("WHL", bytes(molecule.ToBinary(Chem.PropertyPickleOptions.AllProps)))
++    asset = tmp_path / "native"
++    (asset / "common").mkdir(parents=True)
++    (asset / "common/ccd.pkl").write_bytes(b"test-native-asset")
++    monkeypatch.setattr("partidesign.paths.community_asset", lambda *args: asset)
++    calls = []
++
++    def trusted(path, ids, modified_ns):
++        calls.append(ids)
++        assert ids == ("WHL",)
++        return {"WHL": component}
++
++    monkeypatch.setattr("src.design.utils.notebook._trusted_ccd_preview", trusted)
++    return record, calls
++
++
++@pytest.mark.parametrize("source_permuted", [False, True])
++@pytest.mark.parametrize("target_permuted", [False, True])
++@pytest.mark.parametrize("prepared", [False, True])
++def test_protected_symmetric_ccd_uses_both_complete_proofs(
++        whl, tmp_path, source_permuted, target_permuted, prepared, monkeypatch):
++    record, calls = whl
++    monkeypatch.setattr("src.validate.ligand_metrics._trusted_smiles_graphs",
++                        lambda *args, **kwargs: pytest.fail("proven CCD uses strict named graph comparison"))
++    target = _permuted(record.atoms, "W", target_permuted)
++    record = replace(record, atoms=_permuted(record.atoms, "W", source_permuted))
++    target.coord += 0.75
++    path = tmp_path / "prediction.cif"
++    write_cif(target, path, entry_id="prediction")
++    before, source_before, original = _snapshot(target), _snapshot(record.atoms), path.read_bytes()
++    assert restore_context_aliases(record, path, atoms=target) is target
++    assert calls == [("WHL",), ("WHL",)]
++    assert len(named_atom_mapping(record.atoms, target, "W")) == 14
++    baseline = prepare_invariants(record) if prepared else None
++    assert_invariants(record, replace(record, atoms=target), prepared=baseline)
++    # The invariant call proves both structures again, independently of restore.
++    assert calls == [("WHL",)] * (5 if prepared else 4)
++    _unchanged(target, before)
++    _unchanged(record.atoms, source_before)
++    assert path.read_bytes() == original
++
++
++def _mutated(atoms, chain, change):
++    atoms = atoms.copy()
++    rows = np.flatnonzero(atoms.label_asym_id == chain)
++    if change == "inventory":
++        atoms.atom_name[rows[0]] = "BAD"
++    elif change == "missing_atom":
++        atoms = atoms[np.arange(len(atoms)) != rows[0]]
++    elif change == "element":
++        atoms.element[rows[0]] = "N"
++    elif change == "charge":
++        atoms.formal_charge[rows[0]] = 1
++        if hasattr(atoms, "formal_charge_known"):
++            atoms.formal_charge_known[rows[0]] = True
++    elif change == "stereo":
++        stereo = np.full(len(atoms), "", dtype="U32")
++        stereo[rows[0]] = "r"
++        atoms.set_annotation("atom_stereo", stereo)
++    else:
++        bonds = atoms.bonds.as_array().copy()
++        internal = np.flatnonzero(np.isin(bonds[:, 0], rows) & np.isin(bonds[:, 1], rows))
++        if change == "bond_order":
++            bonds[internal[0], 2] = 3
++        elif change == "missing_bond":
++            bonds = np.delete(bonds, internal[0], axis=0)
++        elif change == "extra_bond":
++            existing = {frozenset((int(a), int(b))) for a, b, _ in bonds}
++            a, b = next((int(a), int(b)) for a in rows for b in rows
++                        if a < b and frozenset((int(a), int(b))) not in existing)
++            bonds = np.vstack([bonds, [a, b, 1]]).astype(np.uint32)
++        elif change in {"external_sg", "external_same_element", "external_ligand_endpoint"}:
++            external = np.flatnonzero(np.isin(bonds[:, 0], rows) != np.isin(bonds[:, 1], rows))
++            edge = int(external[0])
++            side = (0 if bonds[edge, 0] in rows else 1) if change == "external_ligand_endpoint" else (
++                0 if bonds[edge, 0] not in rows else 1)
++            old = int(bonds[edge, side])
++            if change == "external_ligand_endpoint":
++                alternatives = rows[(atoms.element[rows] == atoms.element[old]) & (rows != old)]
++            else:
++                alternatives = np.flatnonzero((atoms.label_asym_id == atoms.label_asym_id[old]) &
++                    (atoms.atom_name == ("CB" if change == "external_sg" else "SG")) &
++                    (np.arange(len(atoms)) != old))
++            assert len(alternatives)
++            bonds[edge, side] = int(alternatives[0])
++        else:
++            raise AssertionError(change)
++        atoms.bonds = BondList(len(atoms), bonds)
++    return atoms
++
++
++@pytest.mark.parametrize("change", ["inventory", "missing_atom", "element", "charge", "stereo",
++                                    "bond_order", "missing_bond", "extra_bond", "external_sg"])
++def test_target_chemical_change_fails_before_alias_writing(whl, tmp_path, change):
++    record, _ = whl
++    target = _mutated(record.atoms, "W", change)
++    path = tmp_path / "prediction.cif"
++    write_cif(target, path, entry_id="prediction")
++    before, original = _snapshot(target), path.read_bytes()
++    with pytest.raises(ValueError):
++        restore_context_aliases(record, path, atoms=target)
++    _unchanged(target, before)
++    assert path.read_bytes() == original
++
++
++@pytest.mark.parametrize("change", ["inventory", "charge", "stereo"])
++def test_source_needs_its_own_complete_ccd_proof(whl, tmp_path, change):
++    record, _ = whl
++    target = record.atoms.copy()
++    record = replace(record, atoms=_mutated(record.atoms, "W", change))
++    with pytest.raises(ValueError):
++        restore_context_aliases(record, tmp_path / "unused.cif", atoms=target)
++
++
++def test_same_element_external_endpoint_still_fails_pipeline_invariants(whl, tmp_path):
++    record, _ = whl
++    target = _mutated(record.atoms, "W", "external_same_element")
++    restore_context_aliases(record, tmp_path / "unused.cif", atoms=target)
++    with pytest.raises(ValueError, match="special-bond graph"):
++        assert_invariants(record, replace(record, atoms=target))
++
++
++@pytest.mark.parametrize("prepared", [False, True])
++@pytest.mark.parametrize("change", ["inventory", "missing_atom", "element", "charge", "stereo",
++                                    "bond_order", "missing_bond", "extra_bond", "external_sg",
++                                    "external_same_element", "external_ligand_endpoint"])
++def test_invariants_reprove_target_after_successful_restoration(whl, tmp_path, change, prepared):
++    record, calls = whl
++    target = record.atoms.copy()
++    restore_context_aliases(record, tmp_path / "unused.cif", atoms=target)
++    baseline = prepare_invariants(record) if prepared else None
++    target = _mutated(target, "W", change)
++    before = _snapshot(target)
++    count = len(calls)
++    with pytest.raises(ValueError):
++        assert_invariants(record, replace(record, atoms=target), prepared=baseline)
++    assert len(calls) >= count + 1
++    _unchanged(target, before)
++
++
++@pytest.mark.parametrize("change", ["inventory", "charge", "stereo"])
++def test_prepared_baseline_does_not_replace_fresh_source_proof(whl, change):
++    record, calls = whl
++    target = record.atoms.copy()
++    baseline = prepare_invariants(record)
++    changed = _mutated(record.atoms, "W", change)
++    for name in changed.get_annotation_categories():
++        record.atoms.set_annotation(name, changed.get_annotation(name).copy())
++    with pytest.raises(ValueError):
++        assert_invariants(record, replace(record, atoms=target), prepared=baseline)
++    assert len(calls) >= 1
++
++
++def test_prepared_baseline_rejects_lost_named_authority(whl):
++    record, _ = whl
++    baseline = prepare_invariants(record)
++    _config(record, {"mode": "smiles", "smiles": SMILES})
++    with pytest.raises(ValueError, match="CCD authority changed"):
++        assert_invariants(record, replace(record, atoms=record.atoms.copy()), prepared=baseline)
++
++
++def test_named_graph_proof_preserves_row_smiles_identity_check(whl):
++    record, _ = whl
++    metadata = json.loads(record.row["design_chains"])
++    metadata[0]["sequence"] = "CC"
++    child = replace(record, atoms=record.atoms.copy(),
++                    row={**record.row, "design_chains": json.dumps(metadata)})
++    with pytest.raises(ValueError, match="SMILES or atom graph"):
++        assert_invariants(record, child, prepared=prepare_invariants(record))
++
++
++@pytest.mark.parametrize("prepared", [False, True])
++@pytest.mark.parametrize("named_authority", [False, True])
++def test_missing_charge_annotation_requires_complete_named_charge_authority(whl, prepared, named_authority):
++    record, native_calls = whl
++    if not named_authority:
++        _config(record, {"mode": "smiles", "smiles": SMILES})
++    target = record.atoms.copy()
++    charges = target.formal_charge.astype(object)
++    charges[target.label_asym_id == "W"] = None
++    target.set_annotation("formal_charge", charges)
++    before = _snapshot(target)
++    baseline = prepare_invariants(record) if prepared else None
++    child = replace(record, atoms=target)
++    if named_authority:
++        assert_invariants(record, child, prepared=baseline)
++        assert len(native_calls) == (3 if prepared else 2)
++    else:
++        with pytest.raises(ValueError, match="SMILES or atom graph"):
++            assert_invariants(record, child, prepared=baseline)
++        assert not native_calls
++    _unchanged(target, before)
++
++
++def _comparison_calls(monkeypatch):
++    from src.validate import ligand_metrics
++    original = ligand_metrics._trusted_smiles_graphs
++    calls = []
++
++    def compare(reference, predicted, ref_indices, pred_indices, smiles, **kwargs):
++        calls.append(str(reference.label_asym_id[ref_indices[0]]))
++        return original(reference, predicted, ref_indices, pred_indices, smiles, **kwargs)
++
++    monkeypatch.setattr(ligand_metrics, "_trusted_smiles_graphs", compare)
++    return calls
++
++
++@pytest.mark.parametrize("prepared", [False, True])
++def test_unproven_protected_invariants_keep_smiles_comparison(whl, prepared, monkeypatch):
++    record, native_calls = whl
++    _config(record, {"mode": "smiles", "smiles": SMILES})
++    comparisons = _comparison_calls(monkeypatch)
++    baseline = prepare_invariants(record) if prepared else None
++    assert_invariants(record, replace(record, atoms=record.atoms.copy()), prepared=baseline)
++    assert comparisons == ["W", "W"]
++    assert not native_calls
++
++
++def _mixed_record(record):
++    atoms = create_atom_array(6)
++    atoms.coord[:] = np.arange(18, dtype=np.float32).reshape(-1, 3)
++    atoms.coord_valid[:] = True
++    atoms.chain_id[:] = atoms.label_asym_id[:] = atoms.auth_asym_id[:] = "F"
++    atoms.res_id[:] = 1
++    atoms.label_seq_id[:] = atoms.auth_seq_id[:] = "1"
++    atoms.res_name[:] = "UNL"
++    atoms.atom_name[:] = [f"A{i + 1}" for i in range(6)]
++    atoms.element[:] = "C"
++    atoms.mol_type[:] = "ligand"
++    atoms.formal_charge[:] = 0
++    atoms.bonds = BondList(6, np.asarray([(i, (i + 1) % 6, 9) for i in range(6)], dtype=np.uint32))
++    atoms = _finalize_loaded_identity(record.atoms + atoms, ("W", "F"))
++    metadata = json.loads(record.row["design_chains"])
++    metadata.append({"chain": "F", "modality": "ligand", "sequence": "c1ccccc1", "residue_count": 1})
++    config = yaml.safe_load((record.task_dir / "resolved_config.yaml").read_text())
++    config["tasks"]["whl"]["design_chains"].append({"F": "ligand"})
++    (record.task_dir / "resolved_config.yaml").write_text(yaml.safe_dump(config))
++    return replace(record, atoms=atoms, design_chains=("W", "F"),
++                   row={**record.row, "design_chains": json.dumps(metadata)})
++
++
++@pytest.mark.parametrize("prepared", [False, True])
++@pytest.mark.parametrize("free_changed", [False, True])
++def test_mixed_named_and_free_ligands_keep_free_smiles_rules(whl, prepared, free_changed, monkeypatch):
++    record, _ = whl
++    record = _mixed_record(record)
++    child = replace(record, atoms=record.atoms.copy())
++    if free_changed:
++        child.atoms.element[np.flatnonzero(child.atoms.label_asym_id == "F")[0]] = "N"
++    comparisons = _comparison_calls(monkeypatch)
++    baseline = prepare_invariants(record) if prepared else None
++    if free_changed:
++        with pytest.raises(ValueError):
++            assert_invariants(record, child, prepared=baseline)
++    else:
++        assert_invariants(record, child, prepared=baseline)
++    assert comparisons == ["F", "F"]
++
++
++def test_different_proven_ccd_identities_cannot_authorize_names(whl, tmp_path, monkeypatch):
++    record, _ = whl
++    results = iter([({"W": {"ccd": ["WHL"]}}, {}), ({"W": {"ccd": ["OTHER"]}}, {})])
++    monkeypatch.setattr("src.validate.ligands.resolve_design_ccd_ligands", lambda *args, **kwargs: next(results))
++    with pytest.raises(ValueError, match="CCD identity"):
++        restore_context_aliases(record, tmp_path / "unused.cif", atoms=record.atoms.copy())
++
++
++def test_protected_symmetric_names_without_ccd_authority_still_reject(whl, tmp_path):
++    record, calls = whl
++    _config(record, {"mode": "smiles", "smiles": SMILES})
++    with pytest.raises(ValueError, match="protected design ligand.*ambiguous"):
++        restore_context_aliases(record, tmp_path / "unused.cif", atoms=record.atoms.copy())
++    assert not calls
++
++
++def test_free_generated_ligand_keeps_smiles_alias_restoration(whl, tmp_path):
++    record, calls = whl
++    _config(record, None)
++    atoms = record.atoms.copy()
++    rows = np.flatnonzero(atoms.label_asym_id == "W")
++    edges = atoms.bonds.as_array()
++    atoms.bonds = BondList(len(atoms), edges[np.isin(edges[:, 0], rows) == np.isin(edges[:, 1], rows)])
++    atoms.identity_condition[rows] = False
++    atoms.res_name[rows] = "LIG01"
++    atoms.atom_name[rows] = [f"X{i}" for i in range(len(rows))]
++    record = replace(record, atoms=atoms)
++    target = atoms.copy()
++    target.atom_name[rows] = [f"Y{i}" for i in range(len(rows))]
++    target.coord += 0.75
++    path = tmp_path / "free.cif"
++    write_cif(target, path, entry_id="free")
++    coordinates, bonds = target.coord.copy(), target.bonds.as_array().copy()
++    assert restore_context_aliases(record, path, atoms=target) is target
++    assert not calls
++    assert set(target.atom_name[rows]) == set(record.atoms.atom_name[rows])
++    np.testing.assert_array_equal(target.coord, coordinates)
++    np.testing.assert_array_equal(target.bonds.as_array(), bonds)
++    np.testing.assert_array_equal(read_structure(path).atom_name, target.atom_name)
++
++
++def _wiki_case(task, index, proposal=None):
++    root = os.environ.get("PARTIDESIGN_NAMED_CCD_RESTORE_ROOT")
++    if not root:
++        pytest.skip("set PARTIDESIGN_NAMED_CCD_RESTORE_ROOT for real MOV/WHL CPU replay")
++    root = Path(root)
++    directory = root / "runs/design-ordinary" / task
++    rows = list(csv.DictReader((directory / "result.csv").open()))
++    assert len(rows) == 2
++    record = load_input(rows[index]["filename"], rows[index], directory)
++    assert not record.reasons
++    proposal = proposal if proposal is not None else (2 * index + 1 if task == "mdm2-whl" else index + 1)
++    folder = root / "runs/pipeline-covalent-acceptance" / task / "round_1/.work/predictions"
++    prediction = folder / f"proposal{proposal:06d}__sample0.cif"
++    assert prediction.is_file()
++    metadata = json.loads((folder / f"proposal{proposal:06d}.json").read_text())
++    assert metadata["parent_id"] == record.path.stem
++    return record, prediction
++
++
++@pytest.mark.parametrize("task,chain,count,index,proposal", [
++    ("kras-pose-dock", "L", 41, 0, 1), ("kras-pose-dock", "L", 41, 1, 2),
++    ("mdm2-whl", "W", 14, 0, 1), ("mdm2-whl", "W", 14, 0, 2),
++    ("mdm2-whl", "W", 14, 1, 3), ("mdm2-whl", "W", 14, 1, 4)])
++@pytest.mark.parametrize("source_permuted,target_permuted", [(False, False), (True, False),
++                                                           (False, True), (True, True)])
++@pytest.mark.parametrize("prepared", [False, True])
++def test_real_mov_and_whl_predictions_keep_complete_named_graphs(
++        tmp_path, task, chain, count, index, proposal, source_permuted, target_permuted, prepared, monkeypatch):
++    monkeypatch.setattr("src.validate.ligand_metrics._trusted_smiles_graphs",
++                        lambda *args, **kwargs: pytest.fail("complete named CCD proof must avoid SMILES search"))
++    record, prediction = _wiki_case(task, index, proposal)
++    source_bytes, raw_bytes = record.path.read_bytes(), prediction.read_bytes()
++    record = replace(record, atoms=_permuted(record.atoms, chain, source_permuted))
++    target = _permuted(read_structure(prediction), chain, target_permuted)
++    path = tmp_path / "prediction.cif"
++    shutil.copy2(prediction, path)
++    source_before, target_before = _snapshot(record.atoms), _snapshot(target)
++    assert restore_context_aliases(record, path, atoms=target) is target
++    assert len(named_atom_mapping(record.atoms, target, chain)) == count
++    child = replace(record, atoms=_finalize_loaded_identity(target.copy(), record.design_chains))
++    baseline = prepare_invariants(record) if prepared else None
++    assert_invariants(record, child, prepared=baseline)
++    _unchanged(record.atoms, source_before)
++    _unchanged(target, target_before)
++    assert path.read_bytes() == raw_bytes
++    assert record.path.read_bytes() == source_bytes
++    assert prediction.read_bytes() == raw_bytes
++
++
++@pytest.mark.parametrize("change", ["inventory", "missing_atom", "element", "charge", "stereo",
++                                    "bond_order", "missing_bond", "extra_bond", "external_sg"])
++def test_real_mov_target_chemical_changes_reject(tmp_path, change):
++    record, prediction = _wiki_case("kras-pose-dock", 0)
++    target = _mutated(read_structure(prediction), "L", change)
++    path = tmp_path / "prediction.cif"
++    shutil.copy2(prediction, path)
++    before, original = _snapshot(target), path.read_bytes()
++    with pytest.raises(ValueError):
++        restore_context_aliases(record, path, atoms=target)
++    _unchanged(target, before)
++    assert path.read_bytes() == original
++
++
++@pytest.mark.parametrize("change", ["inventory", "missing_atom", "element", "charge", "stereo",
++                                    "bond_order", "missing_bond", "extra_bond", "external_sg",
++                                    "external_ligand_endpoint"])
++def test_real_mov_invariants_independently_reject_chemical_changes(tmp_path, change):
++    record, prediction = _wiki_case("kras-pose-dock", 0)
++    baseline = prepare_invariants(record)
++    target = _finalize_loaded_identity(read_structure(prediction), record.design_chains)
++    target = _mutated(target, "L", change)
++    before = _snapshot(target)
++    with pytest.raises(ValueError):
++        assert_invariants(record, replace(record, atoms=target), prepared=baseline)
++    _unchanged(target, before)

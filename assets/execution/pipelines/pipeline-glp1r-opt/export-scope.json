@@ -1,0 +1,58 @@
+{
+  "run": "pipeline-glp1r-opt",
+  "source": "/home/megagatlingpea/test_release/wiki-20261113/cases/glp1r-opt/runs/pipeline",
+  "whole_run_status": "complete",
+  "scope": "whole completed pipeline",
+  "stages": [
+    {
+      "case": "antibody_opt",
+      "stage": "final",
+      "native_state_path": "antibody_opt/final/.work/state.json",
+      "summary": {
+        "task": "antibody_opt",
+        "stage": "final",
+        "method": "mol1-constraint",
+        "parent_count": 1,
+        "proposal_count": 1,
+        "unique_sequence_count": 1,
+        "unique_request_count": 1,
+        "cache_hits": 0,
+        "actual_prediction_count": 1,
+        "passing_count": 0,
+        "duplicate_count": 0,
+        "selected_count": 0,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    },
+    {
+      "case": "antibody_opt",
+      "stage": "round_1",
+      "native_state_path": "antibody_opt/round_1/.work/state.json",
+      "summary": {
+        "task": "antibody_opt",
+        "stage": "round_1",
+        "method": "esmfold2-fast",
+        "parent_count": 2,
+        "proposal_count": 4,
+        "unique_sequence_count": 4,
+        "unique_request_count": 4,
+        "cache_hits": 0,
+        "actual_prediction_count": 4,
+        "passing_count": 1,
+        "duplicate_count": 0,
+        "selected_count": 1,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    }
+  ]
+}

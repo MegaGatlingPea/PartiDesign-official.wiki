@@ -1,0 +1,152 @@
+[
+  {
+    "task": "lactam_plain",
+    "filename": "sample1.cif",
+    "postprocess": "succeeded",
+    "metrics": {
+      "refined_partiscore_score": "1.8928415077909495",
+      "refined_partiscore_pair_count": "45",
+      "refined_partiscore_status": "ok",
+      "refined_partiscore_error": "",
+      "refined_partiscore_source": "refined",
+      "refined_partiscore_weights": "raw",
+      "refined_partiscore_checkpoint": "/home/megagatlingpea/workdir/partidesign-inference/ckpts/partiscore.ckpt"
+    },
+    "distance_A": 1.54364003477851
+  },
+  {
+    "task": "lactam_plain",
+    "filename": "sample2.cif",
+    "postprocess": "succeeded",
+    "metrics": {
+      "refined_partiscore_score": "1.8857594056849236",
+      "refined_partiscore_pair_count": "44",
+      "refined_partiscore_status": "ok",
+      "refined_partiscore_error": "",
+      "refined_partiscore_source": "refined",
+      "refined_partiscore_weights": "raw",
+      "refined_partiscore_checkpoint": "/home/megagatlingpea/workdir/partidesign-inference/ckpts/partiscore.ckpt"
+    },
+    "distance_A": 1.5155350120782434
+  },
+  {
+    "task": "lactam_plain",
+    "filename": "sample3.cif",
+    "postprocess": "succeeded",
+    "metrics": {
+      "refined_partiscore_score": "1.8513055368189568",
+      "refined_partiscore_pair_count": "44",
+      "refined_partiscore_status": "ok",
+      "refined_partiscore_error": "",
+      "refined_partiscore_source": "refined",
+      "refined_partiscore_weights": "raw",
+      "refined_partiscore_checkpoint": "/home/megagatlingpea/workdir/partidesign-inference/ckpts/partiscore.ckpt"
+    },
+    "distance_A": 1.5197185984444612
+  },
+  {
+    "task": "lactam_plain",
+    "filename": "sample4.cif",
+    "postprocess": "succeeded",
+    "metrics": {
+      "refined_partiscore_score": "1.9111135420003285",
+      "refined_partiscore_pair_count": "41",
+      "refined_partiscore_status": "ok",
+      "refined_partiscore_error": "",
+      "refined_partiscore_source": "refined",
+      "refined_partiscore_weights": "raw",
+      "refined_partiscore_checkpoint": "/home/megagatlingpea/workdir/partidesign-inference/ckpts/partiscore.ckpt"
+    },
+    "distance_A": 1.5798707355027495
+  },
+  {
+    "task": "lactam_plain",
+    "filename": "sample5.cif",
+    "postprocess": "succeeded",
+    "metrics": {
+      "refined_partiscore_score": "1.9072590394739861",
+      "refined_partiscore_pair_count": "44",
+      "refined_partiscore_status": "ok",
+      "refined_partiscore_error": "",
+      "refined_partiscore_source": "refined",
+      "refined_partiscore_weights": "raw",
+      "refined_partiscore_checkpoint": "/home/megagatlingpea/workdir/partidesign-inference/ckpts/partiscore.ckpt"
+    },
+    "distance_A": 1.5939997303795244
+  },
+  {
+    "task": "lactam_bracket",
+    "filename": "sample1.cif",
+    "postprocess": "succeeded",
+    "metrics": {
+      "refined_partiscore_score": "1.7913928866166828",
+      "refined_partiscore_pair_count": "40",
+      "refined_partiscore_status": "ok",
+      "refined_partiscore_error": "",
+      "refined_partiscore_source": "refined",
+      "refined_partiscore_weights": "raw",
+      "refined_partiscore_checkpoint": "/home/megagatlingpea/workdir/partidesign-inference/ckpts/partiscore.ckpt"
+    },
+    "distance_A": 1.510098085310687
+  },
+  {
+    "task": "lactam_bracket",
+    "filename": "sample2.cif",
+    "postprocess": "succeeded",
+    "metrics": {
+      "refined_partiscore_score": "1.7897876930439516",
+      "refined_partiscore_pair_count": "38",
+      "refined_partiscore_status": "ok",
+      "refined_partiscore_error": "",
+      "refined_partiscore_source": "refined",
+      "refined_partiscore_weights": "raw",
+      "refined_partiscore_checkpoint": "/home/megagatlingpea/workdir/partidesign-inference/ckpts/partiscore.ckpt"
+    },
+    "distance_A": 1.4562256540570901
+  },
+  {
+    "task": "lactam_bracket",
+    "filename": "sample3.cif",
+    "postprocess": "succeeded",
+    "metrics": {
+      "refined_partiscore_score": "1.8884035660372747",
+      "refined_partiscore_pair_count": "42",
+      "refined_partiscore_status": "ok",
+      "refined_partiscore_error": "",
+      "refined_partiscore_source": "refined",
+      "refined_partiscore_weights": "raw",
+      "refined_partiscore_checkpoint": "/home/megagatlingpea/workdir/partidesign-inference/ckpts/partiscore.ckpt"
+    },
+    "distance_A": 1.4788580242707545
+  },
+  {
+    "task": "lactam_bracket",
+    "filename": "sample4.cif",
+    "postprocess": "succeeded",
+    "metrics": {
+      "refined_partiscore_score": "1.7730787634629963",
+      "refined_partiscore_pair_count": "40",
+      "refined_partiscore_status": "ok",
+      "refined_partiscore_error": "",
+      "refined_partiscore_source": "refined",
+      "refined_partiscore_weights": "raw",
+      "refined_partiscore_checkpoint": "/home/megagatlingpea/workdir/partidesign-inference/ckpts/partiscore.ckpt"
+    },
+    "distance_A": 1.4868285788180147
+  },
+  {
+    "task": "lactam_bracket",
+    "filename": "sample5.cif",
+    "postprocess": "succeeded",
+    "metrics": {
+      "refined_partiscore_score": "1.8164477659808171",
+      "refined_partiscore_pair_count": "42",
+      "refined_partiscore_status": "ok",
+      "refined_partiscore_error": "",
+      "refined_partiscore_source": "refined",
+      "refined_partiscore_weights": "raw",
+      "refined_partiscore_checkpoint": "/home/megagatlingpea/workdir/partidesign-inference/ckpts/partiscore.ckpt"
+    },
+    "distance_A": 1.4915700022050593
+  }
+]

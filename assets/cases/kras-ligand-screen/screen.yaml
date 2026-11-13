@@ -1,0 +1,11 @@
+kras-ligand-screen:
+  methods:
+  - boltz2
+  samples: 1
+  msa:
+    mode: 'off'
+  contexts:
+    A:
+      type: protein
+      sequence: GMTEYKLVVVGACGVGKSALTIQLIQNHFVDEYDPTIEDSYRKQVVIDGETSLLDILDTAGQEEYSAMRDQYMRTGEGFLLVFAINNTKSFEDIHHYREQIKRVKDVPMVLVGNKSDLPSRTVDTKQAQDLARSYGIPFIETSAKTRQGVDDAFYTLVREIRKHKEK
+  candidates: candidates.csv

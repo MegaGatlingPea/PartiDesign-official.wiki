@@ -1,0 +1,114 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "context",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.3
+      }
+    },
+    {
+      "id": "designed-ligands",
+      "selection": [
+        {
+          "chain": "L"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.23,
+        "sizeAspectRatio": 0.65
+      }
+    },
+    {
+      "id": "topology-sticks",
+      "selection": [
+        {
+          "chain": "A",
+          "residues": [
+            26
+          ]
+        },
+        {
+          "chain": "L"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbonByChain": {
+          "A": "#dba52d",
+          "L": "#159b99"
+        }
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.25,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.08,
+    "direction": [
+      0.9745104288113388,
+      -0.18297774995286542,
+      0.12980203064716384
+    ],
+    "up": [
+      -0.2015909428891461,
+      -0.46034037382493564,
+      0.8645506532134387
+    ]
+  },
+  "requiredBonds": [
+    {
+      "id": "source-covale_000014",
+      "layer": "topology-sticks",
+      "a": [
+        {
+          "chain": "A",
+          "residues": [
+            26
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "L",
+          "atoms": [
+            "C25"
+          ]
+        }
+      ]
+    }
+  ]
+}

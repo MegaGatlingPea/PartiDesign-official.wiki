@@ -1,0 +1,32 @@
+2026-11-13 22:43:27,497 INFO FM execution policy: {'requested_backend': 'auto', 'requested_compile': 'auto', 'resolved_backend': 'native', 'resolved_compile': False, 'reason': "BioIR startup unavailable: ModuleNotFoundError: No module named 'cutlass'", 'fm_samples': 38}
+2026-11-13 22:43:27,497 INFO FM execution policy startup completed in 0.026s
+2026-11-13 22:43:27,497 INFO runtime validation/preflight completed in 24.700s
+2026-11-13 22:43:27,497 INFO checkpoint context constraint preflight completed in 0.108s
+2026-11-13 22:43:27,498 INFO output leaf initialization completed in 0.385s
+2026-11-13 22:43:27,500 INFO checkpoint context_constraint_mode resolved auto -> flex
+2026-11-13 22:43:27,500 INFO global seed=20261113
+2026-11-13 22:43:27,500 INFO starting 2 expanded requests for task mdm2-disulfide
+2026-11-13 22:43:27,761 INFO checkpoint source=/home/megagatlingpea/workdir/partidesign-inference/ckpts/partidesign.ckpt branch=omni route=auto reason=mixed task preferences ligand,nuc,pep,prot; one submission uses omni
+2026-11-13 22:43:27,762 INFO checkpoint model load completed in 0.261s
+2026-11-13 22:43:27,762 INFO model routing preference=pep reason=explicit peptide design, including fixed covalent auxiliary fragments; submission member=omni
+2026-11-13 22:43:27,764 INFO FM inference optimization: {'sdpa': True, 'pair_bias': True, 'pair_condition': True, 'solver': True, 'float_one_hot': True, 'requested': 'auto', 'selected': 'fast', 'compiled': False, 'device': 'cpu', 'reason': 'native optimized operations enabled by configuration'}
+2026-11-13 22:43:27,764 INFO FM optimization configuration completed in 0.002s
+2026-11-13 22:43:27,765 INFO FM compile wrapper setup completed in 0.000s
+2026-11-13 22:43:27,765 INFO checkpoint load and compile wrapper setup completed in 0.264s
+2026-11-13 22:43:27,785 INFO predict data loader and trainer initialization completed in 0.284s
+2026-11-13 22:43:29,045 INFO predict progress: 0/5 rank-local batches
+2026-11-13 22:43:29 INFO Torch RNG seed rank=0/1: 20261113
+2026-11-13 22:43:54,459 INFO predict progress: 1/5 rank-local batches
+2026-11-13 22:44:07,193 INFO predict progress: 2/5 rank-local batches
+2026-11-13 22:44:20,312 INFO predict progress: 3/5 rank-local batches
+2026-11-13 22:44:36,504 INFO predict progress: 4/5 rank-local batches
+2026-11-13 22:44:50,851 INFO predict progress: 5/5 rank-local batches
+2026-11-13 22:44:52,510 INFO first predict batch (compile warmup + sampling) 21.389s
+2026-11-13 22:44:52,511 INFO steady predict batches n=4 median=13.693s range=[12.556, 16.183]s
+2026-11-13 22:44:52,527 INFO postprocess payload preparation completed in 0.015s candidates=28
+2026-11-13 22:45:23,293 INFO OpenMM postprocess execution completed in 30.765s jobs=28
+2026-11-13 22:45:27,310 INFO refined-output scoring completed in 4.016s
+2026-11-13 22:45:27,311 INFO mdm2-disulfide/sample1.cif stage=postprocess initial_energy_kj_mol=49277.517 final_energy_kj_mol=23082.742 rms_force_kj_mol_nm=23.331242 diagnostic_only=true
+2026-11-13 22:45:27,311 INFO mdm2-disulfide/sample2.cif stage=postprocess initial_energy_kj_mol=45494.967 final_energy_kj_mol=22560.852 rms_force_kj_mol_nm=26.408957 diagnostic_only=true
+2026-11-13 22:45:27,312 INFO postprocess completed succeeded=28 failed=0 total=34.800s
+2026-11-13 22:45:27,331 INFO completed succeeded=2 failed=0 scored=2 score_failed=0

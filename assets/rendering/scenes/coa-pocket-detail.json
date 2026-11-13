@@ -1,0 +1,204 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "fixed-binding-ligand",
+      "selection": [
+        {
+          "chain": "L"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#9254b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.25
+      }
+    },
+    {
+      "id": "six-retained-atomic-groups",
+      "selection": [
+        {
+          "chain": "A",
+          "residues": [
+            64
+          ],
+          "atoms": [
+            "O",
+            "C"
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            86
+          ],
+          "atoms": [
+            "CB",
+            "CA",
+            "N",
+            "C"
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            90
+          ],
+          "atoms": [
+            "CE1",
+            "ND1",
+            "NE2",
+            "CG",
+            "CD2"
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            114
+          ],
+          "atoms": [
+            "N",
+            "CA"
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            137
+          ],
+          "atoms": [
+            "NE1",
+            "CD1",
+            "CE2",
+            "CG",
+            "CD2",
+            "CZ2"
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            145
+          ],
+          "atoms": [
+            "OD2",
+            "CG",
+            "CB",
+            "OD1"
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#dba52d"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.21,
+        "sizeAspectRatio": 0.65
+      }
+    }
+  ],
+  "camera": {
+    "focus": [
+      {
+        "chain": "L"
+      },
+      {
+        "chain": "A",
+        "residues": [
+          64
+        ],
+        "atoms": [
+          "O",
+          "C"
+        ]
+      },
+      {
+        "chain": "A",
+        "residues": [
+          86
+        ],
+        "atoms": [
+          "CB",
+          "CA",
+          "N",
+          "C"
+        ]
+      },
+      {
+        "chain": "A",
+        "residues": [
+          90
+        ],
+        "atoms": [
+          "CE1",
+          "ND1",
+          "NE2",
+          "CG",
+          "CD2"
+        ]
+      },
+      {
+        "chain": "A",
+        "residues": [
+          114
+        ],
+        "atoms": [
+          "N",
+          "CA"
+        ]
+      },
+      {
+        "chain": "A",
+        "residues": [
+          137
+        ],
+        "atoms": [
+          "NE1",
+          "CD1",
+          "CE2",
+          "CG",
+          "CD2",
+          "CZ2"
+        ]
+      },
+      {
+        "chain": "A",
+        "residues": [
+          145
+        ],
+        "atoms": [
+          "OD2",
+          "CG",
+          "CB",
+          "OD1"
+        ]
+      }
+    ],
+    "padding": 1.15,
+    "direction": [
+      -0.3151049015472303,
+      0.9423984281890181,
+      -0.1122234537330698
+    ],
+    "up": [
+      0.42017062453357545,
+      0.24455328662011214,
+      0.873870892227431
+    ]
+  },
+  "requiredBonds": []
+}

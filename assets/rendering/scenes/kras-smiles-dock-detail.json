@@ -1,0 +1,64 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "context",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.1
+      }
+    },
+    {
+      "id": "designed-ligands",
+      "selection": [
+        {
+          "chain": "L"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.23,
+        "sizeAspectRatio": 0.65
+      }
+    }
+  ],
+  "camera": {
+    "focus": [
+      {
+        "chain": "L"
+      }
+    ],
+    "padding": 1.15,
+    "direction": [
+      -0.09128055453148608,
+      0.9917317337282716,
+      -0.09019993725464051
+    ],
+    "up": [
+      -0.18093386663009442,
+      0.0725536392633701,
+      0.980815428781544
+    ]
+  },
+  "requiredBonds": []
+}

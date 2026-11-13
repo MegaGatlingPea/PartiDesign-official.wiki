@@ -1,0 +1,11 @@
+insr-rna:
+  input: inputs/nuc_bind_prot.pdb
+  sample_num: 2
+  design_chains:
+  - R: rna
+  design_length:
+    R:
+    - 20
+  hotspot: E64/E88/E96
+  postprocess: false
+  score: false

@@ -1,0 +1,217 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "context",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.3
+      }
+    },
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "P"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "topology-sticks",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            2
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            14
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbonByChain": {
+          "A": "#dba52d",
+          "P": "#dba52d"
+        }
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.25,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "hotspot-residues",
+      "selection": [
+        {
+          "chain": "A",
+          "residues": [
+            29
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            33
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            36
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            37
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            42
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            47
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            68
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            71
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#c88624"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.95,
+        "sizeFactor": 0.18
+      }
+    },
+    {
+      "id": "selected-anchor-sidechains",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            6
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            8
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            9
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.15,
+        "sizeAspectRatio": 0.65
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.08,
+    "direction": [
+      0.40258234133547016,
+      -0.6232384254753243,
+      0.6704485986680035
+    ],
+    "up": [
+      -0.11011004251303014,
+      0.6941345783454316,
+      0.7113739984586087
+    ]
+  },
+  "requiredBonds": [
+    {
+      "id": "bond_1",
+      "layer": "topology-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            2
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            14
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ]
+    }
+  ]
+}

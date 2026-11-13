@@ -1,0 +1,87 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "context",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.1
+      }
+    },
+    {
+      "id": "designed-ligands",
+      "selection": [
+        {
+          "chain": "L"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.23,
+        "sizeAspectRatio": 0.65
+      }
+    },
+    {
+      "id": "ligand-motif",
+      "selection": [
+        {
+          "chain": "L",
+          "atoms": [
+            "C24",
+            "C21",
+            "O3"
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "uniform",
+        "value": "#dba52d"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "sizeFactor": 0.25
+      }
+    }
+  ],
+  "camera": {
+    "focus": [
+      {
+        "chain": "L"
+      }
+    ],
+    "padding": 1.15,
+    "direction": [
+      -0.08322865404443182,
+      -0.29705708821001753,
+      0.9512255660410617
+    ],
+    "up": [
+      0.3702933558004043,
+      0.8769735285365532,
+      0.3062682825501568
+    ]
+  },
+  "requiredBonds": []
+}

@@ -1,0 +1,6 @@
+task,stage,method,parent_count,proposal_count,unique_sequence_count,unique_request_count,cache_hits,actual_prediction_count,passing_count,duplicate_count,selected_count,family_limited_count,relax_success_count,relax_failed_count,partial_success_count,partial_failed_count,partial_model_loads
+mdm2-whl,round_1,esmfold2-fast,2,4,4,4,0,4,1,0,1,0,0,0,0,0,0
+mdm2-multibridge,round_1,esmfold2-fast,2,4,4,4,0,4,0,0,0,0,0,0,0,0,0
+kras-pose-dock,round_1,esmfold2-fast,2,2,1,1,1,1,2,1,1,0,0,0,0,0,0
+mdm2-whl,final,esmfold2-standard,1,1,1,1,0,1,1,0,1,0,0,0,0,0,0
+kras-pose-dock,final,esmfold2-standard,1,1,1,1,0,1,1,0,1,0,0,0,0,0,0

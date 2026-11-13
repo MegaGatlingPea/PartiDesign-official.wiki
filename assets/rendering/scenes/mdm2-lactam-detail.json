@@ -1,0 +1,117 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "P"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.1,
+        "includeParent": false,
+        "visuals": [
+          "polymer-trace"
+        ]
+      }
+    },
+    {
+      "id": "topology-sticks",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            1
+          ]
+        },
+        {
+          "chain": "P",
+          "residues": [
+            9
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbonByChain": {
+          "A": "#dba52d",
+          "P": "#dba52d"
+        }
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.25,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    }
+  ],
+  "camera": {
+    "focus": [
+      {
+        "chain": "P",
+        "residues": [
+          1
+        ]
+      },
+      {
+        "chain": "P",
+        "residues": [
+          9
+        ]
+      }
+    ],
+    "padding": 1.15,
+    "direction": [
+      0.5208409510404268,
+      -0.029331746040548452,
+      0.8531496658813836
+    ],
+    "up": [
+      0.20143839993763718,
+      0.9754090441718382,
+      -0.08944141981400898
+    ]
+  },
+  "requiredBonds": [
+    {
+      "id": "bond_1",
+      "layer": "topology-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            1
+          ],
+          "atoms": [
+            "N"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            9
+          ],
+          "atoms": [
+            "CD"
+          ]
+        }
+      ]
+    }
+  ]
+}

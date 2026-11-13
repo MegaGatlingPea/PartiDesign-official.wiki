@@ -1,0 +1,17 @@
+preset: protein
+recycle: 1
+rounds:
+  1:
+    sequence:
+      mpnn:
+        count: 0
+final:
+  validation:
+    esmfold2:
+      samples: 1
+    mol1_constraint:
+      samples: 1
+iteration:
+  sequence:
+    mpnn:
+      count: 0

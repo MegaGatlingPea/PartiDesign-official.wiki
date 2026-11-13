@@ -1,0 +1,661 @@
+coa-pocket:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/coa-pocket/inputs/prot_bind_ligand.cif
+  sample_num: 2
+  design_chains:
+  - A: protein
+  condition:
+    contig:
+      A:
+        token: 63-63/A64/21-21/A86/3-3/A90/23-23/A114/22-22/A137/7-7/A145/35-35
+        motif_min_length: 180
+        motif_max_length: 180
+        polymer_atom:
+          A64:
+          - O
+          - C
+          A86:
+          - CB
+          - CA
+          - N
+          - C
+          A90:
+          - CE1
+          - ND1
+          - NE2
+          - CG
+          - CD2
+          A114:
+          - N
+          - CA
+          A137:
+          - NE1
+          - CD1
+          - CE2
+          - CG
+          - CD2
+          - CZ2
+          A145:
+          - OD2
+          - CG
+          - CB
+          - OD1
+  hotspot: null
+  postprocess: false
+  score: false
+  rm_token_type:
+  - CYS
+dna-binding-protein:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/dna-binding-protein/inputs/prot_bind_dna.pdb
+  sample_num: 2
+  design_chains:
+  - P: protein
+  design_length:
+    P:
+    - 140
+    - 143
+    - 145
+    - 147
+    - 150
+  hotspot: null
+  postprocess: false
+  score: false
+  rm_token_type:
+  - CYS
+dna-known:
+  input: null
+  sample_num: 2
+  design_chains:
+  - D: dna
+  condition:
+    sequence:
+      D: ATCCTAGTTATAGGAT
+  postprocess: true
+  score: false
+  rm_token_type:
+  - CYS
+insr-dna:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/insr-dna/inputs/nuc_bind_prot.pdb
+  sample_num: 2
+  design_chains:
+  - D: dna
+  design_length:
+    D:
+    - 20
+  hotspot: E64/E88/E96
+  postprocess: false
+  score: false
+  rm_token_type:
+  - CYS
+insr-fixed-complex:
+  design_chains:
+  - Z: protein
+  condition:
+    sequence:
+      Z: LPAAYNQLTEAQIAELKEAFSMYDKDGDGTISAKELGTVMFSSMHKHLTPEEIEALREADADGDGQIDFAEFLFMMTAKM
+  score: true
+  postprocess: true
+  sample_num: 2
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/insr-fixed-complex/inputs/Insulin_4zxb_crop.pdb
+  rm_token_type:
+  - CYS
+insr-rna:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/insr-rna/inputs/nuc_bind_prot.pdb
+  sample_num: 2
+  design_chains:
+  - R: rna
+  design_length:
+    R:
+    - 20
+  hotspot: E64/E88/E96
+  postprocess: false
+  score: false
+  rm_token_type:
+  - CYS
+kras-motif:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/kras-motif/inputs/lig_redesign_prot.cif
+  sample_num: 2
+  design_chains:
+  - L: ligand
+  design_length:
+    L:
+    - 41
+  condition:
+    ligand:
+      L:
+        mode: atom_motif
+        atoms:
+        - C24
+        - C21
+        - O3
+  postprocess: true
+  score: true
+  rm_token_type:
+  - CYS
+kras-pocket:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/kras-pocket/inputs/lig_bind_prot.cif
+  sample_num: 2
+  design_chains:
+  - L: ligand
+  design_length:
+    L:
+    - 24
+  hotspot: A26/A82/A86/A109/A110/A113
+  score: true
+  postprocess: true
+  rm_token_type:
+  - CYS
+kras-smiles-dock:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/kras-smiles-dock/inputs/lig_bind_prot.cif
+  sample_num: 2
+  design_chains:
+  - L: ligand
+  condition:
+    ligand:
+      L:
+        mode: smiles
+        smiles: O=C(O)C1=CC=CC=C1
+  score: true
+  postprocess: true
+  rm_token_type:
+  - CYS
+kras-two-sites:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/kras-two-sites/inputs/lig_redesign_prot.cif
+  sample_num: 2
+  design_chains:
+  - L: ligand
+  design_length:
+    L:
+    - 8
+  condition:
+    ligand:
+      L:
+        mode: atom_motif
+        atoms:
+        - C9
+        - C13
+        - C12
+        - C11
+        - N5
+        - C10
+        attachments:
+        - atom: C12
+          new_atom: 1
+          order: single
+        - atom: C10
+          new_atom: 2
+          order: single
+  postprocess: true
+  score: true
+  rm_token_type:
+  - CYS
+larp1-rna-dock:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/larp1-rna-dock/inputs/ssrna_dock_7sos_b0_1_4.cif
+  sample_num: 2
+  score: true
+  postprocess: true
+  design_chains:
+  - R: rna
+  condition:
+    sequence:
+      R: AAAA
+  rm_token_type:
+  - CYS
+mdm2-cyclic:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/mdm2-cyclic/inputs/pep_bind_prot.pdb
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  cyclic_offset: true
+  design_length:
+    P:
+    - 13
+  condition:
+    bond:
+    - atom1:
+        chain: P
+        resid: 1
+        atom: N
+      atom2:
+        chain: P
+        resid: -1
+        atom: C
+      order: single
+  hotspot: A29/A33/A36-37/A42/A47/A68/A71
+  score: true
+  postprocess: true
+  rm_token_type:
+  - CYS
+mdm2-cyclotide:
+  cyclic_offset: true
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/mdm2-cyclotide/inputs/pep_bind_prot.pdb
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  design_length:
+    P:
+    - 34
+  condition:
+    sequence:
+      P:
+      - resid: 4
+        residue: C
+      - resid: 13
+        residue: C
+      - resid: 20
+        residue: C
+      - resid: 26
+        residue: C
+      - resid: 30
+        residue: C
+      - resid: 32
+        residue: C
+    bond:
+    - atom1:
+        chain: P
+        resid: 1
+        atom: N
+      atom2:
+        chain: P
+        resid: -1
+        atom: C
+      order: single
+    - atom1:
+        chain: P
+        resid: 4
+        atom: SG
+      atom2:
+        chain: P
+        resid: 26
+        atom: SG
+      order: single
+    - atom1:
+        chain: P
+        resid: 13
+        atom: SG
+      atom2:
+        chain: P
+        resid: 30
+        atom: SG
+      order: single
+    - atom1:
+        chain: P
+        resid: 20
+        atom: SG
+      atom2:
+        chain: P
+        resid: 32
+        atom: SG
+      order: single
+  hotspot: A29/A33/A36-37/A42/A47/A68/A71
+  postprocess: true
+  score: true
+  rm_token_type:
+  - CYS
+mdm2-disulfide:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/mdm2-disulfide/inputs/pep_bind_prot.pdb
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  design_length:
+    P:
+    - 15
+  condition:
+    sequence:
+      P:
+      - resid: 2
+        residue: C
+      - resid: -2
+        residue: C
+    bond:
+    - atom1:
+        chain: P
+        resid: 2
+        atom: SG
+      atom2:
+        chain: P
+        resid: -2
+        atom: SG
+      order: single
+  hotspot: A29/A33/A36-37/A42/A47/A68/A71
+  postprocess: true
+  score: true
+  rm_token_type:
+  - CYS
+mdm2-isopeptide:
+  cyclic_offset: false
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/mdm2-isopeptide/inputs/pep_bind_prot.pdb
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  design_length:
+    P:
+    - 15
+  condition:
+    sequence:
+      P:
+      - resid: 4
+        residue: '[LYS]'
+      - resid: 8
+        residue: '[ASP]'
+    secondary_structure:
+      coarse:
+        P: alpha
+    bond:
+    - atom1:
+        chain: P
+        resid: 4
+        atom: NZ
+      atom2:
+        chain: P
+        resid: 8
+        atom: CG
+      order: single
+      omit_atoms:
+      - chain: P
+        resid: 8
+        atom: OD2
+  hotspot: A29/A33/A36-37/A42/A47/A68/A71
+  postprocess: true
+  score: true
+  rm_token_type:
+  - CYS
+mdm2-lactam:
+  cyclic_offset: false
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/mdm2-lactam/inputs/pep_bind_prot.pdb
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  design_length:
+    P:
+    - 15
+  condition:
+    sequence:
+      P:
+      - resid: 9
+        residue: '[GLU]'
+    bond:
+    - atom1:
+        chain: P
+        resid: 1
+        atom: N
+      atom2:
+        chain: P
+        resid: 9
+        atom: CD
+      order: single
+      omit_atoms:
+      - chain: P
+        resid: 9
+        atom: OE2
+  hotspot: A29/A33/A36-37/A42/A47/A68/A71
+  postprocess: true
+  score: true
+  rm_token_type:
+  - CYS
+mdm2-linear:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/mdm2-linear/inputs/mdm2.pdb
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  design_length:
+    P:
+    - 15
+  hotspot: A29/A33/A36-37/A42/A47/A68/A71
+  score: false
+  postprocess: false
+  rm_token_type:
+  - CYS
+mdm2-mk8:
+  cyclic_offset: false
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/mdm2-mk8/inputs/pep_bind_prot.pdb
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  design_length:
+    P:
+    - 15
+  condition:
+    sequence:
+      P:
+      - resid: 4
+        residue: '[MK8]'
+      - resid: 8
+        residue: '[MK8]'
+    secondary_structure:
+      coarse:
+        P: alpha
+    bond:
+    - atom1:
+        chain: P
+        resid: 4
+        atom: CE
+      atom2:
+        chain: P
+        resid: 8
+        atom: CE
+      order: double
+  hotspot: A29/A33/A36-37/A42/A47/A68/A71
+  postprocess: true
+  score: true
+  rm_token_type:
+  - CYS
+modified-peptide-motif:
+  design_chains:
+  - P: peptide
+  condition:
+    contig:
+      P:
+        token: 3/P4/3/P8/7
+        motif_min_length: 15
+        motif_max_length: 15
+        polymer_atom: null
+    bond:
+    - atom1:
+        chain: P
+        resid: 4
+        atom: CE
+      atom2:
+        chain: P
+        resid: 8
+        atom: CE
+      order: double
+  score: true
+  postprocess: true
+  sample_num: 2
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/modified-peptide-motif/inputs/sample2_score_rank1.cif
+  rm_token_type:
+  - CYS
+pdz-peptide-dock:
+  cyclic_offset: false
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/pdz-peptide-dock/inputs/pep_dock_prot.cif
+  sample_num: 2
+  design_chains:
+  - B: peptide
+  - C: peptide
+  condition:
+    sequence:
+      B: YKKTEV
+      C: '[BAL]'
+    bond:
+    - atom1:
+        chain: B
+        resid: 3
+        atom: NZ
+      atom2:
+        chain: C
+        resid: 1
+        atom: C
+      order: single
+    - atom1:
+        chain: B
+        resid: 5
+        atom: CD
+      atom2:
+        chain: C
+        resid: 1
+        atom: N
+      order: single
+      omit_atoms:
+      - chain: B
+        resid: 5
+        atom: OE2
+  postprocess: true
+  score: true
+  rm_token_type:
+  - CYS
+protein-backbone:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/protein-backbone/inputs/protein_refold.cif
+  design_chains:
+  - P: protein
+  condition:
+    backbone:
+    - P
+  score: false
+  postprocess: false
+  sample_num: 2
+  rm_token_type:
+  - CYS
+protein-denovo:
+  input: null
+  sample_num: 2
+  design_chains:
+  - P: protein
+  design_length:
+    P:
+    - 100
+  hotspot: null
+  postprocess: false
+  score: false
+  rm_token_type:
+  - CYS
+protein-motif:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/protein-motif/inputs/prot_monomer_motif_aa.pdb
+  sample_num: 2
+  design_chains:
+  - B: protein
+  condition:
+    contig:
+      B:
+        token: 10-40/B19-27/10-40
+        polymer_atom:
+          B19:
+          - CA
+          - C
+          - O
+  score: false
+  postprocess: false
+  rm_token_type:
+  - CYS
+rna-backbone:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/rna-backbone/inputs/rna_backbone_motif.pdb
+  sample_num: 2
+  design_chains:
+  - A: rna
+  condition:
+    backbone:
+    - A
+  postprocess: false
+  score: false
+  rm_token_type:
+  - CYS
+rna-binding-protein:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/rna-binding-protein/inputs/prot_bind_rna.pdb
+  sample_num: 2
+  design_chains:
+  - P: protein
+  design_length:
+    P:
+    - 135
+    - 137
+    - 140
+    - 142
+    - 145
+  hotspot: null
+  postprocess: false
+  score: false
+  rm_token_type:
+  - CYS
+rna-denovo:
+  input: null
+  sample_num: 2
+  design_chains:
+  - R: rna
+  design_length:
+    R:
+    - 24
+  postprocess: false
+  score: false
+  rm_token_type:
+  - CYS
+rna-ethyl-maltol:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/rna-ethyl-maltol/inputs/ethyl_maltol.cif
+  sample_num: 2
+  score: false
+  design_chains:
+  - R: rna
+  design_length:
+    R:
+    - 30
+  condition:
+    ligand:
+      L:
+        mode: smiles
+        smiles: CCC1=C(C(=O)C=CO1)O
+    secondary_structure:
+      coarse:
+        R: unpaired
+  hotspot: null
+  postprocess: true
+  rm_token_type:
+  - CYS
+rna-motif:
+  input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/rna-motif/inputs/rna_backbone_motif.pdb
+  sample_num: 2
+  design_chains:
+  - A: rna
+  condition:
+    contig:
+      A:
+        token: 6/A5-11/6
+        motif_min_length: 19
+        motif_max_length: 19
+        polymer_atom: null
+  postprocess: false
+  score: false
+  rm_token_type:
+  - CYS
+rna-ss:
+  input: null
+  sample_num: 2
+  design_chains:
+  - R: rna
+  design_length:
+    R:
+    - 15
+  condition:
+    secondary_structure:
+      coarse:
+        R: paired
+      token:
+        R:
+          paired: 1-5,11-15
+          unpaired: 6-10
+      pair:
+        paired:
+        - - R1
+          - R15
+        - - R2
+          - R14
+        - - R3
+          - R13
+        - - R4
+          - R12
+        - - R5
+          - R11
+        unpaired:
+        - - R6
+          - R10
+  postprocess: false
+  score: false
+  rm_token_type:
+  - CYS

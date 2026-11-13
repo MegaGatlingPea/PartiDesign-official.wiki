@@ -1,0 +1,7 @@
+Seed set to 20261113
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/2 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s]Predicting DataLoader 0:  50%|█████     | 1/2 [00:12<00:12,  0.08it/s]Predicting DataLoader 0: 100%|██████████| 2/2 [00:23<00:00,  0.08it/s]Predicting DataLoader 0: 100%|██████████| 2/2 [00:23<00:00,  0.08it/s]

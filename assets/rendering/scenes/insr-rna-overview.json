@@ -1,0 +1,112 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "context",
+      "selection": [
+        {
+          "chain": "E"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.3
+      }
+    },
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "R"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "designed-polymer-atoms",
+      "selection": [
+        {
+          "chain": "R"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.15,
+        "sizeAspectRatio": 0.65
+      }
+    },
+    {
+      "id": "hotspot-residues",
+      "selection": [
+        {
+          "chain": "E",
+          "residues": [
+            59
+          ]
+        },
+        {
+          "chain": "E",
+          "residues": [
+            83
+          ]
+        },
+        {
+          "chain": "E",
+          "residues": [
+            91
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#c88624"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.95,
+        "sizeFactor": 0.18
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.08,
+    "direction": [
+      0.7745764368322015,
+      0.5826571048983676,
+      0.24605292442030358
+    ],
+    "up": [
+      -0.49885579690926946,
+      0.32365383460650105,
+      0.8039845080811729
+    ]
+  },
+  "requiredBonds": []
+}

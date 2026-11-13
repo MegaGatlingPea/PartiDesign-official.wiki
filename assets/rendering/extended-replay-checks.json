@@ -1,0 +1,265 @@
+{
+  "result": "PASS",
+  "additionalCpuReplayCount": 3,
+  "allAdditionalPngHashesMatchRecordedOriginals": true,
+  "additionalViews": [
+    {
+      "result": "PASS",
+      "viewId": "mdm2-cyclotide-detail",
+      "sourceCif": "assets/cases/mdm2-cyclotide/results/recorded/mdm2-cyclotide/sample1_score_rank1.cif",
+      "sourceSha256": "b3c631cf330b5bd98f8279b6394bca2598b70fde2b997ec9360c9f3f4c1149c6",
+      "sceneSha256": "b4deef31a74b6e8fcfa3626a680b17d2fac2344d6931cac644659e9e8eed1d60",
+      "dimensions": [
+        1400,
+        1050
+      ],
+      "png": "mdm2-cyclotide-detail.png",
+      "pngSha256": "43ed5586c6762cd6ec8a6cfa881e7cfaa66e3d014372b00d31924c0bc3fa5153",
+      "originalRawPngSha256": "43ed5586c6762cd6ec8a6cfa881e7cfaa66e3d014372b00d31924c0bc3fa5153",
+      "pngMatchesOriginal": true,
+      "state": "mdm2-cyclotide-detail.molj",
+      "stateSha256": "6aab18451c2d7b0c5fd0603a5c4d314460118221df94a1bf1bb69dabf5bc957e",
+      "provenance": "mdm2-cyclotide-detail.provenance.json",
+      "containerImageId": "sha256:561130457163f9c76a29a12adfaf1706f31774d151edb3d94d6e640a9aa52587",
+      "packages": {
+        "molstar": "5.12.0",
+        "gl": "8.1.6",
+        "canvas": "2.11.2",
+        "pngjs": "6.0.0",
+        "jpeg-js": "0.4.4"
+      },
+      "node": "v22.16.0",
+      "limits": {
+        "network": "none",
+        "cpus": 4,
+        "memoryBytes": 8589934592,
+        "memorySwapBytes": 8589934592,
+        "pids": 256,
+        "rootFilesystem": "read-only",
+        "tmpfsMiB": 512,
+        "sharedMemoryMiB": 256,
+        "capabilities": "none",
+        "noNewPrivileges": true,
+        "init": true
+      }
+    },
+    {
+      "result": "PASS",
+      "viewId": "kras-hopping-reference-detail",
+      "sourceCif": "assets/cases/kras-hopping/inputs/hopping_reference.cif",
+      "sourceSha256": "8ea42aca1cb446ef7e8aebfda748bbd7243d3c28cc830323ac48fa343743cc53",
+      "sceneSha256": "cc58822f6a3297626e5336cd708fce8d6c7b4c23190a43cce3147a4b676578e7",
+      "dimensions": [
+        1400,
+        1050
+      ],
+      "png": "kras-hopping-reference-detail.png",
+      "pngSha256": "0a6918a3ee7c3e9f9e2818276a1666d3ef7f99a35883a738cbc0a1fac6641254",
+      "originalRawPngSha256": "0a6918a3ee7c3e9f9e2818276a1666d3ef7f99a35883a738cbc0a1fac6641254",
+      "pngMatchesOriginal": true,
+      "state": "kras-hopping-reference-detail.molj",
+      "stateSha256": "a423256f9dd1f4d76617445e80a6704b405f58436178c711bf468bc68e40a52b",
+      "provenance": "kras-hopping-reference-detail.provenance.json",
+      "containerImageId": "sha256:561130457163f9c76a29a12adfaf1706f31774d151edb3d94d6e640a9aa52587",
+      "packages": {
+        "molstar": "5.12.0",
+        "gl": "8.1.6",
+        "canvas": "2.11.2",
+        "pngjs": "6.0.0",
+        "jpeg-js": "0.4.4"
+      },
+      "node": "v22.16.0",
+      "limits": {
+        "network": "none",
+        "cpus": 4,
+        "memoryBytes": 8589934592,
+        "memorySwapBytes": 8589934592,
+        "pids": 256,
+        "rootFilesystem": "read-only",
+        "tmpfsMiB": 512,
+        "sharedMemoryMiB": 256,
+        "capabilities": "none",
+        "noNewPrivileges": true,
+        "init": true
+      }
+    },
+    {
+      "result": "PASS",
+      "viewId": "kras-hopping-detail",
+      "sourceCif": "assets/cases/kras-hopping/results/recorded/kras-hopping/sample2_score_rank1.cif",
+      "sourceSha256": "4bd18bab48161be7039829d9d91c75a589196d28d0f843846125b6ac48513cf5",
+      "sceneSha256": "1368ed09d7eb068985f53aff97d6d75ca6b6566c98f64e68fbe65adfe624406b",
+      "dimensions": [
+        1400,
+        1050
+      ],
+      "png": "kras-hopping-detail.png",
+      "pngSha256": "80393507282f32b605d75b4032cd6e4c36c84ebfc3669ada6bc14965f0379c05",
+      "originalRawPngSha256": "80393507282f32b605d75b4032cd6e4c36c84ebfc3669ada6bc14965f0379c05",
+      "pngMatchesOriginal": true,
+      "state": "kras-hopping-detail.molj",
+      "stateSha256": "5dadbfa24f919b19e7997df373fdd966366ba3ab5048f760b67f79572d4bcd96",
+      "provenance": "kras-hopping-detail.provenance.json",
+      "containerImageId": "sha256:561130457163f9c76a29a12adfaf1706f31774d151edb3d94d6e640a9aa52587",
+      "packages": {
+        "molstar": "5.12.0",
+        "gl": "8.1.6",
+        "canvas": "2.11.2",
+        "pngjs": "6.0.0",
+        "jpeg-js": "0.4.4"
+      },
+      "node": "v22.16.0",
+      "limits": {
+        "network": "none",
+        "cpus": 4,
+        "memoryBytes": 8589934592,
+        "memorySwapBytes": 8589934592,
+        "pids": 256,
+        "rootFilesystem": "read-only",
+        "tmpfsMiB": 512,
+        "sharedMemoryMiB": 256,
+        "capabilities": "none",
+        "noNewPrivileges": true,
+        "init": true
+      }
+    }
+  ],
+  "topology": {
+    "viewId": "mdm2-cyclotide-detail",
+    "requiredDeclaredCovalentLinksVerified": 4,
+    "links": [
+      {
+        "id": "bond_1",
+        "a": "P1:N",
+        "b": "P34:C",
+        "order": 1,
+        "covalentFlag": true,
+        "declaredInCif": true,
+        "distanceAngstrom": 1.3280358221216477
+      },
+      {
+        "id": "bond_2",
+        "a": "P4:SG",
+        "b": "P26:SG",
+        "order": 1,
+        "covalentFlag": true,
+        "declaredInCif": true,
+        "distanceAngstrom": 2.0069535549641833
+      },
+      {
+        "id": "bond_3",
+        "a": "P13:SG",
+        "b": "P30:SG",
+        "order": 1,
+        "covalentFlag": true,
+        "declaredInCif": true,
+        "distanceAngstrom": 2.0376275149595537
+      },
+      {
+        "id": "bond_4",
+        "a": "P20:SG",
+        "b": "P32:SG",
+        "order": 1,
+        "covalentFlag": true,
+        "declaredInCif": true,
+        "distanceAngstrom": 2.0536600655981427
+      }
+    ]
+  },
+  "comparison": {
+    "referenceView": "kras-hopping-reference-detail",
+    "generatedView": "kras-hopping-detail",
+    "distinctSourceHashesVerified": true,
+    "referenceSourceSha256": "8ea42aca1cb446ef7e8aebfda748bbd7243d3c28cc830323ac48fa343743cc53",
+    "generatedSourceSha256": "4bd18bab48161be7039829d9d91c75a589196d28d0f843846125b6ac48513cf5",
+    "identicalSceneCamera": true,
+    "actualSharedRadiusAngstrom": 5.5,
+    "actualCameraSnapshots": [
+      {
+        "viewId": "kras-hopping-reference-detail",
+        "mode": "orthographic",
+        "radius": 5.5,
+        "direction": [
+          -0.41381999116830825,
+          0.3190673235132647,
+          0.8526130763573493
+        ],
+        "up": [
+          0.5251275294647392,
+          0.8487082389836985,
+          -0.06273278950794987
+        ],
+        "selectedLigandAtoms": 9
+      },
+      {
+        "viewId": "kras-hopping-detail",
+        "mode": "orthographic",
+        "radius": 5.5,
+        "direction": [
+          -0.41381999116830825,
+          0.3190673235132647,
+          0.8526130763573493
+        ],
+        "up": [
+          0.5251275294647392,
+          0.8487082389836985,
+          -0.06273278950794987
+        ],
+        "selectedLigandAtoms": 9
+      }
+    ],
+    "referenceCarbon": "#9254b2",
+    "generatedCarbon": "#159b99"
+  },
+  "relocationProof": "relocation-proof.json",
+  "dependenciesInstalledOrRebuilt": false,
+  "gpuInference": false,
+  "totalCpuReplayCount": 4,
+  "existingInterfaceReplay": {
+    "result": "PASS",
+    "viewId": "pdz-peptide-dock-detail",
+    "sourceCif": "assets/cases/pdz-peptide-dock/results/recorded/pdz-peptide-dock/sample2_score_rank1.cif",
+    "sourceSha256": "bd650a97f0f1a5935453425e326dffb1383263ffd4b358d5d6dc15a90d835288",
+    "sceneSha256": "be77f5fa93a838eeffd0df2191759f65b0183a656e14133f3f0162303a777773",
+    "dimensions": [
+      1400,
+      1050
+    ],
+    "png": "pdz-peptide-dock-detail.png",
+    "pngSha256": "aa2611b4b33d00335355048fa392004b2b36b7679c61a6cf117c304cfecd4fbc",
+    "originalRawPngSha256": "aa2611b4b33d00335355048fa392004b2b36b7679c61a6cf117c304cfecd4fbc",
+    "pngMatchesOriginal": true,
+    "state": "pdz-peptide-dock-detail.molj",
+    "stateSha256": "67a4ea985152fb51e0c8f60248bd0749fe532b8a33c55620d39754dc6066fd17",
+    "provenance": "pdz-peptide-dock-detail.provenance.json",
+    "containerImageId": "sha256:561130457163f9c76a29a12adfaf1706f31774d151edb3d94d6e640a9aa52587",
+    "packages": {
+      "molstar": "5.12.0",
+      "gl": "8.1.6",
+      "canvas": "2.11.2",
+      "pngjs": "6.0.0",
+      "jpeg-js": "0.4.4"
+    },
+    "node": "v22.16.0",
+    "limits": {
+      "network": "none",
+      "cpus": 4,
+      "memoryBytes": 8589934592,
+      "memorySwapBytes": 8589934592,
+      "pids": 256,
+      "rootFilesystem": "read-only",
+      "tmpfsMiB": 512,
+      "sharedMemoryMiB": 256,
+      "capabilities": "none",
+      "noNewPrivileges": true,
+      "init": true
+    }
+  },
+  "existingInterfaceProofSha256": "8e6a37a662e43e8fefd22861e50fe8753e24c97965c409f4b32c2af08dd6f020",
+  "coverage": [
+    "interface",
+    "four-link declared topology",
+    "reference/generated shared-camera comparison"
+  ],
+  "sourceBundleAndArchiveUnchanged": true
+}

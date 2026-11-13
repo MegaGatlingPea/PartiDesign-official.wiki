@@ -1,0 +1,10 @@
+insr-fixed-complex:
+  design_chains:
+  - Z: protein
+  condition:
+    sequence:
+      Z: LPAAYNQLTEAQIAELKEAFSMYDKDGDGTISAKELGTVMFSSMHKHLTPEEIEALREADADGDGQIDFAEFLFMMTAKM
+  score: true
+  postprocess: true
+  sample_num: 2
+  input: inputs/Insulin_4zxb_crop.pdb

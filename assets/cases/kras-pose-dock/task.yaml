@@ -1,0 +1,11 @@
+kras-pose-dock:
+  input: inputs/lig_redesign_prot.cif
+  sample_num: 2
+  design_chains:
+  - L: ligand
+  condition:
+    ligand:
+      L:
+        mode: type_bond
+  postprocess: true
+  score: true

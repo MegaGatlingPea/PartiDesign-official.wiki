@@ -1,0 +1,1554 @@
+task_file: /home/megagatlingpea/test_release/wiki-20261113/cases/glp1r-opt/seeds
+task_payload:
+  antibody_opt:
+    format: antibody
+    antibody:
+      scaffold: bindcraft2_vhh
+      chains:
+        VHH: B
+      template: true
+      design:
+        VHH:
+          cdrs:
+          - CDR1
+          - CDR2
+          - CDR3
+          lengths:
+            CDR1: official
+            CDR2: official
+            CDR3: official
+          framework: 35/37/45/47/50/59/97-99/115-116
+      paratope:
+        VHH:
+          cdrs:
+          - CDR1
+          - CDR2
+          - CDR3
+          framework: 26/34/51/58-59/95-96/115-116
+    antigen:
+      input: /home/megagatlingpea/test_release/wiki-20261113/cases/glp1r-opt/seeds/glp1r_vhh_01.cif
+      crop:
+        include:
+        - A
+    partial:
+      cdr_lengths:
+        VHH:
+          CDR1: 7
+          CDR2: 5
+          CDR3: 25
+task_names:
+- antibody_opt
+run_name: pipeline
+output_dir: /home/megagatlingpea/test_release/wiki-20261113/cases/glp1r-opt/runs/pipeline
+seed: 20261113
+model_dir: /home/megagatlingpea/workdir/partidesign-inference
+from_run: null
+generation:
+  config: /home/megagatlingpea/workdir/partidesign-inference/configs/design.yaml
+  ckpt: /home/megagatlingpea/workdir/partidesign-inference/ckpts/partidesign.ckpt
+  batch_size: 4
+  num_workers: 4
+  route: true
+  route_ckpt: null
+  compile: auto
+  compile_strategy: auto
+  execution_backend: auto
+  override: []
+  workflow_controls:
+    score: false
+    postprocess: false
+    reward: null
+    search: null
+tasks:
+  antibody_opt:
+    msa:
+      mode: 'off'
+      source: colabfold
+      server_url: https://api.colabfold.com
+      cache_dir: .cache/af3_msa
+      cache_profile: null
+      database_dir: null
+      binaries_dir: null
+      search_workers: 2
+      cpu_budget: auto
+      jackhmmer_n_cpu: 7
+      nhmmer_n_cpu: 7
+      timeout_seconds: 14400
+      database_revision: null
+      refresh: false
+      templates: false
+      max_template_date: '2021-09-30'
+    preset: antibody
+    recycle: 1
+    rounds:
+    - round: 1
+      method: esmfold2-fast
+      mpnn_count: 1
+      samples: 1
+      include_gt: true
+      sequence_source: protein_mpnn
+      sequence_settings:
+        temperature: 0.1
+      criteria: null
+      criteria_route: auto
+      criteria_mode: all
+      selection:
+        mode: cluster
+        rank_by: design_plddt
+        per_parent: null
+        num_clusters: 200
+      relax_enabled: false
+      partial:
+        enabled: false
+        replicas: 4
+        include_parent: true
+      validation:
+        methods:
+        - esmfold2-fast
+        ipsae:
+          pae_cutoff: 10.0
+        sequence:
+          sources:
+          - source: gt
+            label: self
+            count: 1
+            settings: {}
+          seed: 20261113
+        af2:
+          models:
+          - 1
+          - 2
+          samples: 1
+          recycles: 3
+          seed: 20261113
+          mode: both
+        esmfold2:
+          samples: 1
+          mode: fast
+          loops: 20
+          steps: 100
+          lm_dropout: 0.3
+          seed: 20261113
+          msa_max_depth: 1024
+          msa_column_mask_rate: 0.1
+          msa_subsample_at_inference: true
+          msa:
+            mode: 'off'
+            source: colabfold
+            server_url: https://api.colabfold.com
+            cache_dir: .cache/af3_msa
+            cache_profile: null
+            database_dir: null
+            binaries_dir: null
+            search_workers: 2
+            cpu_budget: auto
+            jackhmmer_n_cpu: 7
+            nhmmer_n_cpu: 7
+            timeout_seconds: 14400
+            database_revision: null
+            refresh: false
+            templates: false
+            max_template_date: '2021-09-30'
+        af3:
+          samples: 1
+          mode: complex
+          recycles: 10
+          seed: 20261113
+          attention_backend: triton
+          buckets:
+          - 128
+          - 256
+          - 384
+          - 512
+          - 640
+          - 768
+          - 896
+          - 1024
+          timeout_seconds: 1800
+          msa:
+            mode: 'off'
+            source: colabfold
+            server_url: https://api.colabfold.com
+            cache_dir: .cache/af3_msa
+            cache_profile: null
+            database_dir: null
+            binaries_dir: null
+            search_workers: 2
+            cpu_budget: auto
+            jackhmmer_n_cpu: 7
+            nhmmer_n_cpu: 7
+            timeout_seconds: 14400
+            database_revision: null
+            refresh: false
+            templates: false
+            max_template_date: '2021-09-30'
+        mol1:
+          samples: 1
+          mode: complex
+          recycles: 20
+          steps: 200
+          seed: 20261113
+          dtype: bf16
+          triangle_multiplicative: auto
+          triangle_attention: auto
+          checkpoint: null
+          msa:
+            mode: 'off'
+            source: colabfold
+            server_url: https://api.colabfold.com
+            cache_dir: .cache/af3_msa
+            cache_profile: null
+            database_dir: null
+            binaries_dir: null
+            search_workers: 2
+            cpu_budget: auto
+            jackhmmer_n_cpu: 7
+            nhmmer_n_cpu: 7
+            timeout_seconds: 14400
+            database_revision: null
+            refresh: false
+            templates: false
+            max_template_date: '2021-09-30'
+        boltz2:
+          samples: 1
+          mode: complex
+          recycles: 3
+          steps: 200
+          affinity: true
+          affinity_samples: 5
+          affinity_steps: 200
+          seed: 20261113
+          msa:
+            mode: 'off'
+            source: colabfold
+            server_url: https://api.colabfold.com
+            cache_dir: .cache/af3_msa
+            cache_profile: null
+            database_dir: null
+            binaries_dir: null
+            search_workers: 2
+            cpu_budget: auto
+            jackhmmer_n_cpu: 7
+            nhmmer_n_cpu: 7
+            timeout_seconds: 14400
+            database_revision: null
+            refresh: false
+            templates: false
+            max_template_date: '2021-09-30'
+        scorer:
+          enabled: false
+          original: true
+          refold: true
+          checkpoint: /home/megagatlingpea/test_release/wiki-20261113/cases/glp1r-opt/ckpts/partiscore.ckpt
+          weights: raw
+          batch_size: 32
+          num_workers: 0
+        vina:
+          cpu: 1
+          seed: 101
+          exhaustiveness: 8
+          n_poses: 20
+          box_margin: 5.0
+          box_min_size: 20.0
+          box_max_size: 40.0
+          target_chains: null
+          ligand_chain: null
+          structure_stage: postprocessed
+        structure_stage: base
+        criteria: []
+        worker_gpus: 1.0
+        worker_cpus: 1.0
+        unfiltered_success: false
+        rerun: false
+        rerun_refold: false
+        mol1_constraint:
+          samples: 1
+          mode: complex
+          recycles: 20
+          steps: 200
+          seed: 20261113
+          dtype: bf16
+          triangle_multiplicative: auto
+          triangle_attention: auto
+          checkpoint: null
+          msa:
+            mode: 'off'
+            source: colabfold
+            server_url: https://api.colabfold.com
+            cache_dir: .cache/af3_msa
+            cache_profile: null
+            database_dir: null
+            binaries_dir: null
+            search_workers: 2
+            cpu_budget: auto
+            jackhmmer_n_cpu: 7
+            nhmmer_n_cpu: 7
+            timeout_seconds: 14400
+            database_revision: null
+            refresh: false
+            templates: false
+            max_template_date: '2021-09-30'
+        _sequence_sources_explicit: true
+    openmm:
+      force_field: amber19sb
+      charge_method: gasteiger
+      platform: CUDA
+      use_ray: false
+      worker_gpus: 0.125
+      worker_cpus: 1.0
+    final:
+      method: mol1-constraint
+      validation:
+        methods:
+        - mol1-constraint
+        ipsae:
+          pae_cutoff: 10.0
+        sequence:
+          sources:
+          - source: gt
+            label: self
+            count: 1
+            settings: {}
+          seed: 20261113
+        af2:
+          models:
+          - 1
+          - 2
+          samples: 1
+          recycles: 3
+          seed: 20261113
+          mode: both
+        esmfold2:
+          samples: 5
+          mode: fast
+          loops: 20
+          steps: 100
+          lm_dropout: 0.3
+          seed: 20261113
+          msa_max_depth: 1024
+          msa_column_mask_rate: 0.1
+          msa_subsample_at_inference: true
+          msa:
+            mode: 'off'
+            source: colabfold
+            server_url: https://api.colabfold.com
+            cache_dir: .cache/af3_msa
+            cache_profile: null
+            database_dir: null
+            binaries_dir: null
+            search_workers: 2
+            cpu_budget: auto
+            jackhmmer_n_cpu: 7
+            nhmmer_n_cpu: 7
+            timeout_seconds: 14400
+            database_revision: null
+            refresh: false
+            templates: false
+            max_template_date: '2021-09-30'
+        af3:
+          samples: 5
+          mode: complex
+          recycles: 10
+          seed: 20261113
+          attention_backend: triton
+          buckets:
+          - 128
+          - 256
+          - 384
+          - 512
+          - 640
+          - 768
+          - 896
+          - 1024
+          timeout_seconds: 1800
+          msa:
+            mode: 'off'
+            source: colabfold
+            server_url: https://api.colabfold.com
+            cache_dir: .cache/af3_msa
+            cache_profile: null
+            database_dir: null
+            binaries_dir: null
+            search_workers: 2
+            cpu_budget: auto
+            jackhmmer_n_cpu: 7
+            nhmmer_n_cpu: 7
+            timeout_seconds: 14400
+            database_revision: null
+            refresh: false
+            templates: false
+            max_template_date: '2021-09-30'
+        mol1:
+          samples: 5
+          mode: complex
+          recycles: 20
+          steps: 200
+          seed: 20261113
+          dtype: bf16
+          triangle_multiplicative: auto
+          triangle_attention: auto
+          checkpoint: null
+          msa:
+            mode: 'off'
+            source: colabfold
+            server_url: https://api.colabfold.com
+            cache_dir: .cache/af3_msa
+            cache_profile: null
+            database_dir: null
+            binaries_dir: null
+            search_workers: 2
+            cpu_budget: auto
+            jackhmmer_n_cpu: 7
+            nhmmer_n_cpu: 7
+            timeout_seconds: 14400
+            database_revision: null
+            refresh: false
+            templates: false
+            max_template_date: '2021-09-30'
+        boltz2:
+          samples: 1
+          mode: complex
+          recycles: 3
+          steps: 200
+          affinity: true
+          affinity_samples: 5
+          affinity_steps: 200
+          seed: 20261113
+          msa:
+            mode: 'off'
+            source: colabfold
+            server_url: https://api.colabfold.com
+            cache_dir: .cache/af3_msa
+            cache_profile: null
+            database_dir: null
+            binaries_dir: null
+            search_workers: 2
+            cpu_budget: auto
+            jackhmmer_n_cpu: 7
+            nhmmer_n_cpu: 7
+            timeout_seconds: 14400
+            database_revision: null
+            refresh: false
+            templates: false
+            max_template_date: '2021-09-30'
+        scorer:
+          enabled: false
+          original: true
+          refold: true
+          checkpoint: /home/megagatlingpea/test_release/wiki-20261113/cases/glp1r-opt/ckpts/partiscore.ckpt
+          weights: raw
+          batch_size: 32
+          num_workers: 0
+        vina:
+          cpu: 1
+          seed: 101
+          exhaustiveness: 8
+          n_poses: 20
+          box_margin: 5.0
+          box_min_size: 20.0
+          box_max_size: 40.0
+          target_chains: null
+          ligand_chain: null
+          structure_stage: postprocessed
+        structure_stage: base
+        criteria: []
+        worker_gpus: 1.0
+        worker_cpus: 1.0
+        unfiltered_success: false
+        rerun: false
+        rerun_refold: false
+        mol1_constraint:
+          samples: 1
+          mode: complex
+          recycles: 20
+          steps: 200
+          seed: 20261113
+          dtype: bf16
+          triangle_multiplicative: auto
+          triangle_attention: auto
+          checkpoint: null
+          msa:
+            mode: 'off'
+            source: colabfold
+            server_url: https://api.colabfold.com
+            cache_dir: .cache/af3_msa
+            cache_profile: null
+            database_dir: null
+            binaries_dir: null
+            search_workers: 2
+            cpu_budget: auto
+            jackhmmer_n_cpu: 7
+            nhmmer_n_cpu: 7
+            timeout_seconds: 14400
+            database_revision: null
+            refresh: false
+            templates: false
+            max_template_date: '2021-09-30'
+        _sequence_sources_explicit: true
+      criteria: null
+      prediction_selection: best_ranked
+      criteria_route: auto
+      criteria_mode: all
+      pool:
+        source: history_best
+        max_pass: 200
+    presets:
+      af2_ig_protein:
+        methods:
+        - af2_ig
+        reduction: all_and_mean
+        rules:
+        - metric: plddt
+          op: '>='
+          value: 0.8
+          scope: complex
+        - metric: ptm
+          op: '>='
+          value: 0.55
+          scope: complex
+        - metric: iptm
+          op: '>='
+          value: 0.5
+          scope: complex
+        - metric: ipae_normalized
+          op: <=
+          value: 0.35
+          scope: complex
+        - metric: plddt
+          op: '>='
+          value: 0.8
+          scope: monomer
+        - metric: bound_unbound_rmsd
+          op: <=
+          value: 3.5
+          scope: paired
+      af2_ig_peptide:
+        methods:
+        - af2_ig
+        reduction: all_and_mean
+        rules:
+        - metric: plddt
+          op: '>='
+          value: 0.8
+          scope: complex
+        - metric: ptm
+          op: '>='
+          value: 0.55
+          scope: complex
+        - metric: iptm
+          op: '>='
+          value: 0.4
+          scope: complex
+        - metric: ipae_normalized
+          op: <=
+          value: 0.3
+          scope: complex
+        - metric: plddt
+          op: '>='
+          value: 0.8
+          scope: monomer
+        - metric: bound_unbound_rmsd
+          op: <=
+          value: 2.5
+          scope: paired
+      af3_basic:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: binder_iptm
+          op: '>'
+          value: 0.8
+        - metric: binder_ptm
+          op: '>'
+          value: 0.8
+        - metric: complex_design_rmsd
+          op: <
+          value: 2.5
+      af3_peptide:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: binder_iptm
+          op: '>'
+          value: 0.8
+        - metric: complex_design_rmsd
+          op: <
+          value: 2.5
+        - metric: rfd4_min_ipae_angstrom
+          op: <
+          value: 1.5
+      af3_alphaproteo:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: best_ranked
+        rules:
+        - metric: min_interchain_pae_angstrom
+          op: <=
+          value: 1.5
+        - metric: binder_ptm
+          op: '>='
+          value: 0.8
+        - metric: rfd4_target_backbone_aligned_binder_rmsd
+          op: <=
+          value: 2.5
+      af3_protein_monomer:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: design_rmsd
+          op: <
+          value: 2.0
+          scope: prediction
+      af3_na_monomer:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: na_token_center_rmsd
+          op: <
+          value: 5.0
+          scope: prediction
+      af3_protein_na_complex:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: complex_ca_p_rmsd
+          op: <
+          value: 5.0
+      af3_protein_bind_na:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: na_aligned_protein_ca_rmsd
+          op: <
+          value: 5.0
+      af3_na_bind_protein:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: protein_aligned_na_p_rmsd
+          op: <
+          value: 5.0
+      af3_protein_bind_ligand:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: min_design_target_pae_angstrom
+          op: <
+          value: 2.0
+        - metric: binder_design_rmsd
+          op: <
+          value: 2.0
+        - metric: complexa_aligned_ligand_rmsd
+          op: <
+          value: 5.0
+      af3_na_bind_ligand:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: na_p_self_rmsd
+          op: <
+          value: 5.0
+        - metric: na_aligned_ligand_rmsd
+          op: <
+          value: 5.0
+      af3_antibody:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: rfd4_min_ipae_angstrom
+          op: <=
+          value: 2.0
+          scope: complex
+        - metric: rfd4_target_aligned_binder_rmsd
+          op: <=
+          value: 2.0
+          scope: complex
+      af3_ame:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: binder_scRMSD_bb3
+          op: <=
+          value: 2.0
+        - metric: motif_rmsd_reference
+          op: <=
+          value: 1.5
+        - metric: correct_motif_sequence
+          op: '>='
+          value: 1.0
+        - metric: has_ligand_clashes
+          op: <
+          value: 0.5
+      af3_ame_strict:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: rfd4_min_ipae_angstrom
+          op: <
+          value: 1.5
+        - metric: rfd4_backbone_rmsd
+          op: <=
+          value: 2.0
+        - metric: rfd4_motif_rmsd_reference
+          op: <=
+          value: 1.5
+        - metric: correct_motif_sequence
+          op: '>='
+          value: 1.0
+        - metric: rfd4_has_ligand_clashes
+          op: ==
+          value: 0.0
+      af3_protein_bind_na_strict:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: rfd4_min_ipae_angstrom
+          op: <=
+          value: 1.5
+        - metric: rfd4_target_aligned_binder_rmsd
+          op: <=
+          value: 8.0
+      af3_na_bind_protein_strict:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: rfd4_min_ipae_angstrom
+          op: <=
+          value: 1.5
+        - metric: rfd4_target_aligned_binder_rmsd
+          op: <=
+          value: 8.0
+      af3_protein_bind_ligand_strict:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: rfd4_min_ipae_angstrom
+          op: <=
+          value: 1.5
+        - metric: binder_iptm
+          op: '>='
+          value: 0.8
+        - metric: rfd4_backbone_rmsd
+          op: <=
+          value: 1.5
+        - metric: rfd4_backbone_aligned_ligand_rmsd
+          op: <=
+          value: 5.0
+      af3_na_bind_ligand_strict:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: rfd4_min_ipae_angstrom
+          op: <=
+          value: 1.5
+        - metric: na_p_self_rmsd
+          op: <=
+          value: 5.0
+        - metric: na_aligned_ligand_rmsd
+          op: <=
+          value: 5.0
+      pipeline_af2_ig_protein:
+        methods:
+        - af2_ig
+        reduction: all_and_mean
+        rules:
+        - metric: plddt
+          op: '>='
+          value: 0.8
+          scope: complex
+        - metric: ptm
+          op: '>='
+          value: 0.55
+          scope: complex
+        - metric: iptm
+          op: '>='
+          value: 0.5
+          scope: complex
+        - metric: ipae_normalized
+          op: <=
+          value: 0.35
+          scope: complex
+        - metric: plddt
+          op: '>='
+          value: 0.8
+          scope: monomer
+        - metric: bound_unbound_rmsd
+          op: <=
+          value: 5.25
+          scope: paired
+      pipeline_af2_ig_peptide:
+        methods:
+        - af2_ig
+        reduction: all_and_mean
+        rules:
+        - metric: plddt
+          op: '>='
+          value: 0.8
+          scope: complex
+        - metric: ptm
+          op: '>='
+          value: 0.55
+          scope: complex
+        - metric: iptm
+          op: '>='
+          value: 0.4
+          scope: complex
+        - metric: ipae_normalized
+          op: <=
+          value: 0.3
+          scope: complex
+        - metric: plddt
+          op: '>='
+          value: 0.8
+          scope: monomer
+        - metric: bound_unbound_rmsd
+          op: <=
+          value: 3.75
+          scope: paired
+      pipeline_af3_basic:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: binder_iptm
+          op: '>'
+          value: 0.8
+        - metric: binder_ptm
+          op: '>'
+          value: 0.8
+        - metric: complex_design_rmsd
+          op: <
+          value: 2.5
+      pipeline_af3_peptide:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: binder_iptm
+          op: '>'
+          value: 0.8
+        - metric: complex_design_rmsd
+          op: <
+          value: 2.5
+        - metric: rfd4_min_ipae_angstrom
+          op: <
+          value: 2.25
+      pipeline_af3_alphaproteo:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: best_ranked
+        rules:
+        - metric: min_interchain_pae_angstrom
+          op: <=
+          value: 2.25
+        - metric: binder_ptm
+          op: '>='
+          value: 0.8
+        - metric: rfd4_target_backbone_aligned_binder_rmsd
+          op: <=
+          value: 3.75
+      pipeline_af3_protein_monomer:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: design_rmsd
+          op: <
+          value: 3.0
+          scope: prediction
+      pipeline_af3_na_monomer:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: na_token_center_rmsd
+          op: <
+          value: 7.5
+          scope: prediction
+      pipeline_af3_protein_na_complex:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: complex_ca_p_rmsd
+          op: <
+          value: 7.5
+      pipeline_af3_protein_bind_na:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: na_aligned_protein_ca_rmsd
+          op: <
+          value: 7.5
+      pipeline_af3_na_bind_protein:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: protein_aligned_na_p_rmsd
+          op: <
+          value: 7.5
+      pipeline_af3_protein_bind_ligand:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: min_design_target_pae_angstrom
+          op: <
+          value: 3.0
+        - metric: binder_design_rmsd
+          op: <
+          value: 3.0
+        - metric: complexa_aligned_ligand_rmsd
+          op: <
+          value: 7.5
+      pipeline_af3_na_bind_ligand:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: na_p_self_rmsd
+          op: <
+          value: 7.5
+        - metric: na_aligned_ligand_rmsd
+          op: <
+          value: 7.5
+      pipeline_af3_antibody:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: rfd4_min_ipae_angstrom
+          op: <=
+          value: 3.0
+          scope: complex
+        - metric: rfd4_target_aligned_binder_rmsd
+          op: <=
+          value: 3.0
+          scope: complex
+      pipeline_af3_ame:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: binder_scRMSD_bb3
+          op: <=
+          value: 3.0
+        - metric: motif_rmsd_reference
+          op: <=
+          value: 2.25
+        - metric: correct_motif_sequence
+          op: '>='
+          value: 1.0
+        - metric: has_ligand_clashes
+          op: <
+          value: 0.5
+      pipeline_af3_ame_strict:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: rfd4_min_ipae_angstrom
+          op: <
+          value: 2.25
+        - metric: rfd4_backbone_rmsd
+          op: <=
+          value: 3.0
+        - metric: rfd4_motif_rmsd_reference
+          op: <=
+          value: 2.25
+        - metric: correct_motif_sequence
+          op: '>='
+          value: 1.0
+        - metric: rfd4_has_ligand_clashes
+          op: ==
+          value: 0.0
+      pipeline_af3_protein_bind_na_strict:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: rfd4_min_ipae_angstrom
+          op: <=
+          value: 2.25
+        - metric: rfd4_target_aligned_binder_rmsd
+          op: <=
+          value: 12.0
+      pipeline_af3_na_bind_protein_strict:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: rfd4_min_ipae_angstrom
+          op: <=
+          value: 2.25
+        - metric: rfd4_target_aligned_binder_rmsd
+          op: <=
+          value: 12.0
+      pipeline_af3_protein_bind_ligand_strict:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: rfd4_min_ipae_angstrom
+          op: <=
+          value: 2.25
+        - metric: binder_iptm
+          op: '>='
+          value: 0.8
+        - metric: rfd4_backbone_rmsd
+          op: <=
+          value: 2.25
+        - metric: rfd4_backbone_aligned_ligand_rmsd
+          op: <=
+          value: 7.5
+      pipeline_af3_na_bind_ligand_strict:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: rfd4_min_ipae_angstrom
+          op: <=
+          value: 2.25
+        - metric: na_p_self_rmsd
+          op: <=
+          value: 7.5
+        - metric: na_aligned_ligand_rmsd
+          op: <=
+          value: 7.5
+      pipeline_protein_binder:
+        methods:
+        - esmfold2-fast
+        - esmfold2-standard
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        reduction: any_prediction
+        rules:
+        - metric: binder_iptm
+          op: '>'
+          value: 0.6
+        - metric: binder_ptm
+          op: '>'
+          value: 0.7
+        - metric: complex_design_rmsd
+          op: <
+          value: 4.0
+      pipeline_peptide_binder:
+        methods:
+        - esmfold2-fast
+        - esmfold2-standard
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        reduction: any_prediction
+        rules:
+        - metric: binder_iptm
+          op: '>'
+          value: 0.6
+        - metric: complex_design_rmsd
+          op: <
+          value: 4.0
+        - metric: rfd4_min_ipae_angstrom
+          op: <
+          value: 3.5
+      pipeline_af2_ig_antibody:
+        methods:
+        - af2_ig
+        reduction: all_and_mean
+        rules:
+        - metric: plddt
+          op: '>='
+          value: 0.8
+          scope: complex
+        - metric: ptm
+          op: '>='
+          value: 0.55
+          scope: complex
+        - metric: iptm
+          op: '>='
+          value: 0.5
+          scope: complex
+        - metric: ipae_normalized
+          op: <=
+          value: 0.35
+          scope: complex
+        - metric: plddt
+          op: '>='
+          value: 0.8
+          scope: monomer
+        - metric: bound_unbound_rmsd
+          op: <=
+          value: 5.25
+          scope: paired
+        - metric: rfd4_target_aligned_binder_rmsd
+          op: <=
+          value: 3.0
+          scope: complex
+      pipeline_af2_ig_antibody_final:
+        methods:
+        - af2_ig
+        reduction: all_and_mean
+        rules:
+        - metric: plddt
+          op: '>='
+          value: 0.8
+          scope: complex
+        - metric: ptm
+          op: '>='
+          value: 0.55
+          scope: complex
+        - metric: iptm
+          op: '>='
+          value: 0.5
+          scope: complex
+        - metric: ipae_normalized
+          op: <=
+          value: 0.35
+          scope: complex
+        - metric: plddt
+          op: '>='
+          value: 0.8
+          scope: monomer
+        - metric: bound_unbound_rmsd
+          op: <=
+          value: 3.5
+          scope: paired
+        - metric: rfd4_target_aligned_binder_rmsd
+          op: <=
+          value: 2.0
+          scope: complex
+      antibody_contacts:
+        methods:
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: antibody_interface_residues
+          op: '>='
+          value: 7
+        - metric: antibody_off_paratope_contact_fraction
+          op: <=
+          value: 0.2
+      pipeline_motif:
+        methods:
+        - esmfold2-fast
+        - esmfold2-standard
+        - af2_ig
+        - af3
+        - af3-la
+        - mol1
+        - mol1-constraint
+        reduction: any_prediction
+        rules:
+        - metric: motif_rmsd_reference
+          op: <=
+          value: 1.5
+    criteria_routes:
+      antibody:
+        screen:
+          af2_ig:
+          - pipeline_af2_ig_antibody
+          esmfold2-fast:
+          - pipeline_af3_antibody
+          af3:
+          - pipeline_af3_antibody
+          mol1:
+          - pipeline_af3_antibody
+          mol1-constraint:
+          - pipeline_af3_antibody
+        final:
+          af2_ig:
+          - pipeline_af2_ig_antibody_final
+          mol1:
+          - af3_antibody
+          mol1-constraint:
+          - af3_antibody
+          af3:
+          - af3_antibody
+          esmfold2-standard:
+          - af3_antibody
+    antibody_contacts: true
+    initial:
+      partial:
+        enabled: true
+        replicas: 1
+        include_parent: true
+        fraction: 0.625
+seed_input:
+  directory: /home/megagatlingpea/test_release/wiki-20261113/cases/glp1r-opt/seeds
+  annotation: /home/megagatlingpea/test_release/wiki-20261113/cases/glp1r-opt/seeds/annotation.csv
+  rows:
+  - task: antibody_opt
+    sample_id: glp1r_vhh_01
+    path: /home/megagatlingpea/test_release/wiki-20261113/cases/glp1r-opt/seeds/glp1r_vhh_01.cif
+    authored:
+      format: antibody
+      antibody:
+        scaffold: bindcraft2_vhh
+        chains:
+          VHH: B
+        template: true
+        design:
+          VHH:
+            cdrs:
+            - CDR1
+            - CDR2
+            - CDR3
+            lengths:
+              CDR1: official
+              CDR2: official
+              CDR3: official
+            framework: 35/37/45/47/50/59/97-99/115-116
+        paratope:
+          VHH:
+            cdrs:
+            - CDR1
+            - CDR2
+            - CDR3
+            framework: 26/34/51/58-59/95-96/115-116
+      antigen:
+        input: /home/megagatlingpea/test_release/wiki-20261113/cases/glp1r-opt/seeds/glp1r_vhh_01.cif
+        crop:
+          include:
+          - A
+      partial:
+        cdr_lengths:
+          VHH:
+            CDR1: 7
+            CDR2: 5
+            CDR3: 25
+    row_number: 2
+    source_status: ranked
+    initial_partial:
+      enabled: true
+      replicas: 1
+      include_parent: true
+      fraction: 0.625
+motif_policy: first_and_final
+effective_generation:
+  route: true
+  route_ckpt: null
+  task_names:
+  - antibody_opt
+  tasks_file: null
+  tasks:
+    antibody_opt:
+      format: antibody
+      antibody:
+        scaffold: bindcraft2_vhh
+        chains:
+          VHH: B
+        template: true
+        design:
+          VHH:
+            cdrs:
+            - CDR1
+            - CDR2
+            - CDR3
+            lengths:
+              CDR1: official
+              CDR2: official
+              CDR3: official
+            framework: 35/37/45/47/50/59/97-99/115-116
+        paratope:
+          VHH:
+            cdrs:
+            - CDR1
+            - CDR2
+            - CDR3
+            framework: 26/34/51/58-59/95-96/115-116
+      antigen:
+        input: /home/megagatlingpea/test_release/wiki-20261113/cases/glp1r-opt/seeds/glp1r_vhh_01.cif
+        crop:
+          include:
+          - A
+      sample_num: 1
+      rm_token_type:
+      - CYS
+      score: false
+      postprocess: false
+  seed: 20261113
+  batch_size: 4
+  num_workers: 4
+  pin_memory: false
+  run_name: generation
+  output_dir: /home/megagatlingpea/test_release/wiki-20261113/cases/glp1r-opt/runs/pipeline/generation
+  output_format: cif
+  ccd_path: null
+  model:
+    checkpoint: /home/megagatlingpea/workdir/partidesign-inference/ckpts/partidesign.ckpt
+    precision: bf16-mixed
+    context_constraint_mode: auto
+    execution_backend: auto
+    bioir:
+      cuda_graph: true
+      max_graphs: 4
+      max_tokens: 512
+    compile:
+      enabled: auto
+      backend: inductor
+      mode: default
+      dynamic: true
+      fullgraph: true
+      token_buckets: null
+  sampling:
+    args:
+      nsteps: 400
+      self_cond: true
+    model:
+      token_center:
+        schedule:
+          mode: log
+          p: 2.0
+        gt:
+          mode: 1/t
+          p: 1.0
+          clamp_val: null
+        simulation_step_params:
+          sampling_mode:
+            polymer: sc
+            ligand: sc
+          sc_scale_noise: 0.1
+          sc_scale_score: 1.0
+          t_lim_ode: 0.98
+          t_lim_ode_below: 0.02
+          tsr_k: 1.0
+          tsr_sigma: 1.0
+          center_every_step: false
+      local_latents:
+        schedule:
+          mode: power
+          p: 2.0
+        gt:
+          mode: tan
+          p: 1.0
+          clamp_val: null
+        simulation_step_params:
+          sampling_mode:
+            polymer: sc
+            ligand: sc
+          sc_scale_noise: 0.1
+          sc_scale_score: 1.0
+          t_lim_ode: 0.98
+          t_lim_ode_below: 0.02
+          tsr_k: 1.0
+          tsr_sigma: 1.0
+          center_every_step: false
+    ligand_graph:
+      method: obabel
+  search:
+    algorithm: null
+    selection_scope: task_length_plan
+    max_batch_size: null
+    best_of_n:
+      replicas: 1
+  reward:
+    _target_: null
+  scorer:
+    checkpoint: /home/megagatlingpea/workdir/partidesign-inference/ckpts/partiscore.ckpt
+    weights: raw
+    device: auto
+    batch_size: 32
+    max_pair_elements: 2097152
+    num_workers: 16
+  postprocess:
+    force_field: amber19sb
+    charge_method: gasteiger
+    platform: CUDA
+    use_ray: true
+  rm_token_type:
+  - CYS

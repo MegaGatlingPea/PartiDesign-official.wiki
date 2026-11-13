@@ -1,0 +1,144 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "P"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.1,
+        "includeParent": false,
+        "visuals": [
+          "polymer-trace"
+        ]
+      }
+    },
+    {
+      "id": "topology-sticks",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            4
+          ]
+        },
+        {
+          "chain": "W"
+        },
+        {
+          "chain": "P",
+          "residues": [
+            11
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbonByChain": {
+          "A": "#dba52d",
+          "P": "#dba52d",
+          "W": "#9254b2"
+        }
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.25,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    }
+  ],
+  "camera": {
+    "focus": [
+      {
+        "chain": "P",
+        "residues": [
+          4
+        ]
+      },
+      {
+        "chain": "W"
+      },
+      {
+        "chain": "P",
+        "residues": [
+          11
+        ]
+      }
+    ],
+    "padding": 1.15,
+    "direction": [
+      0.10193341162735439,
+      -0.35478997012469077,
+      0.9293727221588384
+    ],
+    "up": [
+      -0.22460404920450028,
+      0.9019072414206885,
+      0.36893949226650474
+    ]
+  },
+  "requiredBonds": [
+    {
+      "id": "bond_1",
+      "layer": "topology-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            4
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "W",
+          "atoms": [
+            "CK"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bond_2",
+      "layer": "topology-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            11
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "W",
+          "atoms": [
+            "CH"
+          ]
+        }
+      ]
+    }
+  ]
+}

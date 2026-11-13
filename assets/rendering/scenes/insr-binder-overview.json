@@ -1,0 +1,92 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "context",
+      "selection": [
+        {
+          "chain": "E"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.3
+      }
+    },
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "Z"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "hotspot-residues",
+      "selection": [
+        {
+          "chain": "E",
+          "residues": [
+            59
+          ]
+        },
+        {
+          "chain": "E",
+          "residues": [
+            83
+          ]
+        },
+        {
+          "chain": "E",
+          "residues": [
+            91
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#c88624"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.95,
+        "sizeFactor": 0.18
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.08,
+    "direction": [
+      0.7772297560760352,
+      0.5830680155081069,
+      -0.23652821303477747
+    ],
+    "up": [
+      -0.6237911937564744,
+      0.6647554599397811,
+      -0.411077517108541
+    ]
+  },
+  "requiredBonds": []
+}

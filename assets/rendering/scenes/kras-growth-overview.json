@@ -1,0 +1,144 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "context",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.3
+      }
+    },
+    {
+      "id": "designed-ligands",
+      "selection": [
+        {
+          "chain": "L"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.18,
+        "sizeAspectRatio": 0.65,
+        "aromaticBonds": false
+      }
+    },
+    {
+      "id": "ligand-motif",
+      "selection": [
+        {
+          "chain": "L",
+          "atoms": [
+            "C9",
+            "C13",
+            "C12",
+            "C11",
+            "N5",
+            "C10"
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#dba52d"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.21,
+        "sizeAspectRatio": 0.65
+      }
+    },
+    {
+      "id": "growth-exit-links",
+      "selection": [
+        {
+          "chain": "L",
+          "atoms": [
+            "C9",
+            "X1",
+            "X2"
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#9254b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.23,
+        "sizeAspectRatio": 0.65,
+        "visuals": [
+          "intra-bond"
+        ]
+      }
+    },
+    {
+      "id": "growth-added-atoms",
+      "selection": [
+        {
+          "chain": "L",
+          "atoms": [
+            "X1",
+            "X2"
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#9254b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.23,
+        "sizeAspectRatio": 0.65,
+        "visuals": [
+          "element-sphere"
+        ]
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.08,
+    "direction": [
+      0.2824441311956778,
+      0.777215109714027,
+      0.5622828345106509
+    ],
+    "up": [
+      -0.33809611380153876,
+      -0.4678837587056803,
+      0.8165634122171661
+    ]
+  },
+  "requiredBonds": []
+}

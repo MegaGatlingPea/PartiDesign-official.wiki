@@ -1,0 +1,52 @@
+[
+  {
+    "task": "lactam_plain",
+    "filename": "sample1.cif",
+    "distance_A": 7.509052360408069
+  },
+  {
+    "task": "lactam_plain",
+    "filename": "sample2.cif",
+    "distance_A": 5.028176364759792
+  },
+  {
+    "task": "lactam_plain",
+    "filename": "sample3.cif",
+    "distance_A": 7.12959795371969
+  },
+  {
+    "task": "lactam_plain",
+    "filename": "sample4.cif",
+    "distance_A": 8.373673362549376
+  },
+  {
+    "task": "lactam_plain",
+    "filename": "sample5.cif",
+    "distance_A": 6.040366480571854
+  },
+  {
+    "task": "lactam_bracket",
+    "filename": "sample1.cif",
+    "distance_A": 2.7578099328245953
+  },
+  {
+    "task": "lactam_bracket",
+    "filename": "sample2.cif",
+    "distance_A": 2.620568124229935
+  },
+  {
+    "task": "lactam_bracket",
+    "filename": "sample3.cif",
+    "distance_A": 1.9962495189021334
+  },
+  {
+    "task": "lactam_bracket",
+    "filename": "sample4.cif",
+    "distance_A": 2.602485630358791
+  },
+  {
+    "task": "lactam_bracket",
+    "filename": "sample5.cif",
+    "distance_A": 2.5184218719390525
+  }
+]

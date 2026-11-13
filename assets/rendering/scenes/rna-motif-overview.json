@@ -1,0 +1,175 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "designed-polymer-atoms",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.15,
+        "sizeAspectRatio": 0.65
+      }
+    },
+    {
+      "id": "retained-motif",
+      "selection": [
+        {
+          "chain": "A",
+          "residues": [
+            7
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            8
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            9
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            10
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            11
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            12
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            13
+          ]
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#dba52d"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1
+      }
+    },
+    {
+      "id": "retained-motif-atoms",
+      "selection": [
+        {
+          "chain": "A",
+          "residues": [
+            7
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            8
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            9
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            10
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            11
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            12
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            13
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#dba52d"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.18
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.08,
+    "direction": [
+      0.8794226739621199,
+      0.44817394493130863,
+      0.16048637202586183
+    ],
+    "up": [
+      0.01021767688565855,
+      -0.3548197724141132,
+      0.9348788842321005
+    ]
+  },
+  "requiredBonds": []
+}

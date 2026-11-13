@@ -1,0 +1,3 @@
+filename,source,partner_a,partner_b,score,mean_log_density,density_sum,pair_count,error
+sample1_score_rank1.cif,refined,A,R,1.3278193218335415,-1.8502345085144043,4.0845232009887695,24,
+sample2_score_rank2.cif,refined,A,R,1.2640624982938076,-1.9139913320541382,3.8504486083984375,24,

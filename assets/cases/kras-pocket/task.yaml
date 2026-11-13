@@ -1,0 +1,11 @@
+kras-pocket:
+  input: inputs/lig_bind_prot.cif
+  sample_num: 2
+  design_chains:
+  - L: ligand
+  design_length:
+    L:
+    - 24
+  hotspot: A26/A82/A86/A109/A110/A113
+  score: true
+  postprocess: true

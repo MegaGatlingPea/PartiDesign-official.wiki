@@ -1,0 +1,313 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "rna-bond-union",
+      "selection": [
+        {
+          "chain": "R"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.13,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric",
+        "aromaticBonds": false
+      }
+    },
+    {
+      "id": "task-stem-5prime",
+      "selection": [
+        {
+          "chain": "R",
+          "residues": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#4d78b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.22,
+        "includeParent": false
+      }
+    },
+    {
+      "id": "task-stem-5prime-atoms",
+      "selection": [
+        {
+          "chain": "R",
+          "residues": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#4d78b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.16,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "task-loop",
+      "selection": [
+        {
+          "chain": "R",
+          "residues": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#dba52d"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.22,
+        "includeParent": false
+      }
+    },
+    {
+      "id": "task-loop-atoms",
+      "selection": [
+        {
+          "chain": "R",
+          "residues": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#dba52d"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.16,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "task-stem-3prime",
+      "selection": [
+        {
+          "chain": "R",
+          "residues": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.22,
+        "includeParent": false
+      }
+    },
+    {
+      "id": "task-stem-3prime-atoms",
+      "selection": [
+        {
+          "chain": "R",
+          "residues": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.16,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.3,
+    "direction": [
+      0.489839817583826,
+      -0.3772988881012625,
+      0.7859405207437741
+    ],
+    "up": [
+      0.8671015780219784,
+      0.30443591868148495,
+      -0.3942760768907432
+    ]
+  },
+  "requiredBonds": [],
+  "labels": [
+    {
+      "selection": [
+        {
+          "chain": "R",
+          "residues": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "atoms": [
+            "C4'"
+          ]
+        }
+      ],
+      "text": "Task stem R1–5",
+      "color": "#24466d",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 2.256875044370657,
+        "scaleByRadius": false,
+        "fontWeight": "bold",
+        "fontQuality": 3,
+        "borderWidth": 0.1,
+        "borderColor": 16777215,
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "offsetZ": 13.914595114779917,
+        "offsetX": 0.45,
+        "offsetY": 0.5,
+        "attachment": "bottom-left"
+      }
+    },
+    {
+      "selection": [
+        {
+          "chain": "R",
+          "residues": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "atoms": [
+            "C4'"
+          ]
+        }
+      ],
+      "text": "Task loop R6–10",
+      "color": "#926c12",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 2.256875044370657,
+        "scaleByRadius": false,
+        "fontWeight": "bold",
+        "fontQuality": 3,
+        "borderWidth": 0.1,
+        "borderColor": 16777215,
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "offsetZ": 12.0514081789169,
+        "offsetX": 0.45,
+        "offsetY": 0.5,
+        "attachment": "bottom-right"
+      }
+    },
+    {
+      "selection": [
+        {
+          "chain": "R",
+          "residues": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "atoms": [
+            "C4'"
+          ]
+        }
+      ],
+      "text": "Task stem R11–15",
+      "color": "#064e4b",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 2.256875044370657,
+        "scaleByRadius": false,
+        "fontWeight": "bold",
+        "fontQuality": 3,
+        "borderWidth": 0.1,
+        "borderColor": 16777215,
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "offsetZ": 7.386629016068486,
+        "offsetX": 0.45,
+        "offsetY": 0.5,
+        "attachment": "top-left"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+kras-hopping:
+  input: inputs/hopping_reference.cif
+  sample_num: 2
+  design_chains:
+  - L: ligand
+  condition:
+    backbone:
+    - L
+  postprocess: true
+  score: true

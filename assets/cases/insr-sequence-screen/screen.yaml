@@ -1,0 +1,11 @@
+insr-sequence-screen:
+  methods:
+  - esmfold2-fast
+  samples: 1
+  msa:
+    mode: 'off'
+  contexts:
+    A:
+      type: protein
+      sequence: EVCPGMDIRNNLTRLHELENCSVIEGHLQILLMFKTRPEDFRDLSFPKLIMITDYLLLFRVYGLESLKDLFPNLTVIRGSRLFFNYALVIFEMVHLKELGLYNLMNITRGSVRIEKNNELCYLATIDWSRILDSVEDNHIVLNKDDNEEC
+  candidates: candidates.csv

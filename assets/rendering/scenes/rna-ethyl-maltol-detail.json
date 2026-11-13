@@ -1,0 +1,140 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "R"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.1
+      }
+    },
+    {
+      "id": "fixed-binding-ligand",
+      "selection": [
+        {
+          "chain": "L"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#9254b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.3
+      }
+    },
+    {
+      "id": "nearby-rna-residues",
+      "selection": [
+        {
+          "chain": "R",
+          "residues": [
+            8
+          ]
+        },
+        {
+          "chain": "R",
+          "residues": [
+            9
+          ]
+        },
+        {
+          "chain": "R",
+          "residues": [
+            11
+          ]
+        },
+        {
+          "chain": "R",
+          "residues": [
+            22
+          ]
+        },
+        {
+          "chain": "R",
+          "residues": [
+            23
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.17,
+        "sizeAspectRatio": 0.65
+      }
+    }
+  ],
+  "camera": {
+    "focus": [
+      {
+        "chain": "L"
+      },
+      {
+        "chain": "R",
+        "residues": [
+          8
+        ]
+      },
+      {
+        "chain": "R",
+        "residues": [
+          9
+        ]
+      },
+      {
+        "chain": "R",
+        "residues": [
+          11
+        ]
+      },
+      {
+        "chain": "R",
+        "residues": [
+          22
+        ]
+      },
+      {
+        "chain": "R",
+        "residues": [
+          23
+        ]
+      }
+    ],
+    "padding": 1.15,
+    "direction": [
+      -0.6043814258677365,
+      0.6266268919805165,
+      -0.4919977950285143
+    ],
+    "up": [
+      -0.16562375941172502,
+      0.5052334359258669,
+      0.8469403435548869
+    ]
+  },
+  "requiredBonds": []
+}

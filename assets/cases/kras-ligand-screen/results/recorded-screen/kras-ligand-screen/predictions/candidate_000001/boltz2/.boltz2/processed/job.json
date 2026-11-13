@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sequences": [
+    {
+      "protein": {
+        "id": "A",
+        "sequence": "GMTEYKLVVVGACGVGKSALTIQLIQNHFVDEYDPTIEDSYRKQVVIDGETSLLDILDTAGQEEYSAMRDQYMRTGEGFLLVFAINNTKSFEDIHHYREQIKRVKDVPMVLVGNKSDLPSRTVDTKQAQDLARSYGIPFIETSAKTRQGVDDAFYTLVREIRKHKEK",
+        "msa": "empty"
+      }
+    },
+    {
+      "ligand": {
+        "id": "D",
+        "smiles": "OCC1C(O)C(O)C(O)C2OC1C(O)C(O)C(O)C(O)C(O)C2O"
+      }
+    }
+  ],
+  "properties": [
+    {
+      "affinity": {
+        "binder": "D"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+rna-backbone:
+  input: inputs/rna_backbone_motif.pdb
+  sample_num: 2
+  design_chains:
+  - A: rna
+  condition:
+    backbone:
+    - A
+  postprocess: false
+  score: false

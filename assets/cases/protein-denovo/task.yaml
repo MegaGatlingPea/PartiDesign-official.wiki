@@ -1,0 +1,11 @@
+protein-denovo:
+  input: null
+  sample_num: 2
+  design_chains:
+  - P: protein
+  design_length:
+    P:
+    - 100
+  hotspot: null
+  postprocess: false
+  score: false

@@ -1,0 +1,161 @@
+{
+  "width": 800,
+  "height": 700,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "peptide-cartoon",
+      "selection": [
+        {
+          "chain": "P"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "alpha": 0.12,
+        "quality": "high"
+      }
+    },
+    {
+      "id": "design-sticks",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            19,
+            23
+          ]
+        },
+        {
+          "chain": "W"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbonByChain": {
+          "P": "#159b99",
+          "W": "#9254b2"
+        }
+      },
+      "params": {
+        "alpha": 1,
+        "sizeFactor": 0.21,
+        "sizeAspectRatio": 0.65,
+        "ignoreHydrogens": true,
+        "quality": "high"
+      }
+    },
+    {
+      "id": "whl-links",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            19,
+            23
+          ],
+          "atoms": [
+            "SG"
+          ]
+        },
+        {
+          "chain": "W",
+          "atoms": [
+            "CK",
+            "CH"
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "uniform",
+        "value": "#9a65b5"
+      },
+      "params": {
+        "sizeFactor": 0.22,
+        "sizeAspectRatio": 0.65,
+        "quality": "high"
+      }
+    }
+  ],
+  "camera": {
+    "focus": [
+      {
+        "chain": "P",
+        "residues": [
+          19,
+          23
+        ]
+      },
+      {
+        "chain": "W"
+      }
+    ],
+    "padding": 1.12,
+    "direction": [
+      -1,
+      1,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ]
+  },
+  "requiredBonds": [
+    {
+      "id": "whl-arm-1",
+      "layer": "design-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            19
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "W",
+          "atoms": [
+            "CK"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whl-arm-2",
+      "layer": "design-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            23
+          ],
+          "atoms": [
+            "SG"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "W",
+          "atoms": [
+            "CH"
+          ]
+        }
+      ]
+    }
+  ],
+  "measurements": [],
+  "labels": []
+}

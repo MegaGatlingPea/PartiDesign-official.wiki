@@ -1,0 +1,15 @@
+rna-binding-protein:
+  input: inputs/prot_bind_rna.pdb
+  sample_num: 2
+  design_chains:
+  - P: protein
+  design_length:
+    P:
+    - 135
+    - 137
+    - 140
+    - 142
+    - 145
+  hotspot: null
+  postprocess: false
+  score: false

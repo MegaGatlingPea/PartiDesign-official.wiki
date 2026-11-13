@@ -1,0 +1,33 @@
+rna-ss:
+  input: null
+  sample_num: 2
+  design_chains:
+  - R: rna
+  design_length:
+    R:
+    - 15
+  condition:
+    secondary_structure:
+      coarse:
+        R: paired
+      token:
+        R:
+          paired: 1-5,11-15
+          unpaired: 6-10
+      pair:
+        paired:
+        - - R1
+          - R15
+        - - R2
+          - R14
+        - - R3
+          - R13
+        - - R4
+          - R12
+        - - R5
+          - R11
+        unpaired:
+        - - R6
+          - R10
+  postprocess: false
+  score: false

@@ -1,0 +1,10 @@
+protein-backbone:
+  input: inputs/protein_refold.cif
+  design_chains:
+  - P: protein
+  condition:
+    backbone:
+    - P
+  score: false
+  postprocess: false
+  sample_num: 2

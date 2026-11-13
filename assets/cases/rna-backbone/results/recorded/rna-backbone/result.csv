@@ -1,0 +1,3 @@
+filename,design_chains,base_sample_id,design_modality,design_chain_id,token_length,reward_method,global_rank,design_sequence,contig_string,tip_atoms,fixed_restypes,bond_constraints,postprocess_status,error
+sample1.cif,"[{""chain"":""A"",""modality"":""rna"",""sequence"":""AUCAUAGGAUGUGAU"",""residue_count"":15}]",1,rna,A,15,,,AUCAUAGGAUGUGAU,,,[],[],disabled,
+sample2.cif,"[{""chain"":""A"",""modality"":""rna"",""sequence"":""AGCAUACUAUGUGUU"",""residue_count"":15}]",2,rna,A,15,,,AGCAUACUAUGUGUU,,,[],[],disabled,

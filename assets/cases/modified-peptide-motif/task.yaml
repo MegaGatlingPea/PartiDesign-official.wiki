@@ -1,0 +1,24 @@
+modified-peptide-motif:
+  design_chains:
+  - P: peptide
+  condition:
+    contig:
+      P:
+        token: 3/P4/3/P8/7
+        motif_min_length: 15
+        motif_max_length: 15
+        polymer_atom: null
+    bond:
+    - atom1:
+        chain: P
+        resid: 4
+        atom: CE
+      atom2:
+        chain: P
+        resid: 8
+        atom: CE
+      order: double
+  score: true
+  postprocess: true
+  sample_num: 2
+  input: inputs/sample2_score_rank1.cif

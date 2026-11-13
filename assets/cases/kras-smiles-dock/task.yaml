@@ -1,0 +1,12 @@
+kras-smiles-dock:
+  input: inputs/lig_bind_prot.cif
+  sample_num: 2
+  design_chains:
+  - L: ligand
+  condition:
+    ligand:
+      L:
+        mode: smiles
+        smiles: O=C(O)C1=CC=CC=C1
+  score: true
+  postprocess: true

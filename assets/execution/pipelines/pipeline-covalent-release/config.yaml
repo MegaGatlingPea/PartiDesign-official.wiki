@@ -1,0 +1,193 @@
+seed: 20261113
+run_name: pipeline
+from_run: /home/megagatlingpea/test_release/wiki-20261113/runs/all-design
+generation:
+  batch_size: 8
+tasks:
+  mdm2-whl:
+    preset: protein
+    recycle: 1
+    iteration:
+      mpnn:
+        source: auto
+        count: 1
+      include_gt: true
+      refold:
+        method: esmfold2-fast
+        conformers: 1
+        worker_gpus: 1.0
+      filter:
+        criteria:
+        - joint_peptide_screen
+      selection:
+        mode: cluster
+        per_parent: null
+        num_clusters: 200
+      relax: false
+      partial: false
+    final:
+      method: esmfold2-standard
+      esmfold2:
+        samples: 1
+      worker_gpus: 1.0
+      mol1_constraint:
+        samples: 1
+      criteria:
+      - joint_peptide_final
+      pool:
+        source: history_best
+        max_pass: 200
+      prediction_selection: best_ranked
+    msa:
+      mode: 'off'
+      source: colabfold
+      templates: false
+    presets:
+      joint_peptide_screen:
+        methods:
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: binder_iptm
+          op: '>'
+          value: 0.6
+        - metric: rfd4_target_backbone_aligned_binder_rmsd
+          op: <=
+          value: 2.5
+        - metric: binder_scRMSD_bb3
+          op: <=
+          value: 2.0
+        - metric: rfd4_has_ligand_clashes
+          op: ==
+          value: 0.0
+      joint_peptide_final:
+        methods:
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: binder_iptm
+          op: '>'
+          value: 0.8
+        - metric: rfd4_target_backbone_aligned_binder_rmsd
+          op: <=
+          value: 2.5
+        - metric: binder_scRMSD_bb3
+          op: <=
+          value: 2.0
+        - metric: rfd4_has_ligand_clashes
+          op: ==
+          value: 0.0
+  mdm2-multibridge:
+    preset: protein
+    recycle: 1
+    iteration:
+      mpnn:
+        source: auto
+        count: 1
+      include_gt: true
+      refold:
+        method: esmfold2-fast
+        conformers: 1
+        worker_gpus: 1.0
+      filter:
+        criteria:
+        - joint_peptide_screen
+      selection:
+        mode: cluster
+        per_parent: null
+        num_clusters: 200
+      relax: false
+      partial: false
+    final:
+      method: esmfold2-standard
+      esmfold2:
+        samples: 1
+      worker_gpus: 1.0
+      mol1_constraint:
+        samples: 1
+      criteria:
+      - joint_peptide_final
+      pool:
+        source: history_best
+        max_pass: 200
+      prediction_selection: best_ranked
+    msa:
+      mode: 'off'
+      source: colabfold
+      templates: false
+    presets:
+      joint_peptide_screen:
+        methods:
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: binder_iptm
+          op: '>'
+          value: 0.6
+        - metric: rfd4_target_backbone_aligned_binder_rmsd
+          op: <=
+          value: 2.5
+        - metric: binder_scRMSD_bb3
+          op: <=
+          value: 2.0
+        - metric: rfd4_has_ligand_clashes
+          op: ==
+          value: 0.0
+      joint_peptide_final:
+        methods:
+        - esmfold2-fast
+        - esmfold2-standard
+        reduction: any_prediction
+        rules:
+        - metric: binder_iptm
+          op: '>'
+          value: 0.8
+        - metric: rfd4_target_backbone_aligned_binder_rmsd
+          op: <=
+          value: 2.5
+        - metric: binder_scRMSD_bb3
+          op: <=
+          value: 2.0
+        - metric: rfd4_has_ligand_clashes
+          op: ==
+          value: 0.0
+  kras-pose-dock:
+    preset: ligand
+    recycle: 1
+    iteration:
+      mpnn:
+        source: auto
+        count: 0
+      include_gt: true
+      refold:
+        method: esmfold2-fast
+        conformers: 1
+        worker_gpus: 1.0
+      filter:
+        criteria: []
+      selection:
+        mode: top
+        per_parent: 1
+        max_pass: 200
+        max_pass_ratio: null
+      relax: false
+      partial: false
+    final:
+      method: esmfold2-standard
+      esmfold2:
+        samples: 1
+      worker_gpus: 1.0
+      mol1_constraint:
+        samples: 1
+      criteria: []
+      pool:
+        source: history_best
+        max_pass: 200
+      prediction_selection: best_ranked
+    msa:
+      mode: 'off'
+      source: colabfold
+      templates: false

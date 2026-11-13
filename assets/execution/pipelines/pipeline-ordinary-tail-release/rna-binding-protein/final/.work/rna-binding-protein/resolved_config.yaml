@@ -1,0 +1,121 @@
+route: true
+route_ckpt: null
+task_names:
+- rna-binding-protein
+tasks_file: null
+tasks:
+  rna-binding-protein:
+    input: /home/megagatlingpea/test_release/wiki-20261113/wiki-assets/cases/rna-binding-protein/inputs/prot_bind_rna.pdb
+    sample_num: 2
+    design_chains:
+    - P: protein
+    design_length:
+      P:
+      - 135
+      - 137
+      - 140
+      - 142
+      - 145
+    hotspot: null
+    postprocess: false
+    score: false
+    rm_token_type:
+    - CYS
+seed: 20261113
+batch_size: 8
+num_workers: 4
+pin_memory: false
+run_name: design
+output_dir: /home/megagatlingpea/test_release/wiki-20261113/runs/design-remaining-ordinary
+output_format: cif
+ccd_path: null
+model:
+  checkpoint: /home/megagatlingpea/workdir/partidesign-inference/ckpts/partidesign.ckpt
+  precision: bf16-mixed
+  context_constraint_mode: flex
+  execution_backend: native
+  bioir:
+    cuda_graph: true
+    max_graphs: 4
+    max_tokens: 512
+  compile:
+    enabled: false
+    backend: inductor
+    mode: default
+    dynamic: true
+    fullgraph: true
+    token_buckets: null
+  execution_policy:
+    requested_backend: auto
+    requested_compile: auto
+    resolved_backend: native
+    resolved_compile: false
+    reason: 'BioIR startup unavailable: ModuleNotFoundError: No module named ''cutlass'''
+    fm_samples: 38
+sampling:
+  args:
+    nsteps: 400
+    self_cond: true
+  model:
+    token_center:
+      schedule:
+        mode: log
+        p: 2.0
+      gt:
+        mode: 1/t
+        p: 1.0
+        clamp_val: null
+      simulation_step_params:
+        sampling_mode:
+          polymer: sc
+          ligand: sc
+        sc_scale_noise: 0.1
+        sc_scale_score: 1.0
+        t_lim_ode: 0.98
+        t_lim_ode_below: 0.02
+        tsr_k: 1.0
+        tsr_sigma: 1.0
+        center_every_step: false
+    local_latents:
+      schedule:
+        mode: power
+        p: 2.0
+      gt:
+        mode: tan
+        p: 1.0
+        clamp_val: null
+      simulation_step_params:
+        sampling_mode:
+          polymer: sc
+          ligand: sc
+        sc_scale_noise: 0.1
+        sc_scale_score: 1.0
+        t_lim_ode: 0.98
+        t_lim_ode_below: 0.02
+        tsr_k: 1.0
+        tsr_sigma: 1.0
+        center_every_step: false
+  ligand_graph:
+    method: obabel
+search:
+  algorithm: null
+  selection_scope: task_length_plan
+  max_batch_size: null
+  best_of_n:
+    replicas: 1
+reward:
+  _target_: null
+scorer:
+  checkpoint: /home/megagatlingpea/workdir/partidesign-inference/ckpts/partiscore.ckpt
+  weights: raw
+  device: auto
+  batch_size: 32
+  max_pair_elements: 2097152
+  num_workers: 16
+postprocess:
+  force_field: amber19sb
+  charge_method: gasteiger
+  platform: CUDA
+  use_ray: true
+rm_token_type:
+- CYS

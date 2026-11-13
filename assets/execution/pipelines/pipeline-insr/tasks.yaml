@@ -1,0 +1,11 @@
+insr-binder:
+  input: inputs/Insulin_4zxb_crop.pdb
+  sample_num: 2
+  postprocess: false
+  score: false
+  design_chains:
+  - Z: protein
+  design_length:
+    Z:
+    - 80
+  hotspot: E64/E88/E96

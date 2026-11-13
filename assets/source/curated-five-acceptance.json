@@ -1,0 +1,473 @@
+{
+  "source_commit": "02d49dfe070b53d9b4a56f630659998db4c2f1fd",
+  "exitcode": 0,
+  "sidecars": [
+    {
+      "path": "kras-growth/round_1/.work/predictions/proposal000001.json",
+      "status": "complete"
+    },
+    {
+      "path": "kras-growth/round_1/.work/predictions/proposal000001__complex_sample0__raw_confidence.json",
+      "status": null
+    },
+    {
+      "path": "kras-growth/round_1/.work/predictions/proposal000002.json",
+      "status": "complete"
+    },
+    {
+      "path": "kras-growth/round_1/.work/predictions/proposal000002__complex_sample0__raw_confidence.json",
+      "status": null
+    },
+    {
+      "path": "kras-hopping/round_1/.work/predictions/proposal000001.json",
+      "status": "complete"
+    },
+    {
+      "path": "kras-hopping/round_1/.work/predictions/proposal000001__complex_sample0__raw_confidence.json",
+      "status": null
+    },
+    {
+      "path": "kras-hopping/round_1/.work/predictions/proposal000002.json",
+      "status": "complete"
+    },
+    {
+      "path": "kras-hopping/round_1/.work/predictions/proposal000002__complex_sample0__raw_confidence.json",
+      "status": null
+    },
+    {
+      "path": "kras-two-sites/round_1/.work/predictions/proposal000001.json",
+      "status": "complete"
+    },
+    {
+      "path": "kras-two-sites/round_1/.work/predictions/proposal000001__complex_sample0__raw_confidence.json",
+      "status": null
+    },
+    {
+      "path": "kras-two-sites/round_1/.work/predictions/proposal000002.json",
+      "status": "complete"
+    },
+    {
+      "path": "kras-two-sites/round_1/.work/predictions/proposal000002__complex_sample0__raw_confidence.json",
+      "status": null
+    },
+    {
+      "path": "larp1-rna-dock/round_1/.work/predictions/proposal000001.json",
+      "status": "complete"
+    },
+    {
+      "path": "larp1-rna-dock/round_1/.work/predictions/proposal000002.json",
+      "status": "complete"
+    },
+    {
+      "path": "pdz-peptide-dock/round_1/.work/predictions/proposal000001.json",
+      "status": "complete"
+    },
+    {
+      "path": "pdz-peptide-dock/round_1/.work/predictions/proposal000002.json",
+      "status": "complete"
+    },
+    {
+      "path": "kras-growth/final/predictions/proposal000001.json",
+      "status": "complete"
+    },
+    {
+      "path": "kras-growth/final/predictions/proposal000001__complex_sample0__raw_confidence.json",
+      "status": null
+    },
+    {
+      "path": "kras-growth/final/predictions/proposal000002.json",
+      "status": "complete"
+    },
+    {
+      "path": "kras-growth/final/predictions/proposal000002__complex_sample0__raw_confidence.json",
+      "status": null
+    },
+    {
+      "path": "kras-hopping/final/predictions/proposal000001.json",
+      "status": "complete"
+    },
+    {
+      "path": "kras-hopping/final/predictions/proposal000001__complex_sample0__raw_confidence.json",
+      "status": null
+    },
+    {
+      "path": "kras-two-sites/final/predictions/proposal000001.json",
+      "status": "complete"
+    },
+    {
+      "path": "kras-two-sites/final/predictions/proposal000001__complex_sample0__raw_confidence.json",
+      "status": null
+    },
+    {
+      "path": "pdz-peptide-dock/final/predictions/proposal000001.json",
+      "status": "complete"
+    }
+  ],
+  "artifact_inventory": [
+    {
+      "path": "kras-growth/round_1/refold/r001_c0000001.cif",
+      "sha256": "7b9ce8efd0f3a91f3d461e7023440363eb56b6e0e1ab6157d56e52e669c3bfdc",
+      "unique_heavy_atoms": 1343,
+      "ligand_L_names": [
+        "X2",
+        "X1",
+        "C9",
+        "C13",
+        "C12",
+        "C11",
+        "N5",
+        "C10"
+      ]
+    },
+    {
+      "path": "kras-growth/round_1/refold/r001_c0000002.cif",
+      "sha256": "dbd15efb31ce7bb2daad79f246954c6f100d9005392d8d2a70f7aca93d413e25",
+      "unique_heavy_atoms": 1343,
+      "ligand_L_names": [
+        "X2",
+        "X1",
+        "C9",
+        "C13",
+        "C12",
+        "C11",
+        "N5",
+        "C10"
+      ]
+    },
+    {
+      "path": "kras-hopping/round_1/refold/r001_c0000001.cif",
+      "sha256": "78724ad312427547f1da0b4bfc644d4f896fd08d1928dd32265ed306536b95af",
+      "unique_heavy_atoms": 1344,
+      "ligand_L_names": [
+        "X9",
+        "X8",
+        "X7",
+        "X5",
+        "X6",
+        "X4",
+        "X3",
+        "X2",
+        "X1"
+      ]
+    },
+    {
+      "path": "kras-hopping/round_1/refold/r001_c0000002.cif",
+      "sha256": "78724ad312427547f1da0b4bfc644d4f896fd08d1928dd32265ed306536b95af",
+      "unique_heavy_atoms": 1344,
+      "ligand_L_names": [
+        "X9",
+        "X8",
+        "X7",
+        "X5",
+        "X6",
+        "X4",
+        "X3",
+        "X2",
+        "X1"
+      ]
+    },
+    {
+      "path": "kras-two-sites/round_1/refold/r001_c0000001.cif",
+      "sha256": "07c52a68d034eb7d10827d3f11e090b7383d339c6dd30c9fafc44ee52ec1d3ff",
+      "unique_heavy_atoms": 1343,
+      "ligand_L_names": [
+        "X2",
+        "C10",
+        "C9",
+        "C13",
+        "C12",
+        "X1",
+        "C11",
+        "N5"
+      ]
+    },
+    {
+      "path": "kras-two-sites/round_1/refold/r001_c0000002.cif",
+      "sha256": "07c52a68d034eb7d10827d3f11e090b7383d339c6dd30c9fafc44ee52ec1d3ff",
+      "unique_heavy_atoms": 1343,
+      "ligand_L_names": [
+        "X2",
+        "C10",
+        "C9",
+        "C13",
+        "C12",
+        "X1",
+        "C11",
+        "N5"
+      ]
+    },
+    {
+      "path": "pdz-peptide-dock/round_1/refold/r001_c0000001.cif",
+      "sha256": "9a81a3e4e9017b466bc1ad2fffe27d3c9bb6c28396fd987bf363443aef4e2452",
+      "unique_heavy_atoms": 758,
+      "ligand_L_names": []
+    },
+    {
+      "path": "pdz-peptide-dock/round_1/refold/r001_c0000002.cif",
+      "sha256": "9a81a3e4e9017b466bc1ad2fffe27d3c9bb6c28396fd987bf363443aef4e2452",
+      "unique_heavy_atoms": 758,
+      "ligand_L_names": []
+    },
+    {
+      "path": "kras-growth/final/success/final_c0000001.cif",
+      "sha256": "2f2c4656ddb989880107b98483d31c5aeb51704e93f91dc040b0bbfcfa151c8d",
+      "unique_heavy_atoms": 1343,
+      "ligand_L_names": [
+        "X2",
+        "X1",
+        "C9",
+        "C13",
+        "C12",
+        "C11",
+        "N5",
+        "C10"
+      ]
+    },
+    {
+      "path": "kras-growth/final/success/final_c0000002.cif",
+      "sha256": "2a5fd55f671de0c09966c80ea1466ef7dab79814139a6eeddcb87cf444be6095",
+      "unique_heavy_atoms": 1343,
+      "ligand_L_names": [
+        "X2",
+        "X1",
+        "C9",
+        "C13",
+        "C12",
+        "C11",
+        "N5",
+        "C10"
+      ]
+    },
+    {
+      "path": "kras-hopping/final/success/final_c0000001.cif",
+      "sha256": "78724ad312427547f1da0b4bfc644d4f896fd08d1928dd32265ed306536b95af",
+      "unique_heavy_atoms": 1344,
+      "ligand_L_names": [
+        "X9",
+        "X8",
+        "X7",
+        "X5",
+        "X6",
+        "X4",
+        "X3",
+        "X2",
+        "X1"
+      ]
+    },
+    {
+      "path": "kras-two-sites/final/success/final_c0000001.cif",
+      "sha256": "685f9b1c9c9f1a5cece51b71b837d8e69859c742b1c8eb6f828d6536518ab8ac",
+      "unique_heavy_atoms": 1343,
+      "ligand_L_names": [
+        "X2",
+        "C10",
+        "C9",
+        "C13",
+        "C12",
+        "X1",
+        "C11",
+        "N5"
+      ]
+    },
+    {
+      "path": "pdz-peptide-dock/final/success/final_c0000001.cif",
+      "sha256": "b4168c6ed44dbba283cc4c51292ca41e010275af9313c8d6272f5c4ab55bde9b",
+      "unique_heavy_atoms": 758,
+      "ligand_L_names": []
+    }
+  ],
+  "prediction_or_metrics_errors": [],
+  "native_summary": {
+    "status": "complete",
+    "seconds": 718.2343465921003,
+    "stages": [
+      {
+        "task": "pdz-peptide-dock",
+        "stage": "round_1",
+        "method": "esmfold2-fast",
+        "parent_count": 2,
+        "proposal_count": 2,
+        "unique_sequence_count": 1,
+        "unique_request_count": 1,
+        "cache_hits": 1,
+        "actual_prediction_count": 1,
+        "passing_count": 2,
+        "duplicate_count": 1,
+        "selected_count": 1,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      },
+      {
+        "task": "larp1-rna-dock",
+        "stage": "round_1",
+        "method": "esmfold2-fast",
+        "parent_count": 2,
+        "proposal_count": 2,
+        "unique_sequence_count": 1,
+        "unique_request_count": 1,
+        "cache_hits": 1,
+        "actual_prediction_count": 1,
+        "passing_count": 0,
+        "duplicate_count": 0,
+        "selected_count": 0,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      },
+      {
+        "task": "kras-hopping",
+        "stage": "round_1",
+        "method": "boltz2",
+        "parent_count": 2,
+        "proposal_count": 2,
+        "unique_sequence_count": 1,
+        "unique_request_count": 1,
+        "cache_hits": 1,
+        "actual_prediction_count": 1,
+        "passing_count": 2,
+        "duplicate_count": 1,
+        "selected_count": 1,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      },
+      {
+        "task": "kras-growth",
+        "stage": "round_1",
+        "method": "boltz2",
+        "parent_count": 2,
+        "proposal_count": 2,
+        "unique_sequence_count": 2,
+        "unique_request_count": 2,
+        "cache_hits": 0,
+        "actual_prediction_count": 2,
+        "passing_count": 2,
+        "duplicate_count": 0,
+        "selected_count": 2,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      },
+      {
+        "task": "kras-two-sites",
+        "stage": "round_1",
+        "method": "boltz2",
+        "parent_count": 2,
+        "proposal_count": 2,
+        "unique_sequence_count": 1,
+        "unique_request_count": 1,
+        "cache_hits": 1,
+        "actual_prediction_count": 1,
+        "passing_count": 2,
+        "duplicate_count": 1,
+        "selected_count": 1,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      },
+      {
+        "task": "pdz-peptide-dock",
+        "stage": "final",
+        "method": "esmfold2-standard",
+        "parent_count": 1,
+        "proposal_count": 1,
+        "unique_sequence_count": 1,
+        "unique_request_count": 1,
+        "cache_hits": 0,
+        "actual_prediction_count": 1,
+        "passing_count": 1,
+        "duplicate_count": 0,
+        "selected_count": 1,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      },
+      {
+        "task": "kras-hopping",
+        "stage": "final",
+        "method": "boltz2",
+        "parent_count": 1,
+        "proposal_count": 1,
+        "unique_sequence_count": 1,
+        "unique_request_count": 1,
+        "cache_hits": 1,
+        "actual_prediction_count": 0,
+        "passing_count": 1,
+        "duplicate_count": 0,
+        "selected_count": 1,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      },
+      {
+        "task": "kras-growth",
+        "stage": "final",
+        "method": "boltz2",
+        "parent_count": 2,
+        "proposal_count": 2,
+        "unique_sequence_count": 2,
+        "unique_request_count": 2,
+        "cache_hits": 0,
+        "actual_prediction_count": 2,
+        "passing_count": 2,
+        "duplicate_count": 0,
+        "selected_count": 2,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      },
+      {
+        "task": "kras-two-sites",
+        "stage": "final",
+        "method": "boltz2",
+        "parent_count": 1,
+        "proposal_count": 1,
+        "unique_sequence_count": 1,
+        "unique_request_count": 1,
+        "cache_hits": 0,
+        "actual_prediction_count": 1,
+        "passing_count": 1,
+        "duplicate_count": 0,
+        "selected_count": 1,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    ],
+    "final_counts": {
+      "pdz-peptide-dock": 1,
+      "larp1-rna-dock": 0,
+      "kras-hopping": 1,
+      "kras-growth": 2,
+      "kras-two-sites": 1
+    }
+  }
+}

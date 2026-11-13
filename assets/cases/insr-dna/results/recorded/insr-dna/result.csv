@@ -1,0 +1,3 @@
+filename,design_chains,base_sample_id,design_modality,design_chain_id,token_length,reward_method,global_rank,design_sequence,contig_string,tip_atoms,fixed_restypes,bond_constraints,postprocess_status,error
+sample1.cif,"[{""chain"":""D"",""modality"":""dna"",""sequence"":""TTCAAAAGAAGCGGAGCTTC"",""residue_count"":20}]",1,dna,D,20,,,TTCAAAAGAAGCGGAGCTTC,,,[],[],disabled,
+sample2.cif,"[{""chain"":""D"",""modality"":""dna"",""sequence"":""GGGTTGCGGAGGGTGGGCCT"",""residue_count"":20}]",2,dna,D,20,,,GGGTTGCGGAGGGTGGGCCT,,,[],[],disabled,

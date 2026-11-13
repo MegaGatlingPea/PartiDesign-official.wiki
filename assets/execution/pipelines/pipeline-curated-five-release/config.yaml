@@ -1,0 +1,191 @@
+seed: 20261113
+run_name: pipeline
+from_run: /home/megagatlingpea/test_release/wiki-20261113/pipeline-curated-five-inputs/from-run
+generation:
+  batch_size: 8
+tasks:
+  pdz-peptide-dock:
+    preset: protein
+    recycle: 1
+    iteration:
+      mpnn:
+        source: auto
+        count: 0
+      include_gt: true
+      refold:
+        method: esmfold2-fast
+        conformers: 1
+        worker_gpus: 1.0
+      filter: {}
+      selection:
+        mode: cluster
+        per_parent: null
+        num_clusters: 200
+      relax: false
+      partial: false
+    final:
+      method: esmfold2-standard
+      esmfold2:
+        samples: 1
+      worker_gpus: 1.0
+      mol1_constraint:
+        samples: 1
+      pool:
+        source: history_best
+        max_pass: 200
+      prediction_selection: best_ranked
+    msa:
+      mode: 'off'
+      source: colabfold
+      templates: false
+  larp1-rna-dock:
+    preset: nuc
+    recycle: 1
+    iteration:
+      mpnn:
+        source: auto
+        count: 0
+      include_gt: true
+      refold:
+        method: esmfold2-fast
+        conformers: 1
+        worker_gpus: 1.0
+      filter: {}
+      selection:
+        mode: cluster
+        per_parent: null
+        num_clusters: 200
+      relax: false
+      partial: false
+    final:
+      method: esmfold2-standard
+      esmfold2:
+        samples: 1
+      worker_gpus: 1.0
+      mol1_constraint:
+        samples: 1
+      pool:
+        source: history_best
+        max_pass: 200
+      prediction_selection: best_ranked
+    msa:
+      mode: 'off'
+      source: colabfold
+      templates: false
+  kras-hopping:
+    preset: ligand
+    recycle: 1
+    iteration:
+      mpnn:
+        source: auto
+        count: 0
+      include_gt: true
+      refold:
+        method: boltz2
+        conformers: 1
+        worker_gpus: 1.0
+      filter:
+        criteria: []
+      selection:
+        mode: top
+        per_parent: 1
+        max_pass: 200
+        max_pass_ratio: null
+      relax: false
+      partial: false
+    final:
+      method: boltz2
+      boltz2:
+        samples: 1
+      esmfold2:
+        samples: 1
+      worker_gpus: 1.0
+      mol1_constraint:
+        samples: 1
+      criteria: []
+      pool:
+        source: history_best
+        max_pass: 200
+      prediction_selection: best_ranked
+    msa:
+      mode: 'off'
+      source: colabfold
+      templates: false
+  kras-growth:
+    preset: ligand
+    recycle: 1
+    iteration:
+      mpnn:
+        source: auto
+        count: 0
+      include_gt: true
+      refold:
+        method: boltz2
+        conformers: 1
+        worker_gpus: 1.0
+      filter:
+        criteria: []
+      selection:
+        mode: top
+        per_parent: 1
+        max_pass: 200
+        max_pass_ratio: null
+      relax: false
+      partial: false
+    final:
+      method: boltz2
+      boltz2:
+        samples: 1
+      esmfold2:
+        samples: 1
+      worker_gpus: 1.0
+      mol1_constraint:
+        samples: 1
+      criteria: []
+      pool:
+        source: history_best
+        max_pass: 200
+      prediction_selection: best_ranked
+    msa:
+      mode: 'off'
+      source: colabfold
+      templates: false
+  kras-two-sites:
+    preset: ligand
+    recycle: 1
+    iteration:
+      mpnn:
+        source: auto
+        count: 0
+      include_gt: true
+      refold:
+        method: boltz2
+        conformers: 1
+        worker_gpus: 1.0
+      filter:
+        criteria: []
+      selection:
+        mode: top
+        per_parent: 1
+        max_pass: 200
+        max_pass_ratio: null
+      relax: false
+      partial: false
+    final:
+      method: boltz2
+      boltz2:
+        samples: 1
+      esmfold2:
+        samples: 1
+      worker_gpus: 1.0
+      mol1_constraint:
+        samples: 1
+      criteria: []
+      pool:
+        source: history_best
+        max_pass: 200
+      prediction_selection: best_ranked
+    msa:
+      mode: 'off'
+      source: colabfold
+      templates: false

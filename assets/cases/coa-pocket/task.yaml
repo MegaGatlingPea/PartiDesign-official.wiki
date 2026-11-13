@@ -1,0 +1,44 @@
+coa-pocket:
+  input: inputs/prot_bind_ligand.cif
+  sample_num: 2
+  design_chains:
+  - A: protein
+  condition:
+    contig:
+      A:
+        token: 63-63/A64/21-21/A86/3-3/A90/23-23/A114/22-22/A137/7-7/A145/35-35
+        motif_min_length: 180
+        motif_max_length: 180
+        polymer_atom:
+          A64:
+          - O
+          - C
+          A86:
+          - CB
+          - CA
+          - N
+          - C
+          A90:
+          - CE1
+          - ND1
+          - NE2
+          - CG
+          - CD2
+          A114:
+          - N
+          - CA
+          A137:
+          - NE1
+          - CD1
+          - CE2
+          - CG
+          - CD2
+          - CZ2
+          A145:
+          - OD2
+          - CG
+          - CB
+          - OD1
+  hotspot: null
+  postprocess: false
+  score: false

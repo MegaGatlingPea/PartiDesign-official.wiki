@@ -1,0 +1,21 @@
+2026-11-13 23:14:43,469 INFO FM execution policy: {'requested_backend': 'auto', 'requested_compile': 'auto', 'resolved_backend': 'native', 'resolved_compile': False, 'reason': "BioIR startup unavailable: ModuleNotFoundError: No module named 'cutlass'", 'fm_samples': 2}
+2026-11-13 23:14:43,470 INFO FM execution policy startup completed in 0.034s
+2026-11-13 23:14:43,470 INFO runtime validation/preflight completed in 1.463s
+2026-11-13 23:14:43,470 INFO checkpoint context constraint preflight completed in 0.295s
+2026-11-13 23:14:43,470 INFO output leaf initialization completed in 0.007s
+2026-11-13 23:14:43,472 INFO checkpoint context_constraint_mode resolved auto -> flex
+2026-11-13 23:14:43,472 INFO global seed=20261113
+2026-11-13 23:14:43,472 INFO starting 2 expanded requests for task glp1r-opt
+2026-11-13 23:14:43,731 INFO checkpoint source=/home/megagatlingpea/workdir/partidesign-inference/ckpts/partidesign.ckpt branch=antibody route=auto reason=all selected tasks prefer antibody
+2026-11-13 23:14:43,731 INFO checkpoint model load completed in 0.259s
+2026-11-13 23:14:43,731 INFO model routing preference=antibody reason=isolated antibody format; submission member=antibody
+2026-11-13 23:14:43,732 INFO FM inference optimization: {'sdpa': True, 'pair_bias': True, 'pair_condition': True, 'solver': True, 'float_one_hot': True, 'requested': 'auto', 'selected': 'fast', 'compiled': False, 'device': 'cpu', 'reason': 'native optimized operations enabled by configuration'}
+2026-11-13 23:14:43,732 INFO FM optimization configuration completed in 0.001s
+2026-11-13 23:14:43,732 INFO FM compile wrapper setup completed in 0.000s
+2026-11-13 23:14:43,732 INFO checkpoint load and compile wrapper setup completed in 0.260s
+2026-11-13 23:14:43,752 INFO predict data loader and trainer initialization completed in 0.280s
+2026-11-13 23:14:44,696 INFO predict progress: 0/1 rank-local batches
+2026-11-13 23:14:44 INFO Torch RNG seed rank=0/1: 20261113
+2026-11-13 23:14:55,663 INFO predict progress: 1/1 rank-local batches
+2026-11-13 23:14:57,185 INFO first predict batch (compile warmup + sampling) 9.355s
+2026-11-13 23:14:57,185 INFO completed succeeded=2 failed=0

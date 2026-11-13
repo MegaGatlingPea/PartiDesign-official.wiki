@@ -1,0 +1,63 @@
+{
+  "result": "PASS",
+  "newScratchPathContainsSpaces": true,
+  "bundleCopiedToNewDirectory": true,
+  "wikiFilesCopiedToNewDirectory": true,
+  "copiedInputsAreRegularFiles": true,
+  "sourceCifCopies": 46,
+  "bundleFilesCopied": 80,
+  "all71ViewSourcesAndScenesVerifiedFromClone": true,
+  "cliWorkingDirectoryDifferentFromBundle": true,
+  "cliArgumentsContainSpaces": true,
+  "outputsOutsideWiki": true,
+  "outputsOutsideBundle": true,
+  "all46ReadonlyInputHashesUnchanged": true,
+  "all80BundleFileHashesUnchanged": true,
+  "readonlyCifAndSceneMountsInExecutedLauncher": true,
+  "bundleManifestSha256": "47078013a87583522e241b66adeffef8dc26f7e9ee42b83cc83f7eb5d0474f9f",
+  "invocations": [
+    {
+      "argv": [
+        "python3",
+        "../relocated bundle/replay.py",
+        "../copied wiki",
+        "mdm2-cyclotide-detail",
+        "../render outputs/mdm2-cyclotide-detail"
+      ],
+      "workingDirectory": "caller directory",
+      "exitCode": 0,
+      "outputsOutsideWiki": true,
+      "outputsOutsideBundle": true
+    },
+    {
+      "argv": [
+        "python3",
+        "../relocated bundle/replay.py",
+        "../copied wiki",
+        "kras-hopping-reference-detail",
+        "../render outputs/kras-hopping-reference-detail"
+      ],
+      "workingDirectory": "caller directory",
+      "exitCode": 0,
+      "outputsOutsideWiki": true,
+      "outputsOutsideBundle": true
+    },
+    {
+      "argv": [
+        "python3",
+        "../relocated bundle/replay.py",
+        "../copied wiki",
+        "kras-hopping-detail",
+        "../render outputs/kras-hopping-detail"
+      ],
+      "workingDirectory": "caller directory",
+      "exitCode": 0,
+      "outputsOutsideWiki": true,
+      "outputsOutsideBundle": true
+    }
+  ],
+  "sourceHashSnapshotBeforeSha256": "172334f7d6cbc070e451042708f213c6f57ec6fafcc3cc02012a9b7197ea2369",
+  "sourceHashSnapshotAfterSha256": "172334f7d6cbc070e451042708f213c6f57ec6fafcc3cc02012a9b7197ea2369",
+  "bundleHashSnapshotBeforeSha256": "7f070a6dcb9a810dd8a808085be2d800305b7eb37a6939bbb88ee2c2044707d4",
+  "bundleHashSnapshotAfterSha256": "7f070a6dcb9a810dd8a808085be2d800305b7eb37a6939bbb88ee2c2044707d4"
+}

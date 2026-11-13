@@ -1,0 +1,135 @@
+mdm2-whl:
+  input: cases/mdm2-whl/inputs/pep_bind_prot.pdb
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  - W: ligand
+  design_length:
+    joint:
+    - P: 15
+  condition:
+    sequence:
+      P:
+      - resid: 4
+        residue: C
+      - resid: 11
+        residue: C
+    ligand:
+      W:
+        mode: ccd
+        ccd: WHL
+    bond:
+    - atom1:
+        chain: P
+        resid: 4
+        atom: SG
+      atom2:
+        chain: W
+        atom: CK
+      order: single
+    - atom1:
+        chain: P
+        resid: 11
+        atom: SG
+      atom2:
+        chain: W
+        atom: CH
+      order: single
+  hotspot: A29/A33/A36-37/A42/A47/A68/A71
+  postprocess: true
+  score: true
+mdm2-multibridge:
+  input: cases/mdm2-multibridge/inputs/mdm2.pdb
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  - W: ligand
+  design_length:
+    joint:
+    - P: 25
+  cyclic_offset: true
+  cyclic_offset_chains:
+  - P
+  condition:
+    sequence:
+      P:
+      - resid: 2
+        residue: C
+      - resid: 6
+        residue: C
+      - resid: 8
+        residue: F
+      - resid: 10
+        residue: '[NLE]'
+      - resid: 12
+        residue: W
+      - resid: 14
+        residue: '[NLE]'
+      - resid: 15
+        residue: L
+      - resid: 19
+        residue: C
+      - resid: 23
+        residue: C
+    ligand:
+      W:
+        mode: ccd
+        ccd: WHL
+    bond:
+    - atom1:
+        chain: P
+        resid: 1
+        atom: N
+      atom2:
+        chain: P
+        resid: 25
+        atom: C
+      order: single
+    - atom1:
+        chain: P
+        resid: 2
+        atom: SG
+      atom2:
+        chain: P
+        resid: 6
+        atom: SG
+      order: single
+    - atom1:
+        chain: P
+        resid: 10
+        atom: CE
+      atom2:
+        chain: P
+        resid: 14
+        atom: CE
+      order: single
+    - atom1:
+        chain: P
+        resid: 19
+        atom: SG
+      atom2:
+        chain: W
+        atom: CK
+      order: single
+    - atom1:
+        chain: P
+        resid: 23
+        atom: SG
+      atom2:
+        chain: W
+        atom: CH
+      order: single
+  hotspot: A54/A58/A61-62/A67/A72/A93/A96
+  score: true
+  postprocess: true
+kras-pose-dock:
+  input: cases/kras-pose-dock/inputs/lig_redesign_prot.cif
+  sample_num: 2
+  design_chains:
+  - L: ligand
+  condition:
+    ligand:
+      L:
+        mode: type_bond
+  postprocess: true
+  score: true

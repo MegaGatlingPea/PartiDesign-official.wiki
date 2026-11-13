@@ -1,0 +1,112 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "context",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.3
+      }
+    },
+    {
+      "id": "designed-ligands",
+      "selection": [
+        {
+          "chain": "L"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.23,
+        "sizeAspectRatio": 0.65
+      }
+    },
+    {
+      "id": "hotspot-residues",
+      "selection": [
+        {
+          "chain": "A",
+          "residues": [
+            26
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            82
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            86
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            109
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            110
+          ]
+        },
+        {
+          "chain": "A",
+          "residues": [
+            113
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#c88624"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.95,
+        "sizeFactor": 0.18
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.08,
+    "direction": [
+      0.18997595909119191,
+      0.7247495432088449,
+      0.6623044878195772
+    ],
+    "up": [
+      0.8887141931120282,
+      -0.4136365870632132,
+      0.19771660730432758
+    ]
+  },
+  "requiredBonds": []
+}

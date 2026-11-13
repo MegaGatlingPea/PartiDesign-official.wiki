@@ -1,0 +1,18 @@
+kras-motif:
+  input: inputs/lig_redesign_prot.cif
+  sample_num: 2
+  design_chains:
+  - L: ligand
+  design_length:
+    L:
+    - 41
+  condition:
+    ligand:
+      L:
+        mode: atom_motif
+        atoms:
+        - C24
+        - C21
+        - O3
+  postprocess: true
+  score: true

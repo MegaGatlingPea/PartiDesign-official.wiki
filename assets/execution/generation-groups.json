@@ -1,0 +1,37 @@
+[
+  {
+    "log": "generation-ordinary.log",
+    "cwd": "/home/megagatlingpea/test_release/wiki-20261113",
+    "original_command": "/mnt/software/miniforge3/envs/partidesign/bin/python -m partidesign design ordinary-tasks.yaml --seed 20261113 --batch-size 8 --num-workers 4 --model-dir /home/megagatlingpea/workdir/partidesign-inference --out runs/design-ordinary",
+    "wall_time": "2:34.08",
+    "gnu_time_max_rss_kib": 4769220
+  },
+  {
+    "log": "generation-antibody.log",
+    "cwd": "/home/megagatlingpea/test_release/wiki-20261113",
+    "original_command": "/mnt/software/miniforge3/envs/partidesign/bin/python -m partidesign design antibody-tasks.yaml --seed 20261113 --batch-size 4 --num-workers 4 --model-dir /home/megagatlingpea/workdir/partidesign-inference --out runs/design-antibody",
+    "wall_time": "0:44.82",
+    "gnu_time_max_rss_kib": 3809544
+  },
+  {
+    "log": "generation-additional.log",
+    "cwd": "/home/megagatlingpea/test_release/wiki-20261113",
+    "original_command": "/mnt/software/miniforge3/envs/partidesign/bin/python -m partidesign design additional-tasks.yaml --seed 20261113 --batch-size 8 --num-workers 4 --model-dir /home/megagatlingpea/workdir/partidesign-inference --out runs/design-additional",
+    "wall_time": "1:34.13",
+    "gnu_time_max_rss_kib": 4647388
+  },
+  {
+    "log": "generation-remaining-ordinary.log",
+    "cwd": "/home/megagatlingpea/test_release/wiki-20261113",
+    "original_command": "/mnt/software/miniforge3/envs/partidesign/bin/python -m partidesign design remaining-ordinary-tasks.yaml --model-dir /home/megagatlingpea/workdir/partidesign-inference --seed 20261113 --batch-size 8 --num-workers 4 --out runs/design-remaining-ordinary",
+    "wall_time": "2:25.39",
+    "gnu_time_max_rss_kib": 4600308
+  },
+  {
+    "log": "generation-remaining-antibody-clean.log",
+    "cwd": "/home/megagatlingpea/test_release/wiki-20261113",
+    "original_command": "/mnt/software/miniforge3/envs/partidesign/bin/python -m partidesign design remaining-antibody-tasks.yaml --task pdl1-cdr3 --task pdl1-framework --task tnfr1-scaffolds --model-dir /home/megagatlingpea/workdir/partidesign-inference --seed 20261113 --batch-size 4 --num-workers 4 --out runs/design-remaining-antibody-clean",
+    "wall_time": "1:04.90",
+    "gnu_time_max_rss_kib": 3807164
+  }
+]

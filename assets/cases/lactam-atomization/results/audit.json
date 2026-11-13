@@ -1,0 +1,202 @@
+[
+  {
+    "stage": "raw",
+    "task": "lactam_bracket",
+    "filename": "sample1.cif",
+    "distance_A": 2.7578099328245953,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "raw",
+    "task": "lactam_bracket",
+    "filename": "sample2.cif",
+    "distance_A": 2.620568124229935,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "raw",
+    "task": "lactam_bracket",
+    "filename": "sample3.cif",
+    "distance_A": 1.9962495189021334,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "raw",
+    "task": "lactam_bracket",
+    "filename": "sample4.cif",
+    "distance_A": 2.602485630358791,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "raw",
+    "task": "lactam_bracket",
+    "filename": "sample5.cif",
+    "distance_A": 2.5184218719390525,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "raw",
+    "task": "lactam_plain",
+    "filename": "sample1.cif",
+    "distance_A": 7.509052360408069,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "raw",
+    "task": "lactam_plain",
+    "filename": "sample2.cif",
+    "distance_A": 5.028176364759792,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "raw",
+    "task": "lactam_plain",
+    "filename": "sample3.cif",
+    "distance_A": 7.12959795371969,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "raw",
+    "task": "lactam_plain",
+    "filename": "sample4.cif",
+    "distance_A": 8.373673362549376,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "raw",
+    "task": "lactam_plain",
+    "filename": "sample5.cif",
+    "distance_A": 6.040366480571854,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "relaxed",
+    "task": "lactam_bracket",
+    "filename": "sample1.cif",
+    "distance_A": 1.5100980853106867,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "relaxed",
+    "task": "lactam_bracket",
+    "filename": "sample2.cif",
+    "distance_A": 1.4562256540570901,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "relaxed",
+    "task": "lactam_bracket",
+    "filename": "sample3.cif",
+    "distance_A": 1.4788580242707547,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "relaxed",
+    "task": "lactam_bracket",
+    "filename": "sample4.cif",
+    "distance_A": 1.4868285788180147,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "relaxed",
+    "task": "lactam_bracket",
+    "filename": "sample5.cif",
+    "distance_A": 1.4915700022050593,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "relaxed",
+    "task": "lactam_plain",
+    "filename": "sample1.cif",
+    "distance_A": 1.54364003477851,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "relaxed",
+    "task": "lactam_plain",
+    "filename": "sample2.cif",
+    "distance_A": 1.5155350120782434,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "relaxed",
+    "task": "lactam_plain",
+    "filename": "sample3.cif",
+    "distance_A": 1.5197185984444612,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "relaxed",
+    "task": "lactam_plain",
+    "filename": "sample4.cif",
+    "distance_A": 1.5798707355027497,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  },
+  {
+    "stage": "relaxed",
+    "task": "lactam_plain",
+    "filename": "sample5.cif",
+    "distance_A": 1.5939997303795244,
+    "peptide_residues": 15,
+    "sequential_bonds": 14,
+    "lactam_order": "single",
+    "OE2_present": false
+  }
+]

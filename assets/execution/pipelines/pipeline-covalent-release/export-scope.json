@@ -1,0 +1,133 @@
+{
+  "run": "pipeline-covalent-release",
+  "source": "/home/megagatlingpea/test_release/wiki-20261113/runs/pipeline-covalent-release",
+  "whole_run_status": "complete",
+  "scope": "whole completed pipeline",
+  "stages": [
+    {
+      "case": "kras-pose-dock",
+      "stage": "final",
+      "native_state_path": "kras-pose-dock/final/.work/state.json",
+      "summary": {
+        "task": "kras-pose-dock",
+        "stage": "final",
+        "method": "esmfold2-standard",
+        "parent_count": 1,
+        "proposal_count": 1,
+        "unique_sequence_count": 1,
+        "unique_request_count": 1,
+        "cache_hits": 0,
+        "actual_prediction_count": 1,
+        "passing_count": 1,
+        "duplicate_count": 0,
+        "selected_count": 1,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    },
+    {
+      "case": "kras-pose-dock",
+      "stage": "round_1",
+      "native_state_path": "kras-pose-dock/round_1/.work/state.json",
+      "summary": {
+        "task": "kras-pose-dock",
+        "stage": "round_1",
+        "method": "esmfold2-fast",
+        "parent_count": 2,
+        "proposal_count": 2,
+        "unique_sequence_count": 1,
+        "unique_request_count": 1,
+        "cache_hits": 1,
+        "actual_prediction_count": 1,
+        "passing_count": 2,
+        "duplicate_count": 1,
+        "selected_count": 1,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    },
+    {
+      "case": "mdm2-multibridge",
+      "stage": "round_1",
+      "native_state_path": "mdm2-multibridge/round_1/.work/state.json",
+      "summary": {
+        "task": "mdm2-multibridge",
+        "stage": "round_1",
+        "method": "esmfold2-fast",
+        "parent_count": 2,
+        "proposal_count": 4,
+        "unique_sequence_count": 4,
+        "unique_request_count": 4,
+        "cache_hits": 0,
+        "actual_prediction_count": 4,
+        "passing_count": 0,
+        "duplicate_count": 0,
+        "selected_count": 0,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    },
+    {
+      "case": "mdm2-whl",
+      "stage": "final",
+      "native_state_path": "mdm2-whl/final/.work/state.json",
+      "summary": {
+        "task": "mdm2-whl",
+        "stage": "final",
+        "method": "esmfold2-standard",
+        "parent_count": 1,
+        "proposal_count": 1,
+        "unique_sequence_count": 1,
+        "unique_request_count": 1,
+        "cache_hits": 0,
+        "actual_prediction_count": 1,
+        "passing_count": 1,
+        "duplicate_count": 0,
+        "selected_count": 1,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    },
+    {
+      "case": "mdm2-whl",
+      "stage": "round_1",
+      "native_state_path": "mdm2-whl/round_1/.work/state.json",
+      "summary": {
+        "task": "mdm2-whl",
+        "stage": "round_1",
+        "method": "esmfold2-fast",
+        "parent_count": 2,
+        "proposal_count": 4,
+        "unique_sequence_count": 4,
+        "unique_request_count": 4,
+        "cache_hits": 0,
+        "actual_prediction_count": 4,
+        "passing_count": 1,
+        "duplicate_count": 0,
+        "selected_count": 1,
+        "family_limited_count": 0,
+        "relax_success_count": 0,
+        "relax_failed_count": 0,
+        "partial_success_count": 0,
+        "partial_failed_count": 0,
+        "partial_model_loads": 0
+      }
+    }
+  ]
+}

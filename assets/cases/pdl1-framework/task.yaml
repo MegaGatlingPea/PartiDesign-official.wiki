@@ -1,0 +1,24 @@
+pdl1-framework:
+  format: antibody
+  sample_num: 2
+  antibody:
+    scaffold: adalimumab.6cr1
+    chains:
+      VH: VH
+      VL: VL
+    design:
+      VH:
+        cdrs:
+        - CDR3
+        lengths:
+          CDR3: official
+        framework: '5'
+      VL: {}
+    template: true
+  antigen:
+    input: inputs/7uxq.cif
+    crop:
+      include:
+      - A
+  score: false
+  postprocess: false

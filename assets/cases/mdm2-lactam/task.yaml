@@ -1,0 +1,31 @@
+mdm2-lactam:
+  cyclic_offset: false
+  input: inputs/pep_bind_prot.pdb
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  design_length:
+    P:
+    - 15
+  condition:
+    sequence:
+      P:
+      - resid: 9
+        residue: '[GLU]'
+    bond:
+    - atom1:
+        chain: P
+        resid: 1
+        atom: N
+      atom2:
+        chain: P
+        resid: 9
+        atom: CD
+      order: single
+      omit_atoms:
+      - chain: P
+        resid: 9
+        atom: OE2
+  hotspot: A29/A33/A36-37/A42/A47/A68/A71
+  postprocess: true
+  score: true

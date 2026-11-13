@@ -1,0 +1,458 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "context",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.08,
+        "includeParent": false
+      }
+    },
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "P"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.08,
+        "includeParent": false
+      }
+    },
+    {
+      "id": "recognition-pocket",
+      "selection": [
+        {
+          "chain": "A",
+          "residues": [
+            14,
+            15,
+            16,
+            18,
+            69
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#929ba8"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.16,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "terminal-motif-sticks",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.2,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "motif-thr4",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            4
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#de9b37"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.23,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "motif-glu5",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            5
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#9254b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.23,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "motif-val6",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            6
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#dba52d"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.23,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    }
+  ],
+  "camera": {
+    "focus": [
+      {
+        "chain": "P",
+        "residues": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "chain": "A",
+        "residues": [
+          14
+        ],
+        "atoms": [
+          "N"
+        ]
+      },
+      {
+        "chain": "A",
+        "residues": [
+          15
+        ],
+        "atoms": [
+          "N"
+        ]
+      },
+      {
+        "chain": "A",
+        "residues": [
+          69
+        ],
+        "atoms": [
+          "NE2"
+        ]
+      }
+    ],
+    "padding": 1.18,
+    "direction": [
+      -0.1528965767274078,
+      -0.9624474593697403,
+      0.22431568107863462
+    ],
+    "up": [
+      0.88107709383611,
+      -0.23556030476161566,
+      -0.4101396073752565
+    ]
+  },
+  "requiredBonds": [
+    {
+      "id": "native_P4_P5",
+      "layer": "terminal-motif-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            4
+          ],
+          "atoms": [
+            "C"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            5
+          ],
+          "atoms": [
+            "N"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "native_P5_P6",
+      "layer": "terminal-motif-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            5
+          ],
+          "atoms": [
+            "C"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            6
+          ],
+          "atoms": [
+            "N"
+          ]
+        }
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            6
+          ],
+          "atoms": [
+            "O"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "A",
+          "residues": [
+            14
+          ],
+          "atoms": [
+            "N"
+          ]
+        }
+      ],
+      "color": "#374350",
+      "params": {
+        "textSize": 0.6,
+        "sizeFactor": 1.4,
+        "fontFamily": "sans-serif",
+        "fontWeight": "bold",
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "borderColor": 16777215,
+        "borderWidth": 0.08,
+        "offsetX": 0.45,
+        "offsetY": 0.6,
+        "attachment": "bottom-left",
+        "offsetZ": 4.838477850972358,
+        "linesColor": 5924211,
+        "linesSize": 0.045,
+        "dashLength": 0.15
+      }
+    },
+    {
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            6
+          ],
+          "atoms": [
+            "OXT"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "A",
+          "residues": [
+            15
+          ],
+          "atoms": [
+            "N"
+          ]
+        }
+      ],
+      "color": "#374350",
+      "params": {
+        "textSize": 0.6,
+        "sizeFactor": 1.4,
+        "fontFamily": "sans-serif",
+        "fontWeight": "bold",
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "borderColor": 16777215,
+        "borderWidth": 0.08,
+        "offsetX": 4.1,
+        "offsetY": 0.6,
+        "attachment": "top-right",
+        "offsetZ": 5.685700808692216,
+        "linesColor": 5924211,
+        "linesSize": 0.045,
+        "dashLength": 0.15
+      }
+    }
+  ],
+  "labels": [
+    {
+      "text": "P4 Thr",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            4
+          ],
+          "atoms": [
+            "CG2"
+          ]
+        }
+      ],
+      "color": "#92611c",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 1.4,
+        "fontFamily": "sans-serif",
+        "fontWeight": "bold",
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "borderColor": 16777215,
+        "borderWidth": 0.08,
+        "offsetX": 0.45,
+        "offsetY": 0.6,
+        "scaleByRadius": false,
+        "attachment": "bottom-right",
+        "offsetZ": 6.136406720198204
+      }
+    },
+    {
+      "text": "P5 Glu",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            5
+          ],
+          "atoms": [
+            "OE2"
+          ]
+        }
+      ],
+      "color": "#6c3b88",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 1.4,
+        "fontFamily": "sans-serif",
+        "fontWeight": "bold",
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "borderColor": 16777215,
+        "borderWidth": 0.08,
+        "offsetX": 0.45,
+        "offsetY": 0.6,
+        "scaleByRadius": false,
+        "attachment": "bottom-left",
+        "offsetZ": 0.8
+      }
+    },
+    {
+      "text": "P6 Val",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            6
+          ],
+          "atoms": [
+            "CG1"
+          ]
+        }
+      ],
+      "color": "#926c12",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 1.4,
+        "fontFamily": "sans-serif",
+        "fontWeight": "bold",
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "borderColor": 16777215,
+        "borderWidth": 0.08,
+        "offsetX": 0.45,
+        "offsetY": 0.6,
+        "scaleByRadius": false,
+        "attachment": "top-right",
+        "offsetZ": 7.962339127596897
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+Seed set to 20261113
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/5 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/5 [00:00<?, ?it/s]Predicting DataLoader 0:  20%|██        | 1/5 [00:24<01:36,  0.04it/s]Predicting DataLoader 0:  40%|████      | 2/5 [00:43<01:05,  0.05it/s]Predicting DataLoader 0:  60%|██████    | 3/5 [01:01<00:41,  0.05it/s]Predicting DataLoader 0:  80%|████████  | 4/5 [01:18<00:19,  0.05it/s]Predicting DataLoader 0: 100%|██████████| 5/5 [01:33<00:00,  0.05it/s]Predicting DataLoader 0: 100%|██████████| 5/5 [01:33<00:00,  0.05it/s]2026-11-13 23:08:21,991	INFO worker.py:2007 -- Started a local Ray instance.
+/mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/ray/_private/worker.py:2046: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+
+	Command being timed: "/mnt/software/miniforge3/envs/partidesign/bin/python -m partidesign design remaining-ordinary-tasks.yaml --model-dir /home/megagatlingpea/workdir/partidesign-inference --seed 20261113 --batch-size 8 --num-workers 4 --out runs/design-remaining-ordinary"
+	User time (seconds): 222.39
+	System time (seconds): 17.39
+	Percent of CPU this job got: 164%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:25.39
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4600308
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 931
+	Minor (reclaiming a frame) page faults: 3977425
+	Voluntary context switches: 134453
+	Involuntary context switches: 3861
+	Swaps: 0
+	File system inputs: 238472
+	File system outputs: 9808
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

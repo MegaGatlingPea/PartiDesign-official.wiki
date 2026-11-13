@@ -1,0 +1,29 @@
+tnfr1-scaffolds:
+  format: antibody
+  sample_num: 3
+  antibody:
+    scaffold:
+    - 7eow
+    - 7xl0
+    - 8coh
+    chains:
+      VHH: B
+    template: true
+    design:
+      VHH:
+        cdrs:
+        - CDR1
+        - CDR2
+        - CDR3
+        lengths:
+          CDR1: official
+          CDR2: official
+          CDR3: official
+        framework: false
+  antigen:
+    input: inputs/tnfr1.pdb
+    crop:
+      include:
+      - A
+  score: false
+  postprocess: false

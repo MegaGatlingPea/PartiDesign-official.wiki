@@ -1,0 +1,13 @@
+kras-hop-reference:
+  input: inputs/kras_reference_target.cif
+  sample_num: 2
+  design_chains:
+  - L: ligand
+  condition:
+    ligand:
+      L:
+        mode: smiles
+        smiles: Cc1ccc(O)cc1F
+  hotspot: A26/A82/A86/A109/A110/A113
+  postprocess: true
+  score: true

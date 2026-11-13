@@ -1,0 +1,4 @@
+>candidate_0, T=0.1, seed=20361116, num_res=13, num_ligand_res=7, use_ligand_context=True, ligand_cutoff_distance=8.0, batch_size=1, number_of_batches=1, model_path=/home/megagatlingpea/workdir/partidesign-inference/community_models/ligandmpnn/checkpoint/ligandmpnn_v_32_010_25.pt
+TLVRPKPLLLKLLKSVGAQKDTYTMKEVLFYLGQYIMTKRLYDAAQQHIVYCSNDLLGDLFGVPSFSVKEHRKIYTMIYRNLV:QTFCQNWQFLCELPP
+>candidate_0, id=1, T=0.1, seed=20361116, overall_confidence=0.3756, ligand_confidence=0.4019, seq_rec=0.4615
+TLVRPKPLLLKLLKSVGAQKDTYTMKEVLFYLGQYIMTKRLYDAAQQHIVYCSNDLLGDLFGVPSFSVKEHRKIYTMIYRNLV:KTFCEEWEELCKLPS

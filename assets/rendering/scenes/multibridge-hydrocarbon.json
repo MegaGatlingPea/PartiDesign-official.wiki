@@ -1,0 +1,128 @@
+{
+  "width": 800,
+  "height": 700,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "peptide-cartoon",
+      "selection": [
+        {
+          "chain": "P"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "alpha": 0.12,
+        "quality": "high"
+      }
+    },
+    {
+      "id": "design-sticks",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            10,
+            14
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbonByChain": {
+          "P": "#159b99",
+          "W": "#9254b2"
+        }
+      },
+      "params": {
+        "alpha": 1,
+        "sizeFactor": 0.21,
+        "sizeAspectRatio": 0.65,
+        "ignoreHydrogens": true,
+        "quality": "high"
+      }
+    },
+    {
+      "id": "hydrocarbon",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            10,
+            14
+          ],
+          "atoms": [
+            "CE"
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "uniform",
+        "value": "#4d78b2"
+      },
+      "params": {
+        "sizeFactor": 0.22,
+        "sizeAspectRatio": 0.65,
+        "quality": "high"
+      }
+    }
+  ],
+  "camera": {
+    "focus": [
+      {
+        "chain": "P",
+        "residues": [
+          10,
+          14
+        ]
+      }
+    ],
+    "padding": 1.12,
+    "direction": [
+      -1,
+      1,
+      1
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ]
+  },
+  "requiredBonds": [
+    {
+      "id": "hydrocarbon",
+      "layer": "design-sticks",
+      "a": [
+        {
+          "chain": "P",
+          "residues": [
+            10
+          ],
+          "atoms": [
+            "CE"
+          ]
+        }
+      ],
+      "b": [
+        {
+          "chain": "P",
+          "residues": [
+            14
+          ],
+          "atoms": [
+            "CE"
+          ]
+        }
+      ]
+    }
+  ],
+  "measurements": [],
+  "labels": []
+}

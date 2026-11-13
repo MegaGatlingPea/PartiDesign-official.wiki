@@ -1,0 +1,84 @@
+mdm2-multibridge:
+  input: inputs/mdm2.pdb
+  sample_num: 2
+  design_chains:
+  - P: peptide
+  - W: ligand
+  design_length:
+    joint:
+    - P: 25
+  cyclic_offset: true
+  cyclic_offset_chains:
+  - P
+  condition:
+    sequence:
+      P:
+      - resid: 2
+        residue: C
+      - resid: 6
+        residue: C
+      - resid: 8
+        residue: F
+      - resid: 10
+        residue: '[NLE]'
+      - resid: 12
+        residue: W
+      - resid: 14
+        residue: '[NLE]'
+      - resid: 15
+        residue: L
+      - resid: 19
+        residue: C
+      - resid: 23
+        residue: C
+    ligand:
+      W:
+        mode: ccd
+        ccd: WHL
+    bond:
+    - atom1:
+        chain: P
+        resid: 1
+        atom: N
+      atom2:
+        chain: P
+        resid: 25
+        atom: C
+      order: single
+    - atom1:
+        chain: P
+        resid: 2
+        atom: SG
+      atom2:
+        chain: P
+        resid: 6
+        atom: SG
+      order: single
+    - atom1:
+        chain: P
+        resid: 10
+        atom: CE
+      atom2:
+        chain: P
+        resid: 14
+        atom: CE
+      order: single
+    - atom1:
+        chain: P
+        resid: 19
+        atom: SG
+      atom2:
+        chain: W
+        atom: CK
+      order: single
+    - atom1:
+        chain: P
+        resid: 23
+        atom: SG
+      atom2:
+        chain: W
+        atom: CH
+      order: single
+  hotspot: A54/A58/A61-62/A67/A72/A93/A96
+  score: true
+  postprocess: true

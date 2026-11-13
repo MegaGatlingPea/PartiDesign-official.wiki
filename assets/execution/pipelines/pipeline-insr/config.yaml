@@ -1,0 +1,40 @@
+seed: 20261113
+run_name: pipeline
+from_run: /home/megagatlingpea/test_release/wiki-20261113/runs/design-ordinary
+generation:
+  batch_size: 8
+tasks:
+  insr-binder:
+    preset: protein
+    recycle: 1
+    iteration:
+      mpnn:
+        source: auto
+        count: 1
+      include_gt: true
+      refold:
+        method: esmfold2-fast
+        conformers: 1
+        worker_gpus: 1.0
+      filter: {}
+      selection:
+        mode: cluster
+        per_parent: null
+        num_clusters: 200
+      relax: false
+      partial: false
+    final:
+      method: esmfold2-standard
+      esmfold2:
+        samples: 1
+      worker_gpus: 1.0
+      mol1_constraint:
+        samples: 1
+      pool:
+        source: history_best
+        max_pass: 200
+      prediction_selection: best_ranked
+    msa:
+      mode: 'off'
+      source: colabfold
+      templates: false

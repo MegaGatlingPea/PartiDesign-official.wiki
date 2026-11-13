@@ -1,0 +1,104 @@
+{
+  "chains": [
+    {
+      "native_id": "A",
+      "source_id": "A",
+      "role": "context",
+      "modality": "protein",
+      "native_msa_depth": 1,
+      "query_only": true,
+      "tokens": 167,
+      "shared_reference": null,
+      "feature_nonquery_residues": 0,
+      "template_counts": {
+        "template_mask": 0,
+        "template_mask_cb": 0,
+        "template_mask_frame": 0
+      }
+    },
+    {
+      "native_id": "D",
+      "source_id": "D",
+      "role": "design",
+      "modality": "ligand",
+      "native_msa_depth": 1,
+      "query_only": true,
+      "tokens": 13,
+      "shared_reference": null,
+      "feature_nonquery_residues": 0,
+      "template_counts": {
+        "template_mask": 0,
+        "template_mask_cb": 0,
+        "template_mask_frame": 0
+      }
+    }
+  ],
+  "msa_feature_shape": [
+    1,
+    180
+  ],
+  "shared_paired_msa_file_used": false,
+  "template_feature_shapes": {
+    "template_mask": [
+      1,
+      180
+    ],
+    "template_mask_cb": [
+      1,
+      180
+    ],
+    "template_mask_frame": [
+      1,
+      180
+    ]
+  },
+  "msa_context": {
+    "chains": [],
+    "per_chain_policy": {
+      "A": {
+        "mode": "off",
+        "source": "colabfold",
+        "server_url": "https://api.colabfold.com",
+        "cache_dir": ".cache/af3_msa",
+        "cache_profile": null,
+        "database_dir": null,
+        "binaries_dir": null,
+        "search_workers": 2,
+        "cpu_budget": "auto",
+        "jackhmmer_n_cpu": 7,
+        "nhmmer_n_cpu": 7,
+        "timeout_seconds": 14400,
+        "database_revision": null,
+        "refresh": false,
+        "templates": false,
+        "max_template_date": "2021-09-30"
+      }
+    },
+    "resolve_msa_overlaps": false,
+    "max_templates": 0,
+    "policy": {
+      "mode": "off",
+      "templates": false
+    }
+  },
+  "private_input_compatibility": {
+    "applied": false
+  },
+  "chemistry_inventory": null,
+  "pocket_conditioning": {
+    "declared": false,
+    "applied": false
+  },
+  "adapter_revision": "shared_context_exact_templates_v1",
+  "phase": "affinity",
+  "sample": 0,
+  "source_structure": "/home/megagatlingpea/test_release/wiki-20261113/cases/kras-ligand-screen/runs/screen/kras-ligand-screen/predictions/candidate_000002/boltz2/.boltz2/complex_sample0/screen_000002/pre_affinity_screen_000002.npz",
+  "payload_path": "/home/megagatlingpea/test_release/wiki-20261113/cases/kras-ligand-screen/runs/screen/kras-ligand-screen/predictions/candidate_000002/boltz2/.boltz2/processed/payload.json",
+  "seed": 101,
+  "diffusion_samples": 5,
+  "sampling_steps": 200,
+  "recycling_steps": 5,
+  "max_parallel_samples": 1,
+  "affinity_mw_correction": false,
+  "scored_pose_definition": "native internal diffusion sample selected by descending iptm"
+}

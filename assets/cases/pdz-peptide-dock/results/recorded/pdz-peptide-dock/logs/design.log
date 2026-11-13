@@ -1,0 +1,27 @@
+2026-11-14 01:40:30,760 INFO FM execution policy: {'requested_backend': 'auto', 'requested_compile': 'auto', 'resolved_backend': 'native', 'resolved_compile': False, 'reason': "BioIR startup unavailable: ModuleNotFoundError: No module named 'cutlass'", 'fm_samples': 2}
+2026-11-14 01:40:30,760 INFO FM execution policy startup completed in 0.026s
+2026-11-14 01:40:30,760 INFO runtime validation/preflight completed in 14.835s
+2026-11-14 01:40:30,760 INFO checkpoint context constraint preflight completed in 0.112s
+2026-11-14 01:40:30,760 INFO output leaf initialization completed in 0.006s
+2026-11-14 01:40:30,762 INFO checkpoint context_constraint_mode resolved auto -> flex
+2026-11-14 01:40:30,762 INFO global seed=20261113
+2026-11-14 01:40:30,762 INFO starting 2 expanded requests for task pdz-peptide-dock
+2026-11-14 01:40:31,016 INFO checkpoint source=/home/megagatlingpea/workdir/partidesign-inference/ckpts/partidesign.ckpt branch=pep route=auto reason=all selected tasks prefer pep
+2026-11-14 01:40:31,016 INFO checkpoint model load completed in 0.254s
+2026-11-14 01:40:31,017 INFO model routing preference=pep reason=explicit peptide design, including fixed covalent auxiliary fragments; submission member=pep
+2026-11-14 01:40:31,018 INFO FM inference optimization: {'sdpa': True, 'pair_bias': True, 'pair_condition': True, 'solver': True, 'float_one_hot': True, 'requested': 'auto', 'selected': 'fast', 'compiled': False, 'device': 'cpu', 'reason': 'native optimized operations enabled by configuration'}
+2026-11-14 01:40:31,018 INFO FM optimization configuration completed in 0.001s
+2026-11-14 01:40:31,018 INFO FM compile wrapper setup completed in 0.000s
+2026-11-14 01:40:31,018 INFO checkpoint load and compile wrapper setup completed in 0.256s
+2026-11-14 01:40:31,036 INFO predict data loader and trainer initialization completed in 0.274s
+2026-11-14 01:40:32,151 INFO predict progress: 0/1 rank-local batches
+2026-11-14 01:40:32 INFO Torch RNG seed rank=0/1: 20261113
+2026-11-14 01:40:43,958 INFO predict progress: 1/1 rank-local batches
+2026-11-14 01:40:46,175 INFO first predict batch (compile warmup + sampling) 11.303s
+2026-11-14 01:40:46,187 INFO postprocess payload preparation completed in 0.012s candidates=2
+2026-11-14 01:41:01,962 INFO OpenMM postprocess execution completed in 15.774s jobs=2
+2026-11-14 01:41:04,644 INFO refined-output scoring completed in 2.682s
+2026-11-14 01:41:04,644 INFO pdz-peptide-dock/sample1.cif stage=postprocess initial_energy_kj_mol=10278.105 final_energy_kj_mol=-10389.463 rms_force_kj_mol_nm=149.37306 diagnostic_only=true
+2026-11-14 01:41:04,645 INFO pdz-peptide-dock/sample2.cif stage=postprocess initial_energy_kj_mol=10419.494 final_energy_kj_mol=-10426.891 rms_force_kj_mol_nm=150.37015 diagnostic_only=true
+2026-11-14 01:41:04,645 INFO postprocess completed succeeded=2 failed=0 total=18.469s
+2026-11-14 01:41:04,647 INFO completed succeeded=2 failed=0 scored=2 score_failed=0

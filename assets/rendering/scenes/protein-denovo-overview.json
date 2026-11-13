@@ -1,0 +1,40 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "P"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.08,
+    "direction": [
+      0.904170881688195,
+      0.26000133470422854,
+      0.3389311473724593
+    ],
+    "up": [
+      -0.19849092733716073,
+      -0.44685471586452946,
+      0.8723085547410759
+    ]
+  },
+  "requiredBonds": []
+}

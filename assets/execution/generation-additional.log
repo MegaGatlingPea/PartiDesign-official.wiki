@@ -1,0 +1,33 @@
+Seed set to 20261113
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
+Predicting: |          | 0/? [00:00<?, ?it/s]Predicting:   0%|          | 0/2 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s]Predicting DataLoader 0:  50%|█████     | 1/2 [00:17<00:17,  0.06it/s]Predicting DataLoader 0: 100%|██████████| 2/2 [00:32<00:00,  0.06it/s]Predicting DataLoader 0: 100%|██████████| 2/2 [00:32<00:00,  0.06it/s]2026-11-13 22:49:03,617	INFO worker.py:2007 -- Started a local Ray instance.
+/mnt/software/miniforge3/envs/partidesign/lib/python3.12/site-packages/ray/_private/worker.py:2046: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+
+	Command being timed: "/mnt/software/miniforge3/envs/partidesign/bin/python -m partidesign design additional-tasks.yaml --seed 20261113 --batch-size 8 --num-workers 4 --model-dir /home/megagatlingpea/workdir/partidesign-inference --out runs/design-additional"
+	User time (seconds): 119.44
+	System time (seconds): 17.36
+	Percent of CPU this job got: 145%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:34.13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4647388
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 900
+	Minor (reclaiming a frame) page faults: 4482227
+	Voluntary context switches: 107346
+	Involuntary context switches: 4110
+	Swaps: 0
+	File system inputs: 1904
+	File system outputs: 2608
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

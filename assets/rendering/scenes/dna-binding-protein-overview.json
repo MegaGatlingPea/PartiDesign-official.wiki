@@ -1,0 +1,214 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "designed-polymers",
+      "selection": [
+        {
+          "chain": "P"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.1,
+        "includeParent": false
+      }
+    },
+    {
+      "id": "context-A",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#4d78b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.18,
+        "includeParent": false
+      }
+    },
+    {
+      "id": "nucleic-atoms-A",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#4d78b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.14,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "context-B",
+      "selection": [
+        {
+          "chain": "B"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#9254b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.18,
+        "includeParent": false
+      }
+    },
+    {
+      "id": "nucleic-atoms-B",
+      "selection": [
+        {
+          "chain": "B"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#9254b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.14,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    },
+    {
+      "id": "protein-contact-residues",
+      "selection": [
+        {
+          "chain": "P",
+          "residues": [
+            17,
+            43,
+            52,
+            127,
+            102,
+            101
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.14,
+        "sizeAspectRatio": 0.65,
+        "multipleBonds": "symmetric"
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.12,
+    "direction": [
+      0.841815173665786,
+      -0.5396682620303928,
+      0.010265492834636618
+    ],
+    "up": [
+      0.07593852423656153,
+      0.13724103826770984,
+      0.987622517944976
+    ]
+  },
+  "requiredBonds": [],
+  "labels": [
+    {
+      "selection": [
+        {
+          "chain": "A",
+          "residues": [
+            1
+          ],
+          "atoms": [
+            "C4'"
+          ]
+        }
+      ],
+      "text": "DNA A1–12",
+      "color": "#24466d",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 3.3978942162337535,
+        "scaleByRadius": false,
+        "fontWeight": "bold",
+        "fontQuality": 3,
+        "borderWidth": 0.1,
+        "borderColor": 16777215,
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "offsetZ": 9.447655321710675,
+        "offsetX": 0.45,
+        "offsetY": 0.5,
+        "attachment": "bottom-right"
+      }
+    },
+    {
+      "selection": [
+        {
+          "chain": "B",
+          "residues": [
+            1
+          ],
+          "atoms": [
+            "C4'"
+          ]
+        }
+      ],
+      "text": "DNA B1–12",
+      "color": "#6c3b88",
+      "params": {
+        "textSize": 0.7,
+        "sizeFactor": 3.3978942162337535,
+        "scaleByRadius": false,
+        "fontWeight": "bold",
+        "fontQuality": 3,
+        "borderWidth": 0.1,
+        "borderColor": 16777215,
+        "background": true,
+        "backgroundColor": 16777215,
+        "backgroundOpacity": 0.95,
+        "offsetZ": 12.160403039333561,
+        "offsetX": 0.45,
+        "offsetY": 0.5,
+        "attachment": "top-left"
+      }
+    }
+  ]
+}

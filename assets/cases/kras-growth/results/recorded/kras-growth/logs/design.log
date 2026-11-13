@@ -1,0 +1,27 @@
+2026-11-14 01:14:21,888 INFO FM execution policy: {'requested_backend': 'auto', 'requested_compile': 'auto', 'resolved_backend': 'native', 'resolved_compile': False, 'reason': "BioIR startup unavailable: ModuleNotFoundError: No module named 'cutlass'", 'fm_samples': 2}
+2026-11-14 01:14:21,888 INFO FM execution policy startup completed in 0.026s
+2026-11-14 01:14:21,888 INFO runtime validation/preflight completed in 7.192s
+2026-11-14 01:14:21,889 INFO checkpoint context constraint preflight completed in 0.110s
+2026-11-14 01:14:21,889 INFO output leaf initialization completed in 0.006s
+2026-11-14 01:14:21,891 INFO checkpoint context_constraint_mode resolved auto -> flex
+2026-11-14 01:14:21,891 INFO global seed=20261113
+2026-11-14 01:14:21,891 INFO starting 2 expanded requests for task kras-growth
+2026-11-14 01:14:22,148 INFO checkpoint source=/home/megagatlingpea/workdir/partidesign-inference/ckpts/partidesign.ckpt branch=ligand route=auto reason=all selected tasks prefer ligand
+2026-11-14 01:14:22,148 INFO checkpoint model load completed in 0.257s
+2026-11-14 01:14:22,148 INFO model routing preference=ligand reason=ligand-only design roles; submission member=ligand
+2026-11-14 01:14:22,150 INFO FM inference optimization: {'sdpa': True, 'pair_bias': True, 'pair_condition': True, 'solver': True, 'float_one_hot': True, 'requested': 'auto', 'selected': 'fast', 'compiled': False, 'device': 'cpu', 'reason': 'native optimized operations enabled by configuration'}
+2026-11-14 01:14:22,150 INFO FM optimization configuration completed in 0.001s
+2026-11-14 01:14:22,150 INFO FM compile wrapper setup completed in 0.000s
+2026-11-14 01:14:22,150 INFO checkpoint load and compile wrapper setup completed in 0.259s
+2026-11-14 01:14:22,178 INFO predict data loader and trainer initialization completed in 0.287s
+2026-11-14 01:14:23,055 INFO predict progress: 0/1 rank-local batches
+2026-11-14 01:14:23 INFO Torch RNG seed rank=0/1: 20261113
+2026-11-14 01:14:35,668 INFO predict progress: 1/1 rank-local batches
+2026-11-14 01:14:37,215 INFO first predict batch (compile warmup + sampling) 11.833s
+2026-11-14 01:14:37,228 INFO postprocess payload preparation completed in 0.013s candidates=2
+2026-11-14 01:14:53,405 INFO OpenMM postprocess execution completed in 16.176s jobs=2
+2026-11-14 01:14:56,294 INFO refined-output scoring completed in 2.889s
+2026-11-14 01:14:56,295 INFO kras-growth/sample1.cif stage=postprocess initial_energy_kj_mol=8025 final_energy_kj_mol=-22497.501 rms_force_kj_mol_nm=155.90482 diagnostic_only=true
+2026-11-14 01:14:56,295 INFO kras-growth/sample2.cif stage=postprocess initial_energy_kj_mol=10930.891 final_energy_kj_mol=-22494.385 rms_force_kj_mol_nm=156.20863 diagnostic_only=true
+2026-11-14 01:14:56,295 INFO postprocess completed succeeded=2 failed=0 total=19.080s
+2026-11-14 01:14:56,297 INFO completed succeeded=2 failed=0 scored=2 score_failed=0

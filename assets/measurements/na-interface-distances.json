@@ -1,0 +1,289 @@
+{
+  "method": "Euclidean distances between protein P and nucleic-acid context heavy atoms; pair counts at the listed angstrom thresholds.",
+  "figure_representatives": {
+    "rna-binding-protein": "sample3.cif",
+    "dna-binding-protein": "sample4.cif"
+  },
+  "candidates": [
+    {
+      "case": "rna-binding-protein",
+      "filename": "sample1.cif",
+      "minimum_heavy_distance_A": 0.9247203675955231,
+      "pair_counts": {
+        "1.5": 8,
+        "2.0": 15,
+        "2.3": 26,
+        "2.5": 39,
+        "4.5": 451
+      },
+      "sourcePublicPath": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample1.cif",
+      "sourceSha256": "bdd9680cde97b0ffdef03ca360fc70fe15b52d25f459a8a6ea97c6588ea24553"
+    },
+    {
+      "case": "rna-binding-protein",
+      "filename": "sample10.cif",
+      "minimum_heavy_distance_A": 0.3739371246867579,
+      "pair_counts": {
+        "1.5": 9,
+        "2.0": 19,
+        "2.3": 26,
+        "2.5": 28,
+        "4.5": 320
+      },
+      "sourcePublicPath": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample10.cif",
+      "sourceSha256": "5c3283dfc7d1d192276c49cab01319c62973f0e71145f1610c5afd333de1956d"
+    },
+    {
+      "case": "rna-binding-protein",
+      "filename": "sample2.cif",
+      "minimum_heavy_distance_A": 1.2770187119795857,
+      "pair_counts": {
+        "1.5": 2,
+        "2.0": 5,
+        "2.3": 13,
+        "2.5": 20,
+        "4.5": 297
+      },
+      "sourcePublicPath": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample2.cif",
+      "sourceSha256": "1a7126416f06a43554e630b5f3036d6838e2f6c50fa3cc8ab42515cef7398734"
+    },
+    {
+      "case": "rna-binding-protein",
+      "filename": "sample3.cif",
+      "minimum_heavy_distance_A": 2.636644819828033,
+      "pair_counts": {
+        "1.5": 0,
+        "2.0": 0,
+        "2.3": 0,
+        "2.5": 0,
+        "4.5": 79
+      },
+      "sourcePublicPath": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample3.cif",
+      "sourceSha256": "2f519ba472819cd354d2a2043680f232c75f1b22702173d90e70c15dc2b75a4e"
+    },
+    {
+      "case": "rna-binding-protein",
+      "filename": "sample4.cif",
+      "minimum_heavy_distance_A": 1.1785338540008092,
+      "pair_counts": {
+        "1.5": 3,
+        "2.0": 8,
+        "2.3": 11,
+        "2.5": 18,
+        "4.5": 289
+      },
+      "sourcePublicPath": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample4.cif",
+      "sourceSha256": "edf2dde5aa0c99438fc5acb8f1fa864e82c7731ad145e2f0e36918e4bd46715f"
+    },
+    {
+      "case": "rna-binding-protein",
+      "filename": "sample5.cif",
+      "minimum_heavy_distance_A": 1.9340797517294883,
+      "pair_counts": {
+        "1.5": 0,
+        "2.0": 3,
+        "2.3": 9,
+        "2.5": 11,
+        "4.5": 297
+      },
+      "sourcePublicPath": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample5.cif",
+      "sourceSha256": "d521968c3f6cc067b82ff3229736e11da2e958f48291d764f0e31b1c68c1d5f9"
+    },
+    {
+      "case": "rna-binding-protein",
+      "filename": "sample6.cif",
+      "minimum_heavy_distance_A": 0.9768174150520661,
+      "pair_counts": {
+        "1.5": 4,
+        "2.0": 8,
+        "2.3": 15,
+        "2.5": 19,
+        "4.5": 244
+      },
+      "sourcePublicPath": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample6.cif",
+      "sourceSha256": "b36f9b1945f9ecaed8adc70f2e04f6465cb06657e3500d9c63780c7959c80e1f"
+    },
+    {
+      "case": "rna-binding-protein",
+      "filename": "sample7.cif",
+      "minimum_heavy_distance_A": 0.6144932612437664,
+      "pair_counts": {
+        "1.5": 5,
+        "2.0": 12,
+        "2.3": 20,
+        "2.5": 27,
+        "4.5": 332
+      },
+      "sourcePublicPath": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample7.cif",
+      "sourceSha256": "51c89a2137cef5c1b4d0630f0716b8ef3368540564da2cab061aacdce998ac89"
+    },
+    {
+      "case": "rna-binding-protein",
+      "filename": "sample8.cif",
+      "minimum_heavy_distance_A": 0.9277575740084258,
+      "pair_counts": {
+        "1.5": 2,
+        "2.0": 11,
+        "2.3": 18,
+        "2.5": 24,
+        "4.5": 292
+      },
+      "sourcePublicPath": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample8.cif",
+      "sourceSha256": "c2cbc47e6edf8874adbafe3272d1bfaee84c3a51dc2da0d70f1b8e462a70a110"
+    },
+    {
+      "case": "rna-binding-protein",
+      "filename": "sample9.cif",
+      "minimum_heavy_distance_A": 1.3243593997646559,
+      "pair_counts": {
+        "1.5": 1,
+        "2.0": 16,
+        "2.3": 21,
+        "2.5": 32,
+        "4.5": 276
+      },
+      "sourcePublicPath": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample9.cif",
+      "sourceSha256": "f52b0ae16a1c8f6368a3c256144dd3d18cc2c0095285a859afea05061dffb278"
+    },
+    {
+      "case": "dna-binding-protein",
+      "filename": "sample1.cif",
+      "minimum_heavy_distance_A": 1.0434697647589017,
+      "pair_counts": {
+        "1.5": 1,
+        "2.0": 5,
+        "2.3": 8,
+        "2.5": 11,
+        "4.5": 262
+      },
+      "sourcePublicPath": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample1.cif",
+      "sourceSha256": "8c35a8f8c7e0238d4d3802f769f5ec5a5c17bcef86a04f60d15329a8d3b2ec70"
+    },
+    {
+      "case": "dna-binding-protein",
+      "filename": "sample10.cif",
+      "minimum_heavy_distance_A": 1.1251920725329523,
+      "pair_counts": {
+        "1.5": 2,
+        "2.0": 8,
+        "2.3": 11,
+        "2.5": 16,
+        "4.5": 216
+      },
+      "sourcePublicPath": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample10.cif",
+      "sourceSha256": "6a8880cd29089ff3608a8464199c7755a03d5e2fb6273fa4737496427fb34844"
+    },
+    {
+      "case": "dna-binding-protein",
+      "filename": "sample2.cif",
+      "minimum_heavy_distance_A": 1.1071094312876215,
+      "pair_counts": {
+        "1.5": 5,
+        "2.0": 9,
+        "2.3": 16,
+        "2.5": 28,
+        "4.5": 368
+      },
+      "sourcePublicPath": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample2.cif",
+      "sourceSha256": "3bfb2c174f7665e6ce8e394fea49443d423edfc7ca4d6220114d4e48fd2ab4ca"
+    },
+    {
+      "case": "dna-binding-protein",
+      "filename": "sample3.cif",
+      "minimum_heavy_distance_A": 1.6530913457174712,
+      "pair_counts": {
+        "1.5": 0,
+        "2.0": 4,
+        "2.3": 9,
+        "2.5": 12,
+        "4.5": 117
+      },
+      "sourcePublicPath": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample3.cif",
+      "sourceSha256": "ab49d55efb2a957fc8751dd0b7fe6b0b10998f28f05f6650946ee03af53e5f66"
+    },
+    {
+      "case": "dna-binding-protein",
+      "filename": "sample4.cif",
+      "minimum_heavy_distance_A": 1.8082816708886926,
+      "pair_counts": {
+        "1.5": 0,
+        "2.0": 2,
+        "2.3": 5,
+        "2.5": 7,
+        "4.5": 191
+      },
+      "sourcePublicPath": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample4.cif",
+      "sourceSha256": "719355d7d38ebed38719be2ed7e99e47110002c56a428fa4229c69bb2d86d66b"
+    },
+    {
+      "case": "dna-binding-protein",
+      "filename": "sample5.cif",
+      "minimum_heavy_distance_A": 0.22671424626167536,
+      "pair_counts": {
+        "1.5": 10,
+        "2.0": 16,
+        "2.3": 25,
+        "2.5": 35,
+        "4.5": 320
+      },
+      "sourcePublicPath": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample5.cif",
+      "sourceSha256": "9310f96bbf1b3404d31a581e5168dfd497027e67cdb7fdfa431340e90e539823"
+    },
+    {
+      "case": "dna-binding-protein",
+      "filename": "sample6.cif",
+      "minimum_heavy_distance_A": 0.7521963394766018,
+      "pair_counts": {
+        "1.5": 5,
+        "2.0": 14,
+        "2.3": 18,
+        "2.5": 30,
+        "4.5": 278
+      },
+      "sourcePublicPath": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample6.cif",
+      "sourceSha256": "422e01e85487a62767f5eeb44eff42aaa21b075aff391653fa709cd5a59e5cdd"
+    },
+    {
+      "case": "dna-binding-protein",
+      "filename": "sample7.cif",
+      "minimum_heavy_distance_A": 0.7196330603092109,
+      "pair_counts": {
+        "1.5": 12,
+        "2.0": 21,
+        "2.3": 32,
+        "2.5": 42,
+        "4.5": 306
+      },
+      "sourcePublicPath": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample7.cif",
+      "sourceSha256": "7737f0b8f2bc963fb8d65379947b41ef0dd0a59ba5b011628620aaa11b512289"
+    },
+    {
+      "case": "dna-binding-protein",
+      "filename": "sample8.cif",
+      "minimum_heavy_distance_A": 1.4690558989071862,
+      "pair_counts": {
+        "1.5": 1,
+        "2.0": 3,
+        "2.3": 5,
+        "2.5": 7,
+        "4.5": 139
+      },
+      "sourcePublicPath": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample8.cif",
+      "sourceSha256": "ad9e3f403c950ffb2a89bb5f7964148d7bb8f50af7f8928e7577a37cb92b3cab"
+    },
+    {
+      "case": "dna-binding-protein",
+      "filename": "sample9.cif",
+      "minimum_heavy_distance_A": 0.7884789648899958,
+      "pair_counts": {
+        "1.5": 2,
+        "2.0": 18,
+        "2.3": 28,
+        "2.5": 31,
+        "4.5": 396
+      },
+      "sourcePublicPath": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample9.cif",
+      "sourceSha256": "9f729a9a3bb009695d556e75282197709978b9d120e52ee8c4baf1867e219c2f"
+    }
+  ]
+}

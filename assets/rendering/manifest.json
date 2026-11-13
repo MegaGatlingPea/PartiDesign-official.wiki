@@ -1,0 +1,1029 @@
+{
+  "schema": "molstar-native-render-replay-v1",
+  "viewCount": 71,
+  "groups": {
+    "batch": 61,
+    "source-reference": 1,
+    "multibridge": 5,
+    "lactam": 4
+  },
+  "renderer": {
+    "molstar": "5.12.0",
+    "node": "22.16.0",
+    "packages": {
+      "molstar": "5.12.0",
+      "gl": "8.1.6",
+      "canvas": "2.11.2",
+      "pngjs": "6.0.0",
+      "jpeg-js": "0.4.4"
+    },
+    "originalContainerImageId": "sha256:561130457163f9c76a29a12adfaf1706f31774d151edb3d94d6e640a9aa52587",
+    "baseImageDigest": "sha256:048ed02c5fd52e86fda6fbd2f6a76cf0d4492fd6c6fee9e2c463ed5108da0e34"
+  },
+  "bundleFiles": {
+    ".dockerignore": "a4c5f76c1fb2c802b05b603b8fc29d998314d7836c6f1cbc16908be12babeb3a",
+    "Dockerfile": "1867dcc8828f73a9047ae6558526a655b5adb053412ef2843079a6c709ca12d6",
+    "package.json": "323f1d9595ecf7376d5e71474c88506511054ff70232a05a5bd604002a6be5d5",
+    "package-lock.json": "a90baeb81d23da90581e35ca1c9c08e7cee402522d032dd973fb144bb71e5766",
+    "render.cjs": "a74bd440a26fa00cdd2de844a083aa54af12d9561f59c3de85d9df1745d6bf77",
+    "run-render.sh": "17f83798260082342e565a582f5c17bbc1c0a9f2621f4443faa73a719fad3d1e",
+    "replay.py": "c331aa15e0421b579186c43feecd7f3e15bef4a51b7c616327eaf0790eb5c262",
+    "README.md": "21d82cbde17002366e53d259c22c80dddf84e4380f345c76fe5d1342c0b60181"
+  },
+  "views": [
+    {
+      "id": "coa-pocket-detail",
+      "case": "coa-pocket",
+      "group": "batch",
+      "sourceCif": "assets/cases/coa-pocket/results/recorded/coa-pocket/sample1.cif",
+      "sourceSha256": "eb870360450816d6a7955a60370ca09b3f7fb171a3aab1d8abc12276b6abd156",
+      "scene": "scenes/coa-pocket-detail.json",
+      "sceneSha256": "02e286a6dc7cf3030e8016acca20db7b2ffd4e45e0856fafaf8856c97e4a75c2",
+      "originalRawPngSha256": "1c17126cbbd69c73ee911b481dd275342388994b6e79a102573b1d1d8848c8f4",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "coa-pocket-overview",
+      "case": "coa-pocket",
+      "group": "batch",
+      "sourceCif": "assets/cases/coa-pocket/results/recorded/coa-pocket/sample1.cif",
+      "sourceSha256": "eb870360450816d6a7955a60370ca09b3f7fb171a3aab1d8abc12276b6abd156",
+      "scene": "scenes/coa-pocket-overview.json",
+      "sceneSha256": "ecb2581f95c95ce7c4b74527728d3c4531912f3551f465a2b4c489846377cf7f",
+      "originalRawPngSha256": "8bb3e408cea0a5b7616971c92d22ad349f21772f12ce60f61e7318ed271ab251",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "dna-binding-protein-detail",
+      "case": "dna-binding-protein",
+      "group": "batch",
+      "sourceCif": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample4.cif",
+      "sourceSha256": "719355d7d38ebed38719be2ed7e99e47110002c56a428fa4229c69bb2d86d66b",
+      "scene": "scenes/dna-binding-protein-detail.json",
+      "sceneSha256": "63bcbe80a8b2e9f65c307f599d1a6431c2336f62e136ef4dced5fd35add91842",
+      "originalRawPngSha256": "fa64bdffe655a00fa11b525064cce3646df0355be4738deeb693cc679fb90015",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "dna-binding-protein-overview",
+      "case": "dna-binding-protein",
+      "group": "batch",
+      "sourceCif": "assets/cases/dna-binding-protein/results/recorded/dna-binding-protein/sample4.cif",
+      "sourceSha256": "719355d7d38ebed38719be2ed7e99e47110002c56a428fa4229c69bb2d86d66b",
+      "scene": "scenes/dna-binding-protein-overview.json",
+      "sceneSha256": "98afa992a53133b1b8c9496fbaf86b6026b0167b0d198f8e6487dd1fd4ce8add",
+      "originalRawPngSha256": "085aa87301881a9a0a7be66393ced16174db4c5ff01f7136dc9d16193f5e999d",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "dna-known-overview",
+      "case": "dna-known",
+      "group": "batch",
+      "sourceCif": "assets/cases/dna-known/results/recorded/dna-known/sample1.cif",
+      "sourceSha256": "ee884b381b2393b6fe57e691583ee07de15b796d50c0cbcc7035c03403cece25",
+      "scene": "scenes/dna-known-overview.json",
+      "sceneSha256": "f823beef7f21c7ada575f636de8700102c8f8a1b95c2333f2771660df1ba4731",
+      "originalRawPngSha256": "0a9b9f0be523ca389ea16f052f48232680626bb9e163d14b1eb0413551e98407",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "glp1r-opt-overview",
+      "case": "glp1r-opt",
+      "group": "batch",
+      "sourceCif": "assets/cases/glp1r-opt/results/recorded/glp1r-opt/sample1.cif",
+      "sourceSha256": "fa49306605ac3b702fd38a507f595781389a388a548ed65c40b4d4c544537df7",
+      "scene": "scenes/glp1r-opt-overview.json",
+      "sceneSha256": "565f9b89de63ede4fb5c364005b0cbbd696864a3426c4a115d5b319384d710f1",
+      "originalRawPngSha256": "4ab2622e01d6d03590c7c0ee6cc3660b88bc6cb4f930560cd97a7ad0002c1441",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "glp1r-vhh-overview",
+      "case": "glp1r-vhh",
+      "group": "batch",
+      "sourceCif": "assets/cases/glp1r-vhh/results/recorded/glp1r-vhh/sample1.cif",
+      "sourceSha256": "9e3260e9c451e3e6cc524fa96854c1b59db5feb48de08fb90719b0b163268549",
+      "scene": "scenes/glp1r-vhh-overview.json",
+      "sceneSha256": "3b849f9e8c043ccaddb814e173351e519503ff9e0687b1cb59e7bedcc4a4d18a",
+      "originalRawPngSha256": "17ebb184da9310672b6968a3d3eeb4bcd6f9e080b64377d49239de84bfbfe0dc",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "insr-binder-overview",
+      "case": "insr-binder",
+      "group": "batch",
+      "sourceCif": "assets/cases/insr-binder/results/recorded/insr-binder/sample1.cif",
+      "sourceSha256": "2a603d48f9c00358990018ae2f0f4a51ace2498e6baad959016adddd81e17332",
+      "scene": "scenes/insr-binder-overview.json",
+      "sceneSha256": "c3bff41dc55dfb028b161f862ac0490eb3efcf2114bc46ef32b6cd93170bd3b8",
+      "originalRawPngSha256": "2c22808ef6769ee9f7a03ed5117ae016b6b7e5f9d9c1d1366a1641b9de6344a9",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "insr-dna-overview",
+      "case": "insr-dna",
+      "group": "batch",
+      "sourceCif": "assets/cases/insr-dna/results/recorded/insr-dna/sample1.cif",
+      "sourceSha256": "38a098366cd57e6ab667e410e1b369aa7851ba5a7cac53b2e7592305ed62d915",
+      "scene": "scenes/insr-dna-overview.json",
+      "sceneSha256": "cd55745f3b75a373ed81dabf27cb526d0dfa348a01584ffef78e7aed971e5304",
+      "originalRawPngSha256": "ed201101f3c84b79cca00fce28c9d9b51dca43d13d754a661127fbc56a29ae0b",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "insr-fixed-complex-overview",
+      "case": "insr-fixed-complex",
+      "group": "batch",
+      "sourceCif": "assets/cases/insr-fixed-complex/results/recorded/insr-fixed-complex/sample2_score_rank1.cif",
+      "sourceSha256": "7fbc1bba20957429f6b18fa4a4834266d0c0580b4661e8ef1d8af15fb48f378d",
+      "scene": "scenes/insr-fixed-complex-overview.json",
+      "sceneSha256": "878abf7785440c97082102b89929f7dcf9e4c2af4a8ea57395d4aa838af26565",
+      "originalRawPngSha256": "6f51e7c2322e653271ee160f9b0f8ec685b663f1a9cc9596201246ed3e9ad4d8",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "insr-rna-overview",
+      "case": "insr-rna",
+      "group": "batch",
+      "sourceCif": "assets/cases/insr-rna/results/recorded/insr-rna/sample1.cif",
+      "sourceSha256": "cdaeb83e96bc1049f7e00c878d58c83aa88fd4294595afa97530b55f0e5dc0a4",
+      "scene": "scenes/insr-rna-overview.json",
+      "sceneSha256": "15dde5c6f75f266f4bae86b9087dfd183c0640fd00db84335977c87fb6400663",
+      "originalRawPngSha256": "159c87a179299be3e94d1e14330fd504a686264488179eabfc5695899c789cfe",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-growth-detail",
+      "case": "kras-growth",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-growth/results/recorded/kras-growth/sample1_score_rank1.cif",
+      "sourceSha256": "b18cfd67279616d66bfc476654e3b65d087b4ec4f94913b589ed931277bd8ae8",
+      "scene": "scenes/kras-growth-detail.json",
+      "sceneSha256": "270cf632cdd0055fb000f2030a66a1ac53e605500c2c4e54df8e2f48f5446394",
+      "originalRawPngSha256": "7d45f9a5729f42e5866fae55255c970c89979cc6bd59d03cf97e14d7ae9fee50",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-growth-overview",
+      "case": "kras-growth",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-growth/results/recorded/kras-growth/sample1_score_rank1.cif",
+      "sourceSha256": "b18cfd67279616d66bfc476654e3b65d087b4ec4f94913b589ed931277bd8ae8",
+      "scene": "scenes/kras-growth-overview.json",
+      "sceneSha256": "8f56f07f7d502ad99bf4bc64ead22854c1e18056489e4dc2ad8f2fbcb41c46a5",
+      "originalRawPngSha256": "30566cc4a372ae2418f1e7272ee16f2b2ae0f2696ad3db37c58fffaa43d0a12c",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-hopping-detail",
+      "case": "kras-hopping",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-hopping/results/recorded/kras-hopping/sample2_score_rank1.cif",
+      "sourceSha256": "4bd18bab48161be7039829d9d91c75a589196d28d0f843846125b6ac48513cf5",
+      "scene": "scenes/kras-hopping-detail.json",
+      "sceneSha256": "1368ed09d7eb068985f53aff97d6d75ca6b6566c98f64e68fbe65adfe624406b",
+      "originalRawPngSha256": "80393507282f32b605d75b4032cd6e4c36c84ebfc3669ada6bc14965f0379c05",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-hopping-overview",
+      "case": "kras-hopping",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-hopping/results/recorded/kras-hopping/sample2_score_rank1.cif",
+      "sourceSha256": "4bd18bab48161be7039829d9d91c75a589196d28d0f843846125b6ac48513cf5",
+      "scene": "scenes/kras-hopping-overview.json",
+      "sceneSha256": "a49c97d7846d95525a84793f86a6b846d9c906430855611052b020f3dde86640",
+      "originalRawPngSha256": "de98d1aa6c6e366de465f90ff3bee476d7a595e534d8a1936da444b59d328e20",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-hopping-reference-detail",
+      "case": "kras-hopping",
+      "group": "source-reference",
+      "sourceCif": "assets/cases/kras-hopping/inputs/hopping_reference.cif",
+      "sourceSha256": "8ea42aca1cb446ef7e8aebfda748bbd7243d3c28cc830323ac48fa343743cc53",
+      "scene": "scenes/kras-hopping-reference-detail.json",
+      "sceneSha256": "cc58822f6a3297626e5336cd708fce8d6c7b4c23190a43cce3147a4b676578e7",
+      "originalRawPngSha256": "0a6918a3ee7c3e9f9e2818276a1666d3ef7f99a35883a738cbc0a1fac6641254",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-motif-detail",
+      "case": "kras-motif",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-motif/results/recorded/kras-motif/sample1_score_rank1.cif",
+      "sourceSha256": "f44a6c607a8b4c87db4193d6aa57a48e45444a2c14a405f58a52eac226ce91f1",
+      "scene": "scenes/kras-motif-detail.json",
+      "sceneSha256": "fd039616d60e066f8421350dff9b6eace088faa7e5bb2d4a89bff722588098d1",
+      "originalRawPngSha256": "25d8b1dbc07f2bc97ce97b0e036d744cd38ab70edd8c7128e19f8663e94f481c",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-motif-overview",
+      "case": "kras-motif",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-motif/results/recorded/kras-motif/sample1_score_rank1.cif",
+      "sourceSha256": "f44a6c607a8b4c87db4193d6aa57a48e45444a2c14a405f58a52eac226ce91f1",
+      "scene": "scenes/kras-motif-overview.json",
+      "sceneSha256": "5b72e51cd53be180662ea8a5c8acaecc9e3e8ed1ab7a2ba9896f90d4ad5b7b68",
+      "originalRawPngSha256": "0ead0b53565cf07baee94f2558788c271592e515f8eace34a48a73c8bedbe72f",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-pocket-detail",
+      "case": "kras-pocket",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-pocket/results/recorded/kras-pocket/sample2_score_rank1.cif",
+      "sourceSha256": "7ebfc1cb37551722efd00bd1d1e811439582425dc696ac7d1b66b877b1c8a74b",
+      "scene": "scenes/kras-pocket-detail.json",
+      "sceneSha256": "892101c5d207e69e4cc6905f896ad38d5105e3ca6d9cb6debf02ff8293320114",
+      "originalRawPngSha256": "6c6fff45aa4d97ee5bf6a9d8e2d2acf0dd4c1b249e1c14f81531dd2deeed4d4c",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-pocket-overview",
+      "case": "kras-pocket",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-pocket/results/recorded/kras-pocket/sample2_score_rank1.cif",
+      "sourceSha256": "7ebfc1cb37551722efd00bd1d1e811439582425dc696ac7d1b66b877b1c8a74b",
+      "scene": "scenes/kras-pocket-overview.json",
+      "sceneSha256": "f514f56419c5510cea07714aaa71c162b086397e60ead35bc3ed2aa216c2ed1c",
+      "originalRawPngSha256": "014561b26552bb42cc7dcb73da841b6a9cdffb148055ad20633c052ead5daf10",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-pose-dock-detail",
+      "case": "kras-pose-dock",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-pose-dock/results/recorded/kras-pose-dock/sample2_score_rank1.cif",
+      "sourceSha256": "129e382901fb79c2ae588b93296dc60f90048d2bb96bddd82c988be5748dff47",
+      "scene": "scenes/kras-pose-dock-detail.json",
+      "sceneSha256": "e71eb4584702147e722cf13216c8e08a26a617de53faa62ae42988e3b65c7205",
+      "originalRawPngSha256": "c669b5e76e69c33bd0879d07cf466601f5696ca6d655840cb07b9bff5a6084b3",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-pose-dock-overview",
+      "case": "kras-pose-dock",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-pose-dock/results/recorded/kras-pose-dock/sample2_score_rank1.cif",
+      "sourceSha256": "129e382901fb79c2ae588b93296dc60f90048d2bb96bddd82c988be5748dff47",
+      "scene": "scenes/kras-pose-dock-overview.json",
+      "sceneSha256": "4e5719dd95b0b0a83cbd376c4402ab0dfcf60cddf54311b34f449377dab83c74",
+      "originalRawPngSha256": "bb2d0bc8a2277a5694f274d8b57f53a5a7021f58aebf4427f6360352ded43051",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-smiles-dock-detail",
+      "case": "kras-smiles-dock",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-smiles-dock/results/recorded/kras-smiles-dock/sample2_score_rank1.cif",
+      "sourceSha256": "d0026b86310edd61505a113cc395e2c4c42d915844ebefdc3fc3066b9d286db6",
+      "scene": "scenes/kras-smiles-dock-detail.json",
+      "sceneSha256": "98b64e4f592918b0873c7747d6967cba66bcb0cbf3b67c8848f730144e4aaed3",
+      "originalRawPngSha256": "e1c3fed886d789a4cb82455413dc53825ae041a9bb0719b8f8b87cf23d6fe856",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-smiles-dock-overview",
+      "case": "kras-smiles-dock",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-smiles-dock/results/recorded/kras-smiles-dock/sample2_score_rank1.cif",
+      "sourceSha256": "d0026b86310edd61505a113cc395e2c4c42d915844ebefdc3fc3066b9d286db6",
+      "scene": "scenes/kras-smiles-dock-overview.json",
+      "sceneSha256": "fa23da02ec844f9e18eb66f5715691bc5b106a40673b93a3b6fb8227c542b6c8",
+      "originalRawPngSha256": "d8ca01b35b68991c532cbbc6be585d7bf27435f6d5a78d99a3a28f11c66e6d08",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-two-sites-detail",
+      "case": "kras-two-sites",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-two-sites/results/recorded/kras-two-sites/sample2_score_rank1.cif",
+      "sourceSha256": "30823bb21590de5fd9f55804c77f73248d44c266eda4e04e75d743c04eab4745",
+      "scene": "scenes/kras-two-sites-detail.json",
+      "sceneSha256": "6e4032aec06af7671c55a389814bb197e268e706e784c0fb7fdfada07deb966d",
+      "originalRawPngSha256": "cbdeff41051bea05c69e6f970c6de1ca8be4f92bfe88c0a7a26fc5bc2f3efe34",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "kras-two-sites-overview",
+      "case": "kras-two-sites",
+      "group": "batch",
+      "sourceCif": "assets/cases/kras-two-sites/results/recorded/kras-two-sites/sample2_score_rank1.cif",
+      "sourceSha256": "30823bb21590de5fd9f55804c77f73248d44c266eda4e04e75d743c04eab4745",
+      "scene": "scenes/kras-two-sites-overview.json",
+      "sceneSha256": "83b3f6d07778ee066de66da920955639c94c85774553c5375230c047b63f6086",
+      "originalRawPngSha256": "85fb452710439779dfb92638f0cf2e3e134488e62f0f89f6559406abdb4653cf",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "lactam-bracket-raw",
+      "case": "lactam-atomization",
+      "group": "lactam",
+      "sourceCif": "assets/cases/lactam-atomization/results/raw/lactam_bracket/sample3.cif",
+      "sourceSha256": "49b28a4bde3fe62dcc789f4f8f968eb7303754eb1be9895e9c4cc02e0fcdf36c",
+      "scene": "scenes/lactam-bracket-raw.json",
+      "sceneSha256": "2ad52d9790b6cc00375de8b2fdeca312ae32d328f098a87ea863460d7bc6a8f9",
+      "originalRawPngSha256": "63c450835f867206d9dc44cd37e625cceaa6d55c22eeb11a6a4c6f9382d1a67c",
+      "dimensions": [
+        900,
+        900
+      ]
+    },
+    {
+      "id": "lactam-bracket-relaxed",
+      "case": "lactam-atomization",
+      "group": "lactam",
+      "sourceCif": "assets/cases/lactam-atomization/results/relaxed/lactam_bracket/sample3.cif",
+      "sourceSha256": "3623549e7b29d7e8ba49e1bf54f737484481e2df68ac2d0f9fc18b31f792ece6",
+      "scene": "scenes/lactam-bracket-relaxed.json",
+      "sceneSha256": "4f65a3cc03b3c8a54cd9a4d9f4d873965dd5826c211b692f3fa16ff896409534",
+      "originalRawPngSha256": "b23c4cdbac6e9f9febcc3d68024901421cc1d8af0f00af03ef8d24fb5df2ece4",
+      "dimensions": [
+        900,
+        900
+      ]
+    },
+    {
+      "id": "lactam-plain-raw",
+      "case": "lactam-atomization",
+      "group": "lactam",
+      "sourceCif": "assets/cases/lactam-atomization/results/raw/lactam_plain/sample3.cif",
+      "sourceSha256": "94e4969e49bc3539a19871349cd6d323dcb3c2ab815aa98e6cb3dc8876bae698",
+      "scene": "scenes/lactam-plain-raw.json",
+      "sceneSha256": "5b5ff8f00d88a409c5dcd72c283632d16fcba4f9714d164e907eef24b20a709d",
+      "originalRawPngSha256": "8d126749f57d29d76f2e6b75a975b7f5daa2ff84ad6f081a055f2d32184bbd2a",
+      "dimensions": [
+        900,
+        900
+      ]
+    },
+    {
+      "id": "lactam-plain-relaxed",
+      "case": "lactam-atomization",
+      "group": "lactam",
+      "sourceCif": "assets/cases/lactam-atomization/results/relaxed/lactam_plain/sample3.cif",
+      "sourceSha256": "11aadf764a758dcdcc13b30846626c50b503f152f5eb8b49aeffacb3f69899cb",
+      "scene": "scenes/lactam-plain-relaxed.json",
+      "sceneSha256": "bbc520d53ae8c3135defe94c55acc7bbe55f89d1193f3f4d0bc9c753337b2205",
+      "originalRawPngSha256": "b5a5727bde7da3d3a544fd4a45c7d8c225a2096cee0b4f18048ebfdff075fc94",
+      "dimensions": [
+        900,
+        900
+      ]
+    },
+    {
+      "id": "larp1-rna-dock-detail",
+      "case": "larp1-rna-dock",
+      "group": "batch",
+      "sourceCif": "assets/cases/larp1-rna-dock/results/recorded/larp1-rna-dock/sample1_score_rank1.cif",
+      "sourceSha256": "50d3779d576c5ecb2fa3d27f30c6f2e84b7a05c6c4a5125528e5df1120d53819",
+      "scene": "scenes/larp1-rna-dock-detail.json",
+      "sceneSha256": "c8c63a6e07d081996688f6392a8cdd82fd993bc73417cd515aefe8d059792a88",
+      "originalRawPngSha256": "0d1971618d7e504c256821f9f84000c0716ecf1c050b34beebb87bc291916001",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "larp1-rna-dock-overview",
+      "case": "larp1-rna-dock",
+      "group": "batch",
+      "sourceCif": "assets/cases/larp1-rna-dock/results/recorded/larp1-rna-dock/sample1_score_rank1.cif",
+      "sourceSha256": "50d3779d576c5ecb2fa3d27f30c6f2e84b7a05c6c4a5125528e5df1120d53819",
+      "scene": "scenes/larp1-rna-dock-overview.json",
+      "sceneSha256": "9e4d5bf408045f313b5a5404a773e271092674f7467796dc6079887340817788",
+      "originalRawPngSha256": "86d9c91bf7d3a193ec9131adc55b5f8b950e05b697c88629ee3ed637fbee714f",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-cyclic-detail",
+      "case": "mdm2-cyclic",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-cyclic/results/recorded/mdm2-cyclic/sample1_score_rank1.cif",
+      "sourceSha256": "401150db722f962ba05c00b59f076750334cdf3caed76cb0bc23ac94975da40d",
+      "scene": "scenes/mdm2-cyclic-detail.json",
+      "sceneSha256": "ec54fc757cf6cfc979c010ecb42c693ced346f957fb984d42e7ca01be8951e37",
+      "originalRawPngSha256": "3c4e274a949043cf9171ad38378b9214cf5947ad90285579eeb8c2fde2540920",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-cyclic-overview",
+      "case": "mdm2-cyclic",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-cyclic/results/recorded/mdm2-cyclic/sample1_score_rank1.cif",
+      "sourceSha256": "401150db722f962ba05c00b59f076750334cdf3caed76cb0bc23ac94975da40d",
+      "scene": "scenes/mdm2-cyclic-overview.json",
+      "sceneSha256": "1141021e3536f5d19576aab42e098f0ea264b1478af30ed2548fd77b5b5d886e",
+      "originalRawPngSha256": "075dc274c506249e0a1db9a86ad0bff2039e3cde9fa2acfff5acf090827f3f88",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-cyclotide-detail",
+      "case": "mdm2-cyclotide",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-cyclotide/results/recorded/mdm2-cyclotide/sample1_score_rank1.cif",
+      "sourceSha256": "b3c631cf330b5bd98f8279b6394bca2598b70fde2b997ec9360c9f3f4c1149c6",
+      "scene": "scenes/mdm2-cyclotide-detail.json",
+      "sceneSha256": "b4deef31a74b6e8fcfa3626a680b17d2fac2344d6931cac644659e9e8eed1d60",
+      "originalRawPngSha256": "43ed5586c6762cd6ec8a6cfa881e7cfaa66e3d014372b00d31924c0bc3fa5153",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-cyclotide-overview",
+      "case": "mdm2-cyclotide",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-cyclotide/results/recorded/mdm2-cyclotide/sample1_score_rank1.cif",
+      "sourceSha256": "b3c631cf330b5bd98f8279b6394bca2598b70fde2b997ec9360c9f3f4c1149c6",
+      "scene": "scenes/mdm2-cyclotide-overview.json",
+      "sceneSha256": "9a3d25de72481fde34d91a39d5ebe830c9246f5d0392a7ebd8349b065fd7737c",
+      "originalRawPngSha256": "eaf2d958a2a25151c11ecc65d678c4cca839ed55781ed143cb8bd0bbd58e75c3",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-disulfide-detail",
+      "case": "mdm2-disulfide",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-disulfide/results/recorded/mdm2-disulfide/sample2_score_rank1.cif",
+      "sourceSha256": "6d763bba0cb7c17a2f850bb752f291bd9613b2fc54d403e268289fda1590eaf8",
+      "scene": "scenes/mdm2-disulfide-detail.json",
+      "sceneSha256": "f398dce3015685550512008ba4eb27745858257711214723a5603789cceb5939",
+      "originalRawPngSha256": "16060ff4db0599391a1786a3adbbc4fbded45bba0f0a3dd5bd590ab44382160c",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-disulfide-overview",
+      "case": "mdm2-disulfide",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-disulfide/results/recorded/mdm2-disulfide/sample2_score_rank1.cif",
+      "sourceSha256": "6d763bba0cb7c17a2f850bb752f291bd9613b2fc54d403e268289fda1590eaf8",
+      "scene": "scenes/mdm2-disulfide-overview.json",
+      "sceneSha256": "c560e65dc05d285caf54defccd80e5cf3f51660ae4309911f22fa344924d886e",
+      "originalRawPngSha256": "685708bf391449b5a85911147eca5f802eb00d4b8b7b2aabee6fe636f157f69a",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-isopeptide-detail",
+      "case": "mdm2-isopeptide",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-isopeptide/results/recorded/mdm2-isopeptide/sample2_score_rank1.cif",
+      "sourceSha256": "5f25f612b239203060bd9efeab399c4072212da79a9a14a4aa5e4dc7480616b1",
+      "scene": "scenes/mdm2-isopeptide-detail.json",
+      "sceneSha256": "e7a1ec01c03e66949a87042bd929c72a39b6efae0990222c2c93480b68044296",
+      "originalRawPngSha256": "6f146038241be220be77eb8ffeba0ba4f09696f4b2210d4eea2fb17bb2e01adc",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-isopeptide-overview",
+      "case": "mdm2-isopeptide",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-isopeptide/results/recorded/mdm2-isopeptide/sample2_score_rank1.cif",
+      "sourceSha256": "5f25f612b239203060bd9efeab399c4072212da79a9a14a4aa5e4dc7480616b1",
+      "scene": "scenes/mdm2-isopeptide-overview.json",
+      "sceneSha256": "291f9c0820e4725b0e253f583763c4360a6638de935d867136b6071591502cc8",
+      "originalRawPngSha256": "53dfbaa42055330d96d434414ed97f58c3cffbd72c10663c5a22e8995edd2337",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-lactam-detail",
+      "case": "mdm2-lactam",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-lactam/results/recorded/mdm2-lactam/sample2_score_rank1.cif",
+      "sourceSha256": "751e9223be55620aba92aaf8395f06b5ab098e372b009f6ddf31fe4acebc2d40",
+      "scene": "scenes/mdm2-lactam-detail.json",
+      "sceneSha256": "4dfb51792abebf4a53ad7e09bba5760f268ff8d274b4cd9ba57cd4411986cdfd",
+      "originalRawPngSha256": "268cbef8ae10d034bb14c121dab0e1af2f95088e39eb6178e4e9c3fb3b52d94e",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-lactam-overview",
+      "case": "mdm2-lactam",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-lactam/results/recorded/mdm2-lactam/sample2_score_rank1.cif",
+      "sourceSha256": "751e9223be55620aba92aaf8395f06b5ab098e372b009f6ddf31fe4acebc2d40",
+      "scene": "scenes/mdm2-lactam-overview.json",
+      "sceneSha256": "740729201d74129f221463e83abfde8d1c31cc7d69d4ba2a4276c9c66d678f31",
+      "originalRawPngSha256": "82e90d8d1ff4a93fe2a0522be382ddbc5dd9284962176d0556c6ebb9547dfef7",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-linear-overview",
+      "case": "mdm2-linear",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-linear/results/recorded/mdm2-linear/sample1.cif",
+      "sourceSha256": "348cf58042c83f470dd4bf34c2a3be38adc8176619a17bbdebe5759cdfa100c1",
+      "scene": "scenes/mdm2-linear-overview.json",
+      "sceneSha256": "34267d2310ffd59857290ab3d0e052033748d3be09a898b3283a92cf59e86390",
+      "originalRawPngSha256": "0ae781adf11a2651ae259f78e029967fd1d050d368275dee822fa9a7fc9431f1",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-mk8-detail",
+      "case": "mdm2-mk8",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-mk8/results/recorded/mdm2-mk8/sample2_score_rank1.cif",
+      "sourceSha256": "aa75c462176fd4bc36a91c4c45155778f4f637269ecd4983c7e8b73252d8fe0b",
+      "scene": "scenes/mdm2-mk8-detail.json",
+      "sceneSha256": "47e8d863a3e6a4d1c899469eef97ffae791ebb63aecda8a492f4a2704628232b",
+      "originalRawPngSha256": "ff735926668090c0197e52e6d87ac7fb6675ff898be7a8db4ebea5165dffef2e",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-mk8-overview",
+      "case": "mdm2-mk8",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-mk8/results/recorded/mdm2-mk8/sample2_score_rank1.cif",
+      "sourceSha256": "aa75c462176fd4bc36a91c4c45155778f4f637269ecd4983c7e8b73252d8fe0b",
+      "scene": "scenes/mdm2-mk8-overview.json",
+      "sceneSha256": "44eb96a9815599a7c06abb807457074344f6a670398fb65b8fdc769ffb1f59bf",
+      "originalRawPngSha256": "9307961af94d2207aba163d1b5997a700ff47f49fd33fc8966c403442db4bfeb",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-whl-detail",
+      "case": "mdm2-whl",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-whl/results/recorded/mdm2-whl/sample2_score_rank1.cif",
+      "sourceSha256": "eb333c0f1bf301ea0c6a8ae743288f5f4ddd9ea16924147d86f6af2f14874710",
+      "scene": "scenes/mdm2-whl-detail.json",
+      "sceneSha256": "b8436f2f745b9a3658162f39ea96c5296e745e4b30ed54cf5dba3a29cdcb02ec",
+      "originalRawPngSha256": "9a5255cf80eb010aa02ad1979549e58f42e51882b3e6824a6ddd918ac34b27d8",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "mdm2-whl-overview",
+      "case": "mdm2-whl",
+      "group": "batch",
+      "sourceCif": "assets/cases/mdm2-whl/results/recorded/mdm2-whl/sample2_score_rank1.cif",
+      "sourceSha256": "eb333c0f1bf301ea0c6a8ae743288f5f4ddd9ea16924147d86f6af2f14874710",
+      "scene": "scenes/mdm2-whl-overview.json",
+      "sceneSha256": "b710a5c86fe88b32eafc0c0f45532119d28d5ce7bb269d7ef6102824f6634f23",
+      "originalRawPngSha256": "b6c59ab0a50cb31173ee77ab69449c9b58b1f18f1b78c2083801e47b3b09cea6",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "modified-peptide-motif-detail",
+      "case": "modified-peptide-motif",
+      "group": "batch",
+      "sourceCif": "assets/cases/modified-peptide-motif/results/recorded/modified-peptide-motif/sample2_score_rank1.cif",
+      "sourceSha256": "9e7d0e8bb51d0af0a447ec2f92fac5740a3b7742a5bcdab7e247ce585680f216",
+      "scene": "scenes/modified-peptide-motif-detail.json",
+      "sceneSha256": "c4458a1ccdd33caa4592b9bf5794092167dab6135698ee52a2c125efa6464650",
+      "originalRawPngSha256": "fc519ec21ae904f676c79964ab4141c4882cfe16c6b97e3b4eaa6150947d8801",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "modified-peptide-motif-overview",
+      "case": "modified-peptide-motif",
+      "group": "batch",
+      "sourceCif": "assets/cases/modified-peptide-motif/results/recorded/modified-peptide-motif/sample2_score_rank1.cif",
+      "sourceSha256": "9e7d0e8bb51d0af0a447ec2f92fac5740a3b7742a5bcdab7e247ce585680f216",
+      "scene": "scenes/modified-peptide-motif-overview.json",
+      "sceneSha256": "0d92ec18dbeb89d22fc08d7f523d3e68cce9f65f920183d19b9f478191426125",
+      "originalRawPngSha256": "a8157980750b55f66581d55bc4c23aa741f498fc018dac8bc467c95e0fae5aa2",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "multibridge-disulfide",
+      "case": "mdm2-multibridge",
+      "group": "multibridge",
+      "sourceCif": "assets/cases/mdm2-multibridge/results/recorded/mdm2-multibridge/sample2_score_rank1.cif",
+      "sourceSha256": "842f5e4c37bd498aa4733a472d652fe2af0fdfdcd5b8f3af723d14a6f1144486",
+      "scene": "scenes/multibridge-disulfide.json",
+      "sceneSha256": "0270b539913d6278b5904e47b3d45c23695e86606de1ccc019effc1ca85f698b",
+      "originalRawPngSha256": "f8fd6762a9e6979d79aaa4391cb220616db3af8702cd2b71df872d65aa62ad08",
+      "dimensions": [
+        800,
+        700
+      ]
+    },
+    {
+      "id": "multibridge-head-tail",
+      "case": "mdm2-multibridge",
+      "group": "multibridge",
+      "sourceCif": "assets/cases/mdm2-multibridge/results/recorded/mdm2-multibridge/sample2_score_rank1.cif",
+      "sourceSha256": "842f5e4c37bd498aa4733a472d652fe2af0fdfdcd5b8f3af723d14a6f1144486",
+      "scene": "scenes/multibridge-head-tail.json",
+      "sceneSha256": "397b6760969499567fe46cff535544a09b495c15838fe89c0acf31badcd47f06",
+      "originalRawPngSha256": "40493414b5411a93b584e5c7b1b20ffc1c5e4326ae6c9d6ab059e594bf55d72f",
+      "dimensions": [
+        800,
+        700
+      ]
+    },
+    {
+      "id": "multibridge-hydrocarbon",
+      "case": "mdm2-multibridge",
+      "group": "multibridge",
+      "sourceCif": "assets/cases/mdm2-multibridge/results/recorded/mdm2-multibridge/sample2_score_rank1.cif",
+      "sourceSha256": "842f5e4c37bd498aa4733a472d652fe2af0fdfdcd5b8f3af723d14a6f1144486",
+      "scene": "scenes/multibridge-hydrocarbon.json",
+      "sceneSha256": "5d044ab4e1e86653eded420171e207d79eb3ab48c0396f42ab9a8186a04a0fe4",
+      "originalRawPngSha256": "fd4ec380c3995bfd3543f2abb9a4f84a7359dddb2f6ad4b9c7003cf1e39a644d",
+      "dimensions": [
+        800,
+        700
+      ]
+    },
+    {
+      "id": "multibridge-overview",
+      "case": "mdm2-multibridge",
+      "group": "multibridge",
+      "sourceCif": "assets/cases/mdm2-multibridge/results/recorded/mdm2-multibridge/sample2_score_rank1.cif",
+      "sourceSha256": "842f5e4c37bd498aa4733a472d652fe2af0fdfdcd5b8f3af723d14a6f1144486",
+      "scene": "scenes/multibridge-overview.json",
+      "sceneSha256": "ebda53d27102f4d3da5a6c3b46f27da3d532c0cc8a10356955dc63f239ad34ef",
+      "originalRawPngSha256": "ee6cfeb52fd4cf840f0880c7110537904a2b45c21e089bb7a7ada7f7dde93a5b",
+      "dimensions": [
+        1100,
+        1050
+      ]
+    },
+    {
+      "id": "multibridge-whl",
+      "case": "mdm2-multibridge",
+      "group": "multibridge",
+      "sourceCif": "assets/cases/mdm2-multibridge/results/recorded/mdm2-multibridge/sample2_score_rank1.cif",
+      "sourceSha256": "842f5e4c37bd498aa4733a472d652fe2af0fdfdcd5b8f3af723d14a6f1144486",
+      "scene": "scenes/multibridge-whl.json",
+      "sceneSha256": "8453a14acfd748618b83cc8113f2f8e4739ece8e2c3f8d2f25365adb028f4571",
+      "originalRawPngSha256": "84daaf6d3077404a6e2f6a7fb591ed3e61a41730bfc54d2d2fea0322585540ef",
+      "dimensions": [
+        800,
+        700
+      ]
+    },
+    {
+      "id": "pdl1-cdr3-overview",
+      "case": "pdl1-cdr3",
+      "group": "batch",
+      "sourceCif": "assets/cases/pdl1-cdr3/results/recorded/pdl1-cdr3/sample1.cif",
+      "sourceSha256": "fa06de08056f1f001c9040079ab7b0c057e8ab2e81ce91d1668a40f9d22aa448",
+      "scene": "scenes/pdl1-cdr3-overview.json",
+      "sceneSha256": "d402874ccd0dbacca86324d42e453e2ec2bcb5e6eef8498be44bc4c7fa7e15a6",
+      "originalRawPngSha256": "cde9b8d731cfd1ec15ad74fe20d937741bacb1a26e6dd5664bfc1fc4b0fcb395",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "pdl1-framework-overview",
+      "case": "pdl1-framework",
+      "group": "batch",
+      "sourceCif": "assets/cases/pdl1-framework/results/recorded/pdl1-framework/sample1.cif",
+      "sourceSha256": "ec440674bec2fb113f617f7c2ee8fab9acf7248df54fa962bf9964911eccdddf",
+      "scene": "scenes/pdl1-framework-overview.json",
+      "sceneSha256": "5249116b1beb1e76bed88ed434896207b9fc6aff3b49a843e610948822913610",
+      "originalRawPngSha256": "0170526ee5a6a1410c34f27d593070ed4aab17358a8bbe8406c72ca695c6f9d2",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "pdl1-fv-overview",
+      "case": "pdl1-fv",
+      "group": "batch",
+      "sourceCif": "assets/cases/pdl1-fv/results/recorded/pdl1-fv/sample1.cif",
+      "sourceSha256": "78a42141aceae94adb3d9ebd6e02ee7d299ee19cedb4e31e1fd5a32942363b73",
+      "scene": "scenes/pdl1-fv-overview.json",
+      "sceneSha256": "e2460282b137552f2138b468b77145599ac0cc2d68621a2ab20001521fe249a4",
+      "originalRawPngSha256": "38d89ea8003219904d0a5a66c1ff8e82a59a6f5dc93aea750d39a7b6c25805b7",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "pdz-peptide-dock-detail",
+      "case": "pdz-peptide-dock",
+      "group": "batch",
+      "sourceCif": "assets/cases/pdz-peptide-dock/results/recorded/pdz-peptide-dock/sample2_score_rank1.cif",
+      "sourceSha256": "bd650a97f0f1a5935453425e326dffb1383263ffd4b358d5d6dc15a90d835288",
+      "scene": "scenes/pdz-peptide-dock-detail.json",
+      "sceneSha256": "be77f5fa93a838eeffd0df2191759f65b0183a656e14133f3f0162303a777773",
+      "originalRawPngSha256": "aa2611b4b33d00335355048fa392004b2b36b7679c61a6cf117c304cfecd4fbc",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "pdz-peptide-dock-overview",
+      "case": "pdz-peptide-dock",
+      "group": "batch",
+      "sourceCif": "assets/cases/pdz-peptide-dock/results/recorded/pdz-peptide-dock/sample2_score_rank1.cif",
+      "sourceSha256": "bd650a97f0f1a5935453425e326dffb1383263ffd4b358d5d6dc15a90d835288",
+      "scene": "scenes/pdz-peptide-dock-overview.json",
+      "sceneSha256": "440c03de7ab28b54fdae3a91fb77e890feb73babfad0a6aff8b53e6ec860a3e6",
+      "originalRawPngSha256": "b87059ec1789d79f2cb252925b6d31c6c8802c68f386ff145dec913ff483c6eb",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "protein-backbone-overview",
+      "case": "protein-backbone",
+      "group": "batch",
+      "sourceCif": "assets/cases/protein-backbone/results/recorded/protein-backbone/sample1.cif",
+      "sourceSha256": "838d3b2250ef5754788cc25db85d3947e51cea444c9394eb0557aec26aca1686",
+      "scene": "scenes/protein-backbone-overview.json",
+      "sceneSha256": "240d55b45dec62168067dc46fd5b9a0d55e49b7e75b119b10c9b4315c8aa0f42",
+      "originalRawPngSha256": "db61d1f6baa31b5c318c7ea41b1cdce32b749fec461748f6b7241d8cd73d9cb8",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "protein-denovo-overview",
+      "case": "protein-denovo",
+      "group": "batch",
+      "sourceCif": "assets/cases/protein-denovo/results/recorded/protein-denovo/sample1.cif",
+      "sourceSha256": "70f61e2a60996e148e822c046fdb51245491106d6c0a6596f8ab5ce084dd954e",
+      "scene": "scenes/protein-denovo-overview.json",
+      "sceneSha256": "37b77fc7b4431ce143c31e2079324c1396c50e1943484769ae3298e92e5c3c67",
+      "originalRawPngSha256": "d9e862ce01af59edd728caf47fbee052dccdcf083edd3cb45171db237ef4dd21",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "protein-motif-overview",
+      "case": "protein-motif",
+      "group": "batch",
+      "sourceCif": "assets/cases/protein-motif/results/recorded/protein-motif/sample1.cif",
+      "sourceSha256": "927baf8da191ca7b6aec8e4e19c4b39b04a9f75e0429787b5fdae13f06cba77c",
+      "scene": "scenes/protein-motif-overview.json",
+      "sceneSha256": "c83bdfdc4528a2cdd828c3f389a07c37c80f34796e5b562edd28a2bf27b7aef0",
+      "originalRawPngSha256": "24fb3053ee1842f1443887d4a83792d57097f9c914d6ad7091ff6410d32db2c8",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "rna-backbone-overview",
+      "case": "rna-backbone",
+      "group": "batch",
+      "sourceCif": "assets/cases/rna-backbone/results/recorded/rna-backbone/sample1.cif",
+      "sourceSha256": "3744b30d98889759023a7392ab4f078d5540cd1b0edd9ebb68dce24f6d784477",
+      "scene": "scenes/rna-backbone-overview.json",
+      "sceneSha256": "f5701362319b7db2c14b522625242ac8e24ab897f3a787b31cc95c07b1d55302",
+      "originalRawPngSha256": "d550600e853f3b8b380e6ba2e0eaeeb0cdb9db1f2b4b87de45704a9f3b8fa5d6",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "rna-binding-protein-detail",
+      "case": "rna-binding-protein",
+      "group": "batch",
+      "sourceCif": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample3.cif",
+      "sourceSha256": "2f519ba472819cd354d2a2043680f232c75f1b22702173d90e70c15dc2b75a4e",
+      "scene": "scenes/rna-binding-protein-detail.json",
+      "sceneSha256": "e6047e964f6e9d62a7f5a541a893eb461d76be3b040147914e356af505198c90",
+      "originalRawPngSha256": "00dfa023e5b21d11bc532fd9fae9db76d73cc61a75f61545eec508d6765c4bea",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "rna-binding-protein-overview",
+      "case": "rna-binding-protein",
+      "group": "batch",
+      "sourceCif": "assets/cases/rna-binding-protein/results/recorded/rna-binding-protein/sample3.cif",
+      "sourceSha256": "2f519ba472819cd354d2a2043680f232c75f1b22702173d90e70c15dc2b75a4e",
+      "scene": "scenes/rna-binding-protein-overview.json",
+      "sceneSha256": "aeec9484eae30dc1ee07158bdf6a6334c4f9bf1e8218bd124595cfd59e61d8f3",
+      "originalRawPngSha256": "464233c24136a747a791d118ac9ef63dec9f9a9eb5d678a57310561f90d81b95",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "rna-denovo-overview",
+      "case": "rna-denovo",
+      "group": "batch",
+      "sourceCif": "assets/cases/rna-denovo/results/recorded/rna-denovo/sample1.cif",
+      "sourceSha256": "deb3bee26a3df7074b9122bd62b7b777d18822fbb2e8a4c93bf6431a53dd4cd2",
+      "scene": "scenes/rna-denovo-overview.json",
+      "sceneSha256": "dc54a03f0161c2572dfca13ef7c150f438a97846c2bfe2a046629556c4f85857",
+      "originalRawPngSha256": "efccfc470fc15f704f6d9735470bfdee23329b8a45e1190e3b6ecdeb9b59332f",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "rna-ethyl-maltol-detail",
+      "case": "rna-ethyl-maltol",
+      "group": "batch",
+      "sourceCif": "assets/cases/rna-ethyl-maltol/results/recorded/rna-ethyl-maltol/sample1.cif",
+      "sourceSha256": "22f8a94d73acd77bb2028a3edae683cbd92cee9b730b0cfe7641ed59b6da6a2a",
+      "scene": "scenes/rna-ethyl-maltol-detail.json",
+      "sceneSha256": "b922efb7ab8199fc3e7cf5a27d5e7c2306a1145d19343ac72b7e7c644e6959d8",
+      "originalRawPngSha256": "9581e7a41b37dc99498c1d7f1f95ee0ae9974d023f527ed2b5d1f617542483c7",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "rna-ethyl-maltol-overview",
+      "case": "rna-ethyl-maltol",
+      "group": "batch",
+      "sourceCif": "assets/cases/rna-ethyl-maltol/results/recorded/rna-ethyl-maltol/sample1.cif",
+      "sourceSha256": "22f8a94d73acd77bb2028a3edae683cbd92cee9b730b0cfe7641ed59b6da6a2a",
+      "scene": "scenes/rna-ethyl-maltol-overview.json",
+      "sceneSha256": "9d4b1efc25f13b3d4c4f50ee69747b008d34d94ccd3dc996be4364b80b5069ea",
+      "originalRawPngSha256": "5193ef0d4d0887c7e892dbe516142c28fb01ef91f5a814f115d59a2133b4d91f",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "rna-motif-overview",
+      "case": "rna-motif",
+      "group": "batch",
+      "sourceCif": "assets/cases/rna-motif/results/recorded/rna-motif/sample1.cif",
+      "sourceSha256": "658f01b71205de549971d081dfb30733f7749a93ecba4b69268ce57e02792f66",
+      "scene": "scenes/rna-motif-overview.json",
+      "sceneSha256": "8e50b7f3d1b5cbfce02b3913e9434f6beacb771a4262c8d3170733a0f7027fce",
+      "originalRawPngSha256": "80b34d92662d18314fcc70fcb8ab9e90cea9418e5b8af9e1e99255180f350767",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "rna-ss-overview",
+      "case": "rna-ss",
+      "group": "batch",
+      "sourceCif": "assets/cases/rna-ss/results/recorded/rna-ss/sample1.cif",
+      "sourceSha256": "88508c7d3603cb155c186a7fea8a510f88e2d5aa517a7d7a80e14bcee9748113",
+      "scene": "scenes/rna-ss-overview.json",
+      "sceneSha256": "9bce61106b5b3c6ff0918fa7651243419d9c3e95ee6289767758dbc506070f59",
+      "originalRawPngSha256": "fdad7fa9541e2d51116393107ca780cd8395f614c137367daec595393c86f25d",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    },
+    {
+      "id": "tnfr1-scaffolds-overview",
+      "case": "tnfr1-scaffolds",
+      "group": "batch",
+      "sourceCif": "assets/cases/tnfr1-scaffolds/results/recorded/tnfr1-scaffolds/sample1.cif",
+      "sourceSha256": "566289ff2fad1bf364710c268107ec87e4d4900594d57c89aaf10c8876dd4c7c",
+      "scene": "scenes/tnfr1-scaffolds-overview.json",
+      "sceneSha256": "0a1bd6b97f2d17b3af58b76f73d77b3b484c030ab202a1c808acec2d9fe3b9ad",
+      "originalRawPngSha256": "7f6410f85ca2c9d3780fd2343b93a08f5b8b2647305bfaab1efb13463da151ed",
+      "dimensions": [
+        1400,
+        1050
+      ]
+    }
+  ]
+}

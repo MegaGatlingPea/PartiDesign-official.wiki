@@ -1,0 +1,3 @@
+id,modality,seq
+candidate_1,ligand,OCC1C(O)C(O)C(O)C2OC1C(O)C(O)C(O)C(O)C(O)C2O
+candidate_2,ligand,OC(O)(O)CC1CCCCCCC1

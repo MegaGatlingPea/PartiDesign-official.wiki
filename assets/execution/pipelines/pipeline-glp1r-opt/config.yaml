@@ -1,0 +1,45 @@
+seed: 20261113
+run_name: pipeline
+generation:
+  batch_size: 4
+tasks:
+  antibody_opt:
+    preset: antibody
+    recycle: 1
+    iteration:
+      mpnn:
+        source: protein_mpnn
+        count: 1
+        settings:
+          temperature: 0.1
+      include_gt: true
+      refold:
+        method: esmfold2-fast
+        conformers: 1
+        worker_gpus: 1.0
+      filter: {}
+      selection:
+        mode: cluster
+        per_parent: null
+        num_clusters: 200
+      relax: false
+      partial: false
+    final:
+      method: mol1-constraint
+      mol1_constraint:
+        samples: 1
+      worker_gpus: 1.0
+      pool:
+        source: history_best
+        max_pass: 200
+      prediction_selection: best_ranked
+    initial:
+      partial:
+        enabled: true
+        replicas: 1
+        include_parent: true
+        fraction: 0.625
+    msa:
+      mode: 'off'
+      source: colabfold
+      templates: false

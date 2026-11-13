@@ -1,0 +1,50 @@
+{
+  "result": "PASS",
+  "viewCount": 71,
+  "uniquePublicSourceCifs": 46,
+  "sourceSceneOriginalPngPublishedRecordChecks": 71,
+  "bundleFiles": 80,
+  "bundleBytes": 502474,
+  "manifestSha256": "47078013a87583522e241b66adeffef8dc26f7e9ee42b83cc83f7eb5d0474f9f",
+  "archive": "molstar-renderer-5.12.0.zip",
+  "archiveBytes": 123888,
+  "archiveSha256": "d83d4c67118d0c595a03f6abd3a5ab64033db8e3b31eddce92e6afbbc25fbffe",
+  "forbiddenPackagedDataFiles": 0,
+  "privatePathScan": "PASS",
+  "cpuReplay": {
+    "viewId": "pdz-peptide-dock-detail",
+    "renderInvocations": 1,
+    "containerImageId": "sha256:561130457163f9c76a29a12adfaf1706f31774d151edb3d94d6e640a9aa52587",
+    "sourceSha256": "bd650a97f0f1a5935453425e326dffb1383263ffd4b358d5d6dc15a90d835288",
+    "sceneSha256": "be77f5fa93a838eeffd0df2191759f65b0183a656e14133f3f0162303a777773",
+    "dimensions": [
+      1400,
+      1050
+    ],
+    "pngSha256": "aa2611b4b33d00335355048fa392004b2b36b7679c61a6cf117c304cfecd4fbc",
+    "pngMatchesOriginal": true,
+    "workingDirectoryDifferentFromBundle": true,
+    "outputPathContainedSpace": true,
+    "network": "none",
+    "cpus": 4,
+    "memoryBytes": 8589934592
+  },
+  "dependenciesInstalledOrRebuilt": false,
+  "publicWrites": false,
+  "cpuReplayCount": 4,
+  "additionalCpuReplayCount": 3,
+  "allFourPngHashesMatchRecordedOriginals": true,
+  "cpuReplayCoverage": [
+    "interface",
+    "four-link declared topology",
+    "reference/generated shared-camera comparison"
+  ],
+  "extendedReplayChecks": "extended-replay-checks.json",
+  "extendedReplayChecksSha256": "05d69015f201650c38888139afb56f6a90a3976833edf22aaaa2740cab0c8199",
+  "relocationProof": "relocation-proof.json",
+  "relocationProofSha256": "2aa9ec9fc008b63d413343333f624f9ac50b41ef72eb55b9f4554cce5e8f52ed",
+  "relocatedSourceCifCopies": 46,
+  "relocatedBundleFiles": 80,
+  "allReadonlyInputHashesUnchanged": true,
+  "sourceBundleAndArchiveUnchanged": true
+}

@@ -1,0 +1,810 @@
+{
+  "units": "angstrom",
+  "coordinate_precision": "float64 from original file coordinate fields",
+  "scope": "representative recorded CIFs; source files and output coordinates remain unmodified",
+  "cases": [
+    {
+      "case": "protein-motif",
+      "source_reference": "1YCR p53 motif",
+      "source": {
+        "path": "assets/cases/protein-motif/inputs/prot_monomer_motif_aa.pdb",
+        "sha256": "918b855ab5faf78ab1b0d15ec8a5834e3e6faaf2a0004d3cb709dd3e12086f1a"
+      },
+      "output": {
+        "path": "assets/cases/protein-motif/results/recorded/protein-motif/sample1.cif",
+        "sha256": "927baf8da191ca7b6aec8e4e19c4b39b04a9f75e0429787b5fdae13f06cba77c"
+      },
+      "task": {
+        "path": "assets/cases/protein-motif/task.yaml",
+        "sha256": "640c54eb1409a611b151de64c5b48d77c2e3c73e7ee41b71db33b2c0c949c77c"
+      },
+      "native_csv": {
+        "path": "assets/cases/protein-motif/results/recorded/protein-motif/result.csv",
+        "sha256": "15dcc497f8933dd0525d03c1d65b5ac68b8a2b5578d9029389197ab343792e44",
+        "filename": "sample1.cif",
+        "contig_string": "40/B41-49/21",
+        "tip_atoms": "B41:CA,C,O",
+        "postprocess_status": "disabled"
+      },
+      "task_source_contig": "10-40/B19-27/10-40",
+      "selected_residue_count": 9,
+      "selected_atom_count": 71,
+      "per_residue_mapping": [
+        {
+          "source": {
+            "chain": "B",
+            "residue": 19,
+            "component": "PHE"
+          },
+          "output": {
+            "chain": "B",
+            "residue": 41,
+            "component": "PHE"
+          },
+          "selection": "Task polymer_atom list",
+          "atom_names": [
+            "CA",
+            "C",
+            "O"
+          ],
+          "atom_count": 3,
+          "excluded_source_atom_names": [
+            "CB",
+            "CD1",
+            "CD2",
+            "CE1",
+            "CE2",
+            "CG",
+            "CZ",
+            "N"
+          ],
+          "rmsd_after_shared_fit_angstrom": 0.12419884868528565
+        },
+        {
+          "source": {
+            "chain": "B",
+            "residue": 20,
+            "component": "SER"
+          },
+          "output": {
+            "chain": "B",
+            "residue": 42,
+            "component": "SER"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "N",
+            "O",
+            "OG"
+          ],
+          "atom_count": 6,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.07164280310162954
+        },
+        {
+          "source": {
+            "chain": "B",
+            "residue": 21,
+            "component": "ASP"
+          },
+          "output": {
+            "chain": "B",
+            "residue": 43,
+            "component": "ASP"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CG",
+            "N",
+            "O",
+            "OD1",
+            "OD2"
+          ],
+          "atom_count": 8,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.045171100021360634
+        },
+        {
+          "source": {
+            "chain": "B",
+            "residue": 22,
+            "component": "LEU"
+          },
+          "output": {
+            "chain": "B",
+            "residue": 44,
+            "component": "LEU"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CD1",
+            "CD2",
+            "CG",
+            "N",
+            "O"
+          ],
+          "atom_count": 8,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.06336888927249189
+        },
+        {
+          "source": {
+            "chain": "B",
+            "residue": 23,
+            "component": "TRP"
+          },
+          "output": {
+            "chain": "B",
+            "residue": 45,
+            "component": "TRP"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CD1",
+            "CD2",
+            "CE2",
+            "CE3",
+            "CG",
+            "CH2",
+            "CZ2",
+            "CZ3",
+            "N",
+            "NE1",
+            "O"
+          ],
+          "atom_count": 14,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.059188253045500294
+        },
+        {
+          "source": {
+            "chain": "B",
+            "residue": 24,
+            "component": "LYS"
+          },
+          "output": {
+            "chain": "B",
+            "residue": 46,
+            "component": "LYS"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CD",
+            "CE",
+            "CG",
+            "N",
+            "NZ",
+            "O"
+          ],
+          "atom_count": 9,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.08331544566384116
+        },
+        {
+          "source": {
+            "chain": "B",
+            "residue": 25,
+            "component": "LEU"
+          },
+          "output": {
+            "chain": "B",
+            "residue": 47,
+            "component": "LEU"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CD1",
+            "CD2",
+            "CG",
+            "N",
+            "O"
+          ],
+          "atom_count": 8,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.06741560929911594
+        },
+        {
+          "source": {
+            "chain": "B",
+            "residue": 26,
+            "component": "LEU"
+          },
+          "output": {
+            "chain": "B",
+            "residue": 48,
+            "component": "LEU"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CD1",
+            "CD2",
+            "CG",
+            "N",
+            "O"
+          ],
+          "atom_count": 8,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.06867225864066392
+        },
+        {
+          "source": {
+            "chain": "B",
+            "residue": 27,
+            "component": "PRO"
+          },
+          "output": {
+            "chain": "B",
+            "residue": 49,
+            "component": "PRO"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CD",
+            "CG",
+            "N",
+            "O"
+          ],
+          "atom_count": 7,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.0629256970507827
+        }
+      ],
+      "rmsd_original_frame_angstrom": 0.07168606962500908,
+      "rmsd_after_kabsch_fit_angstrom": 0.06908279147869112,
+      "max_atom_deviation_after_fit_angstrom": 0.18823842415899852,
+      "fit": {
+        "method": "Kabsch SVD; equal weights; proper rotation; no scaling/reflection",
+        "direction": "source @ rotation + translation -> output (row vectors)",
+        "atom_selection": "the exact same declared, available non-H atom pairs used in both RMSDs",
+        "rotation": [
+          [
+            0.9999986917032077,
+            0.0011587611131079595,
+            0.0011286560839190516
+          ],
+          [
+            -0.001162373352780938,
+            0.9999941881000709,
+            0.0032050981682900416
+          ],
+          [
+            -0.0011249355811623779,
+            -0.0032064058948260694,
+            0.9999942267239229
+          ]
+        ],
+        "translation_angstrom": [
+          -0.03642622419890529,
+          -0.05116821116967074,
+          0.04771235664709916
+        ],
+        "rotation_determinant": 1.0000000000000002,
+        "cross_covariance_singular_values": [
+          1423.8690431671714,
+          517.4711602847053,
+          324.26179169176373
+        ]
+      }
+    },
+    {
+      "case": "rna-motif",
+      "source_reference": "1Q75 RNA motif, first model",
+      "source": {
+        "path": "assets/cases/rna-motif/inputs/rna_backbone_motif.pdb",
+        "sha256": "4255a102d66e5adaafdafd31531e5514a2b0dee037b030579cf6caffd2453e0c"
+      },
+      "output": {
+        "path": "assets/cases/rna-motif/results/recorded/rna-motif/sample1.cif",
+        "sha256": "658f01b71205de549971d081dfb30733f7749a93ecba4b69268ce57e02792f66"
+      },
+      "task": {
+        "path": "assets/cases/rna-motif/task.yaml",
+        "sha256": "9dbe08c9675b56422d2265f7d69605ff2f723f0f108f8c930939472f4441452d"
+      },
+      "native_csv": {
+        "path": "assets/cases/rna-motif/results/recorded/rna-motif/result.csv",
+        "sha256": "dcd495a65bdff297048096195c25114d85d25b32ad5071a258a122415517cbf5",
+        "filename": "sample1.cif",
+        "contig_string": "6/A7-13/6",
+        "tip_atoms": "",
+        "postprocess_status": "disabled"
+      },
+      "task_source_contig": "6/A5-11/6",
+      "selected_residue_count": 7,
+      "selected_atom_count": 148,
+      "per_residue_mapping": [
+        {
+          "source": {
+            "chain": "A",
+            "residue": 5,
+            "component": "C"
+          },
+          "output": {
+            "chain": "A",
+            "residue": 7,
+            "component": "C"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C1'",
+            "C2",
+            "C2'",
+            "C3'",
+            "C4",
+            "C4'",
+            "C5",
+            "C5'",
+            "C6",
+            "N1",
+            "N3",
+            "N4",
+            "O2",
+            "O2'",
+            "O3'",
+            "O4'",
+            "O5'",
+            "OP1",
+            "OP2",
+            "P"
+          ],
+          "atom_count": 20,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.17720282764321962
+        },
+        {
+          "source": {
+            "chain": "A",
+            "residue": 6,
+            "component": "U"
+          },
+          "output": {
+            "chain": "A",
+            "residue": 8,
+            "component": "U"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C1'",
+            "C2",
+            "C2'",
+            "C3'",
+            "C4",
+            "C4'",
+            "C5",
+            "C5'",
+            "C6",
+            "N1",
+            "N3",
+            "O2",
+            "O2'",
+            "O3'",
+            "O4",
+            "O4'",
+            "O5'",
+            "OP1",
+            "OP2",
+            "P"
+          ],
+          "atom_count": 20,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.1318484809196991
+        },
+        {
+          "source": {
+            "chain": "A",
+            "residue": 7,
+            "component": "C"
+          },
+          "output": {
+            "chain": "A",
+            "residue": 9,
+            "component": "C"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C1'",
+            "C2",
+            "C2'",
+            "C3'",
+            "C4",
+            "C4'",
+            "C5",
+            "C5'",
+            "C6",
+            "N1",
+            "N3",
+            "N4",
+            "O2",
+            "O2'",
+            "O3'",
+            "O4'",
+            "O5'",
+            "OP1",
+            "OP2",
+            "P"
+          ],
+          "atom_count": 20,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.336309272728806
+        },
+        {
+          "source": {
+            "chain": "A",
+            "residue": 8,
+            "component": "A"
+          },
+          "output": {
+            "chain": "A",
+            "residue": 10,
+            "component": "A"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C1'",
+            "C2",
+            "C2'",
+            "C3'",
+            "C4",
+            "C4'",
+            "C5",
+            "C5'",
+            "C6",
+            "C8",
+            "N1",
+            "N3",
+            "N6",
+            "N7",
+            "N9",
+            "O2'",
+            "O3'",
+            "O4'",
+            "O5'",
+            "OP1",
+            "OP2",
+            "P"
+          ],
+          "atom_count": 22,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.1350521377338179
+        },
+        {
+          "source": {
+            "chain": "A",
+            "residue": 9,
+            "component": "G"
+          },
+          "output": {
+            "chain": "A",
+            "residue": 11,
+            "component": "G"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C1'",
+            "C2",
+            "C2'",
+            "C3'",
+            "C4",
+            "C4'",
+            "C5",
+            "C5'",
+            "C6",
+            "C8",
+            "N1",
+            "N2",
+            "N3",
+            "N7",
+            "N9",
+            "O2'",
+            "O3'",
+            "O4'",
+            "O5'",
+            "O6",
+            "OP1",
+            "OP2",
+            "P"
+          ],
+          "atom_count": 23,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.36320387158463163
+        },
+        {
+          "source": {
+            "chain": "A",
+            "residue": 10,
+            "component": "U"
+          },
+          "output": {
+            "chain": "A",
+            "residue": 12,
+            "component": "U"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C1'",
+            "C2",
+            "C2'",
+            "C3'",
+            "C4",
+            "C4'",
+            "C5",
+            "C5'",
+            "C6",
+            "N1",
+            "N3",
+            "O2",
+            "O2'",
+            "O3'",
+            "O4",
+            "O4'",
+            "O5'",
+            "OP1",
+            "OP2",
+            "P"
+          ],
+          "atom_count": 20,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.34055079523883314
+        },
+        {
+          "source": {
+            "chain": "A",
+            "residue": 11,
+            "component": "G"
+          },
+          "output": {
+            "chain": "A",
+            "residue": 13,
+            "component": "G"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C1'",
+            "C2",
+            "C2'",
+            "C3'",
+            "C4",
+            "C4'",
+            "C5",
+            "C5'",
+            "C6",
+            "C8",
+            "N1",
+            "N2",
+            "N3",
+            "N7",
+            "N9",
+            "O2'",
+            "O3'",
+            "O4'",
+            "O5'",
+            "O6",
+            "OP1",
+            "OP2",
+            "P"
+          ],
+          "atom_count": 23,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.2534788418097198
+        }
+      ],
+      "rmsd_original_frame_angstrom": 0.26716020133017016,
+      "rmsd_after_kabsch_fit_angstrom": 0.2659812239156758,
+      "max_atom_deviation_after_fit_angstrom": 1.2527864070130617,
+      "fit": {
+        "method": "Kabsch SVD; equal weights; proper rotation; no scaling/reflection",
+        "direction": "source @ rotation + translation -> output (row vectors)",
+        "atom_selection": "the exact same declared, available non-H atom pairs used in both RMSDs",
+        "rotation": [
+          [
+            0.9999975881479367,
+            -0.001030450263314521,
+            -0.0019395542178839893
+          ],
+          [
+            0.0010294734118598233,
+            0.9999993427923485,
+            -0.0005045784044700389
+          ],
+          [
+            0.0019400728861437774,
+            0.0005025804680036739,
+            0.999997991763019
+          ]
+        ],
+        "translation_angstrom": [
+          0.025454354894532738,
+          0.010965022095886567,
+          0.016386909742693412
+        ],
+        "rotation_determinant": 1.0000000000000007,
+        "cross_covariance_singular_values": [
+          5234.761781734136,
+          1954.8261590754212,
+          1451.9222150586957
+        ]
+      }
+    },
+    {
+      "case": "modified-peptide-motif",
+      "source_reference": "supplied modified MK8 peptide",
+      "source": {
+        "path": "assets/cases/modified-peptide-motif/inputs/sample2_score_rank1.cif",
+        "sha256": "aa75c462176fd4bc36a91c4c45155778f4f637269ecd4983c7e8b73252d8fe0b"
+      },
+      "output": {
+        "path": "assets/cases/modified-peptide-motif/results/recorded/modified-peptide-motif/sample2_score_rank1.cif",
+        "sha256": "9e7d0e8bb51d0af0a447ec2f92fac5740a3b7742a5bcdab7e247ce585680f216"
+      },
+      "task": {
+        "path": "assets/cases/modified-peptide-motif/task.yaml",
+        "sha256": "96e6d54c04dafc6e75054d1cc9aeeb5ade778765af5600967b1f40109002b739"
+      },
+      "native_csv": {
+        "path": "assets/cases/modified-peptide-motif/results/recorded/modified-peptide-motif/result.csv",
+        "sha256": "3ef5947f0fae3baf9a7a692437a84b3e12ad4443a29888dbe165582a1f50d639",
+        "filename": "sample2_score_rank1.cif",
+        "contig_string": "3/P4/3/P8/7",
+        "tip_atoms": "",
+        "postprocess_status": "succeeded"
+      },
+      "task_source_contig": "3/P4/3/P8/7",
+      "selected_residue_count": 2,
+      "selected_atom_count": 18,
+      "per_residue_mapping": [
+        {
+          "source": {
+            "chain": "P",
+            "residue": 4,
+            "component": "MK8"
+          },
+          "output": {
+            "chain": "P",
+            "residue": 4,
+            "component": "MK8"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CB1",
+            "CD",
+            "CE",
+            "CG",
+            "N",
+            "O"
+          ],
+          "atom_count": 9,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.1969012839528383
+        },
+        {
+          "source": {
+            "chain": "P",
+            "residue": 8,
+            "component": "MK8"
+          },
+          "output": {
+            "chain": "P",
+            "residue": 8,
+            "component": "MK8"
+          },
+          "selection": "all available source non-H atoms",
+          "atom_names": [
+            "C",
+            "CA",
+            "CB",
+            "CB1",
+            "CD",
+            "CE",
+            "CG",
+            "N",
+            "O"
+          ],
+          "atom_count": 9,
+          "excluded_source_atom_names": [],
+          "rmsd_after_shared_fit_angstrom": 0.2118909416295705
+        }
+      ],
+      "rmsd_original_frame_angstrom": 0.3185391745574195,
+      "rmsd_after_kabsch_fit_angstrom": 0.20453347741499717,
+      "max_atom_deviation_after_fit_angstrom": 0.3873572363931993,
+      "fit": {
+        "method": "Kabsch SVD; equal weights; proper rotation; no scaling/reflection",
+        "direction": "source @ rotation + translation -> output (row vectors)",
+        "atom_selection": "the exact same declared, available non-H atom pairs used in both RMSDs",
+        "rotation": [
+          [
+            0.998595210938375,
+            -0.0206563157728679,
+            0.048794685260111804
+          ],
+          [
+            0.02090447202313474,
+            0.9997709832647917,
+            -0.004580837389113837
+          ],
+          [
+            -0.048688887236984196,
+            0.005594429411754234,
+            0.9987983252985465
+          ]
+        ],
+        "translation_angstrom": [
+          0.29983129897602967,
+          -0.08320252842027642,
+          -0.007471553847576029
+        ],
+        "rotation_determinant": 0.9999999999999996,
+        "cross_covariance_singular_values": [
+          140.48402031732886,
+          55.77783896238743,
+          6.833013488904516
+        ]
+      },
+      "mk8_ce_pair": {
+        "source_order": "double",
+        "output_order": "double",
+        "source_distance_angstrom": 1.3652553189356198,
+        "output_distance_angstrom": 1.359129776522095,
+        "atom_pairs": [
+          {
+            "source": "P4:CE",
+            "output": "P4:CE",
+            "source_coord_angstrom": [
+              -0.583854,
+              -20.819157,
+              1.262961
+            ],
+            "output_coord_angstrom": [
+              -0.920331,
+              -20.890192,
+              1.110827
+            ],
+            "deviation_after_shared_fit_angstrom": 0.2529161322140451
+          },
+          {
+            "source": "P8:CE",
+            "output": "P8:CE",
+            "source_coord_angstrom": [
+              0.522793,
+              -20.606274,
+              0.492289
+            ],
+            "output_coord_angstrom": [
+              0.247444,
+              -20.643002,
+              0.460879
+            ],
+            "deviation_after_shared_fit_angstrom": 0.19321512451965134
+          }
+        ]
+      }
+    }
+  ]
+}

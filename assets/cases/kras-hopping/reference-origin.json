@@ -1,0 +1,26 @@
+{
+  "source": "/home/megagatlingpea/test_release/wiki-20261113/runs/design-docking-revision/kras-hop-reference/sample1_score_rank1.cif",
+  "sha256": "8ea42aca1cb446ef7e8aebfda748bbd7243d3c28cc830323ac48fa343743cc53",
+  "known_reference_smiles": "Cc1ccc(O)cc1F",
+  "generation_task": "kras-hop-reference",
+  "generation_run": "runs/design-docking-revision",
+  "row": {
+    "filename": "sample1_score_rank1.cif",
+    "design_chains": "[{\"chain\":\"L\",\"modality\":\"ligand\",\"sequence\":\"Cc1ccc(O)cc1F\",\"residue_count\":1}]",
+    "base_sample_id": "1",
+    "design_modality": "ligand",
+    "design_chain_id": "L",
+    "token_length": "9",
+    "reward_method": "",
+    "global_rank": "",
+    "design_sequence": "Cc1ccc(O)cc1F",
+    "contig_string": "",
+    "tip_atoms": "",
+    "fixed_restypes": "[]",
+    "bond_constraints": "[]",
+    "final_partiscore": "2.0676426529664753",
+    "score_rank": "1",
+    "postprocess_status": "succeeded",
+    "error": ""
+  }
+}

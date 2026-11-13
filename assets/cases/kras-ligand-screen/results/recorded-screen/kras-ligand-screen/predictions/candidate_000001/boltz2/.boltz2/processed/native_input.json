@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "record_path": "/home/megagatlingpea/test_release/wiki-20261113/cases/kras-ligand-screen/runs/screen/kras-ligand-screen/predictions/candidate_000001/boltz2/.boltz2/processed/record.json",
+  "structure_path": "/home/megagatlingpea/test_release/wiki-20261113/cases/kras-ligand-screen/runs/screen/kras-ligand-screen/predictions/candidate_000001/boltz2/.boltz2/processed/structures/screen_000001.npz",
+  "msa_paths": {},
+  "residue_constraints_path": "/home/megagatlingpea/test_release/wiki-20261113/cases/kras-ligand-screen/runs/screen/kras-ligand-screen/predictions/candidate_000001/boltz2/.boltz2/processed/native_residue_constraints.npz",
+  "molecules_path": "/home/megagatlingpea/test_release/wiki-20261113/cases/kras-ligand-screen/runs/screen/kras-ligand-screen/predictions/candidate_000001/boltz2/.boltz2/processed/native_molecules.json"
+}

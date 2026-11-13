@@ -1,0 +1,47 @@
+output: /home/megagatlingpea/test_release/wiki-20261113/cases/insr-binder/runs/pipeline
+seed: 20261113
+tasks:
+  insr-binder:
+    start:
+      sample_num: 2
+      design_chains:
+      - Z: protein
+      design_length:
+        Z:
+        - 80
+    preset: protein
+    rounds:
+      1:
+        gt: 1
+        mpnn: 1
+        refold: esmfold2-fast
+        conformers: 1
+        filter: auto
+        selection:
+          mode: cluster
+          num_clusters: 200
+    rank_by: design_plddt
+    final:
+      method: esmfold2-standard
+      samples: 1
+      pool:
+        source: history_best
+        max_pass: 200
+      filter: auto
+      msa:
+        esmfold2-standard:
+          mode: 'off'
+          source: colabfold
+          protein_templates: false
+          rna_msa: false
+          cache_dir: .cache/af3_msa
+    motif_filter:
+    - metric: motif_rmsd_reference
+      op: <=
+      value: 1.5
+motif:
+  applies_to: coordinate motifs
+  check:
+  - 1
+  - final
+  reference: original motif

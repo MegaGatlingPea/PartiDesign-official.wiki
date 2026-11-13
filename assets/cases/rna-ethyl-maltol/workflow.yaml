@@ -1,0 +1,13 @@
+preset: nuc
+recycle: 1
+rounds:
+  1:
+    sequence:
+      mpnn:
+        count: 1
+final:
+  validation:
+    esmfold2:
+      samples: 1
+    mol1_constraint:
+      samples: 1

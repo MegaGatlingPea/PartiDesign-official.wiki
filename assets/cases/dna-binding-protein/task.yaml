@@ -1,0 +1,15 @@
+dna-binding-protein:
+  input: inputs/prot_bind_dna.pdb
+  sample_num: 2
+  design_chains:
+  - P: protein
+  design_length:
+    P:
+    - 140
+    - 143
+    - 145
+    - 147
+    - 150
+  hotspot: null
+  postprocess: false
+  score: false

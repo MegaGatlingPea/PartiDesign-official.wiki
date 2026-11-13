@@ -1,0 +1,23 @@
+2026-11-13 23:13:37,921 INFO FM execution policy: {'requested_backend': 'auto', 'requested_compile': 'auto', 'resolved_backend': 'native', 'resolved_compile': False, 'reason': "BioIR startup unavailable: ModuleNotFoundError: No module named 'cutlass'", 'fm_samples': 7}
+2026-11-13 23:13:37,921 INFO FM execution policy startup completed in 0.032s
+2026-11-13 23:13:37,922 INFO runtime validation/preflight completed in 0.708s
+2026-11-13 23:13:37,922 INFO checkpoint context constraint preflight completed in 0.138s
+2026-11-13 23:13:37,922 INFO output leaf initialization completed in 0.026s
+2026-11-13 23:13:37,924 INFO checkpoint context_constraint_mode resolved auto -> flex
+2026-11-13 23:13:37,924 INFO global seed=20261113
+2026-11-13 23:13:37,924 INFO starting 3 expanded requests for task tnfr1-scaffolds
+2026-11-13 23:13:38,456 INFO checkpoint source=/home/megagatlingpea/workdir/partidesign-inference/ckpts/partidesign.ckpt branch=antibody route=auto reason=all selected tasks prefer antibody
+2026-11-13 23:13:38,456 INFO checkpoint model load completed in 0.532s
+2026-11-13 23:13:38,456 INFO model routing preference=antibody reason=isolated antibody format; submission member=antibody
+2026-11-13 23:13:38,457 INFO FM inference optimization: {'sdpa': True, 'pair_bias': True, 'pair_condition': True, 'solver': True, 'float_one_hot': True, 'requested': 'auto', 'selected': 'fast', 'compiled': False, 'device': 'cpu', 'reason': 'native optimized operations enabled by configuration'}
+2026-11-13 23:13:38,458 INFO FM optimization configuration completed in 0.001s
+2026-11-13 23:13:38,458 INFO FM compile wrapper setup completed in 0.000s
+2026-11-13 23:13:38,458 INFO checkpoint load and compile wrapper setup completed in 0.534s
+2026-11-13 23:13:38,478 INFO predict data loader and trainer initialization completed in 0.554s
+2026-11-13 23:13:39,470 INFO predict progress: 0/2 rank-local batches
+2026-11-13 23:13:39 INFO Torch RNG seed rank=0/1: 20261113
+2026-11-13 23:14:14,463 INFO predict progress: 1/2 rank-local batches
+2026-11-13 23:14:32,826 INFO predict progress: 2/2 rank-local batches
+2026-11-13 23:14:34,443 INFO first predict batch (compile warmup + sampling) 30.942s
+2026-11-13 23:14:34,444 INFO steady predict batches n=1 median=18.270s range=[18.270, 18.270]s
+2026-11-13 23:14:34,444 INFO completed succeeded=3 failed=0

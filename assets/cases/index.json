@@ -1,0 +1,266 @@
+[
+  {
+    "id": "coa-pocket",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "dna-binding-protein",
+    "recorded_design": true,
+    "cifs": 10,
+    "entry": "design"
+  },
+  {
+    "id": "dna-known",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "glp1r-opt",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "glp1r-vhh",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "insr-binder",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "insr-dna",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "insr-fixed-complex",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "insr-rna",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "insr-sequence-screen",
+    "recorded_design": false,
+    "cifs": 0,
+    "entry": "screen"
+  },
+  {
+    "id": "kras-growth",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "kras-hopping",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "kras-ligand-screen",
+    "recorded_design": false,
+    "cifs": 0,
+    "entry": "screen"
+  },
+  {
+    "id": "kras-motif",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "kras-pocket",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "kras-pose-dock",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "kras-smiles-dock",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "kras-two-sites",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "lactam-atomization",
+    "recorded_design": false,
+    "cifs": 0,
+    "entry": "design"
+  },
+  {
+    "id": "larp1-rna-dock",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "mdm2-cyclic",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "mdm2-cyclotide",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "mdm2-disulfide",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "mdm2-isopeptide",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "mdm2-lactam",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "mdm2-linear",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "mdm2-mk8",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "mdm2-multibridge",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "mdm2-whl",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "modified-peptide-motif",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "pdl1-cdr3",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "pdl1-framework",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "pdl1-fv",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "pdz-peptide-dock",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "protein-backbone",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "protein-denovo",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "protein-motif",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "rna-backbone",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "rna-binding-protein",
+    "recorded_design": true,
+    "cifs": 10,
+    "entry": "design"
+  },
+  {
+    "id": "rna-denovo",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "rna-ethyl-maltol",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "rna-motif",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "rna-ss",
+    "recorded_design": true,
+    "cifs": 2,
+    "entry": "design"
+  },
+  {
+    "id": "tnfr1-scaffolds",
+    "recorded_design": true,
+    "cifs": 3,
+    "entry": "design"
+  }
+]

@@ -1,0 +1,125 @@
+{
+  "width": 1400,
+  "height": 1050,
+  "background": "#ffffff",
+  "layers": [
+    {
+      "id": "context",
+      "selection": [
+        {
+          "chain": "A"
+        }
+      ],
+      "representation": "cartoon",
+      "color": {
+        "mode": "uniform",
+        "value": "#b6bcc5"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 0.3
+      }
+    },
+    {
+      "id": "designed-ligands",
+      "selection": [
+        {
+          "chain": "L"
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "element",
+        "carbon": "#159b99"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "alpha": 1,
+        "sizeFactor": 0.23,
+        "sizeAspectRatio": 0.65
+      }
+    },
+    {
+      "id": "ligand-motif",
+      "selection": [
+        {
+          "chain": "L",
+          "atoms": [
+            "C9",
+            "C13",
+            "C12",
+            "C11",
+            "N5",
+            "C10"
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "uniform",
+        "value": "#dba52d"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "sizeFactor": 0.25
+      }
+    },
+    {
+      "id": "growth-exit-links",
+      "selection": [
+        {
+          "chain": "L",
+          "atoms": [
+            "C12"
+          ]
+        },
+        {
+          "chain": "L",
+          "atoms": [
+            "X1"
+          ]
+        },
+        {
+          "chain": "L",
+          "atoms": [
+            "C10"
+          ]
+        },
+        {
+          "chain": "L",
+          "atoms": [
+            "X2"
+          ]
+        }
+      ],
+      "representation": "ball-and-stick",
+      "color": {
+        "mode": "uniform",
+        "value": "#9254b2"
+      },
+      "params": {
+        "quality": "high",
+        "ignoreHydrogens": true,
+        "sizeFactor": 0.29
+      }
+    }
+  ],
+  "camera": {
+    "focus": "all",
+    "padding": 1.08,
+    "direction": [
+      0.25767294877258456,
+      0.8040961642847948,
+      0.5357555506509672
+    ],
+    "up": [
+      0.4442611286376734,
+      -0.590987977416637,
+      0.6733240379865947
+    ]
+  },
+  "requiredBonds": []
+}
