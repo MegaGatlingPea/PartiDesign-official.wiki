@@ -4,7 +4,15 @@ OpenMM relaxes coordinates using the declared molecular graph and supported forc
 
 ## Direct generation and offline recovery
 
-Set `postprocess: true` in the direct-design task. Keep `override: true` to publish successful refined coordinates at the selected output. Add `score: true` for final interface scoring.
+> [!IMPORTANT]
+> **Enable refinement in the task YAML**
+>
+> Set `postprocess: true` in the direct-design task. Keep `override: true` to publish successful refined coordinates at the selected output. Add `score: true` for final interface scoring.
+
+> [!CAUTION]
+> **Save a copy for before-and-after comparisons**
+>
+> Successful recovery replaces the selected structure and updates its row. Preserve a separate copy before relaxation when comparing coordinates. A failed sample retains the usable base structure and records its error.
 
 To relax an existing generation run, use its matching task specification:
 
@@ -16,8 +24,6 @@ partidesign relax tasks.yaml --task lactam_bracket \
 ```
 
 The required layout is `<run>/<task>/result.csv` with regular task-local CIF files named by its `filename` column. The row must retain `postprocess_status` and design/chemistry metadata. The selected task needs `postprocess: true` and `override: true`; its original fixed-SMILES declarations recover custom molecular chemistry.
-
-Successful recovery replaces the selected structure and updates its row. A failed sample retains the usable base structure and records its error. Preserve a separate copy before relaxation when comparing coordinates before and after the run.
 
 Completed samples are reused. Recalculate deliberately with:
 

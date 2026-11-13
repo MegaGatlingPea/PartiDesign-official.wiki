@@ -11,9 +11,13 @@ Use source selectors to choose retained context and interface sites, and final d
 | Context bond endpoints | Positive source residue identifiers |
 | Antibody framework and paratope selectors | Source `label_seq_id` within the selected role |
 
-CIF source selectors use `label_asym_id` and `label_seq_id`. PDB selectors use the file’s chain, residue number, and insertion code. Final design selectors that support negative positions count backward: `-1` is the last residue.
+> [!IMPORTANT]
+> **Resolve the input numbering**
+>
+> CIF source selectors use `label_asym_id` and `label_seq_id`. PDB selectors use the file’s chain, residue number, and insertion code. Final design selectors that support negative positions count backward, with `-1` selecting the last residue.
 
-Source selector examples:
+<details>
+<summary><strong>Source selector examples</strong></summary>
 
 | Selector | Selection |
 |---|---|
@@ -23,6 +27,8 @@ Source selector examples:
 | `A10A` | Residue 10 with insertion code A |
 | `[RNA1]9-16` | Range on a multi-character chain |
 | `A33/A95-97` | Union of both selections |
+
+</details>
 
 ## Retain a context region
 
@@ -45,7 +51,10 @@ For a pocket-centered crop, define a suitable starting selection before adding t
 
 The crop preserves required design source residues, hotspots, context bond endpoints, and connected chemistry. Selecting an exclusion that conflicts with these requirements produces an error. Keep the required region or revise the task’s chemistry before rerunning the check.
 
-For a new peptide docked against source chain A, select `crop: {include: [A]}` and use a new design chain such as P. Reusing an existing source design chain retains its required source residues and their covalently connected partners. The [PDZ docking example](Peptide-Docking) uses a new P chain for its fixed linear sequence.
+> [!TIP]
+> **Start a new docking chain**
+>
+> For a new peptide docked against source chain A, select `crop: {include: [A]}` and use a new design chain such as P. Reusing an existing source design chain retains its required source residues and their covalently connected partners. The fixed linear peptide uses a new P chain in the [PDZ docking example](Peptide-Docking).
 
 ## Mark the intended interface
 

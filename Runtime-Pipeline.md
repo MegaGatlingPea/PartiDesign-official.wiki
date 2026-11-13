@@ -48,7 +48,10 @@ The historical final pool removes duplicate design sequences and keeps up to 200
 | `--from-run`, `--resume`, `--keep-cache` | Existing generation, matching-run recovery and prediction-cache retention. |
 | `--plan`, `--show-config` | Preview work or inspect full configuration. |
 
-Selection caps reduce downstream survivors after their prediction work. Inspect proposal counts as well as retained counts when estimating cost.
+> [!IMPORTANT]
+> **Count proposals when estimating cost**
+>
+> Selection caps apply after prediction. Budget for all proposed evaluations, then use survivor counts to estimate the work in later stages.
 
 ## Allocate each pool separately
 
@@ -66,7 +69,10 @@ Method groups execute sequentially, with parallel resident workers inside the ac
 
 Repeat the exact task/workflow command with `--resume` to finish an interrupted run. Effective settings, including the selected task set, must match. For a new workflow starting from generation results, add `--from-run inference/GENERATION_RUN` and choose a new output name.
 
-Completed pipelines remove raw prediction/request caches by default while retaining published structures, metrics and snapshots. Add `--keep-cache` for later confidence-based recomputation or prediction reuse. Shared MSA caches are retained separately. `final/` contains evaluation records and published `success/` representatives; keep the directory together for downstream postfiltering.
+> [!TIP]
+> **Keep caches for later metric work**
+>
+> Add `--keep-cache` when you plan confidence-based metric recomputation or prediction reuse. Completed pipelines otherwise remove raw prediction/request caches while retaining published structures, metrics and snapshots. Shared MSA caches are retained separately. `final/` contains evaluation records and published `success/` representatives; keep the directory together for downstream postfiltering.
 
 Score published final CIFs separately:
 
@@ -78,21 +84,6 @@ partidesign score inference/insr_pipeline/protdbench_insulin_receptor/final/succ
 The directory must contain published CIFs. Standalone [OpenMM recovery](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/OpenMM-Relaxation) uses ordinary generation result directories with matching task/chemistry metadata. For accepted standard protein/peptide final complexes, [postfilter](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/Runtime-Postfilter) supplies the supported physical-filter stage.
 
 [Pipeline reference and workflow fields](https://github.com/MegaGatlingPea/PartiDesign-official/blob/main/docs/pipeline.md)
-
-## Fixed-identity docking
-
-When every designed identity is fixed, retain GT and set MPNN count to zero in both iteration and round 1:
-
-```yaml
-iteration:
-  sequence: {include_gt: true, mpnn: {count: 0}}
-rounds:
-  1:
-    sequence: {mpnn: {count: 0}}
-```
-
-This evaluates the fixed molecule directly and saves the sequence-proposal work. The downloadable peptide, RNA and protein docking workflows use this setting.
-
 
 ## Partition task submissions
 

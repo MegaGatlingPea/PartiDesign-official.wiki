@@ -12,7 +12,12 @@ Choose the generated molecule first, then decide which information is already kn
 | Existing full complex | Task `partial.reference` or pipeline annotation directory | [Complex optimization](Existing-Complex-Optimization) |
 | Candidate sequence/SMILES library | Screen YAML and candidate CSV | [Sequence screening](Sequence-Screening), [ligand screening](Ligand-Screening) |
 
-`design` reads a Task YAML and generates candidates directly. `pipeline` uses the same molecular task together with a workflow controlling redesign, refolding, selection and partial sampling. Application pages show both commands. Screening has its own YAML and CSV input format.
+`design` reads a Task YAML and generates candidates directly. `pipeline` uses the same molecular task together with a workflow controlling redesign, refolding, selection and partial sampling. Docking examples use `design` with PartiScore and OpenMM. Design examples also include `pipeline` commands for sequence redesign and iterative evaluation. Screening has its own YAML and CSV input format.
+
+> [!TIP]
+> **Describe the molecular task to your agent**
+>
+> We recommend the official agent skill when adapting a recipe. Supply your target file, mutable chains or atoms, fixed motifs, topology and compute budget. Ask for a complete Task YAML and the matching command. [Example requests](Agent-Skill#describe-your-design-task).
 
 ## Download the cases
 
@@ -26,15 +31,19 @@ cd assets/cases/mdm2-lactam
 bash run.sh
 ```
 
-Activate your PartiDesign environment first. Case files follow these three formats:
+Activate your PartiDesign environment first. The case bundles contain these files.
 
 | Entry | Files |
 | --- | --- |
+| Docking | `task.yaml`, `run.sh`, source `inputs/` |
 | Design and pipeline | `task.yaml`, `workflow.yaml`, `run.sh`, source `inputs/` or `seeds/` |
 | Screening | `screen.yaml`, `candidates.csv`, `run.sh` |
 | Lactam comparison | `raw-tasks.yaml`, `relax-tasks.yaml`, `run.sh`, `audit.py`, source `inputs/` |
 
-Paths in a task resolve from the invocation directory, so run from the case directory. Give each new experiment a fresh output directory.
+> [!IMPORTANT]
+> **Run from the case directory**
+>
+> Paths in a task resolve from the invocation directory. Change into the downloaded case directory before running `bash run.sh`, and give each new experiment a fresh output directory.
 
 The worked examples use small explicit budgets. Increasing initial samples, MPNN proposals, retained parents, partial replicas or final samples changes a different part of the search. [Runtime allocation](Runtime-Overview) explains these costs.
 

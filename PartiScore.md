@@ -4,7 +4,10 @@ PartiScore evaluates molecular interfaces with a mixture-density network. Higher
 
 ## Choose where scoring runs
 
-For docking tasks, enable `score: true` and `postprocess: true` in the task YAML. Direct generation can then score the retained refined complexes. Complex topology and ligand generation also benefit from postprocessing.
+> [!IMPORTANT]
+> **Score the refined docking poses**
+>
+> Enable `score: true` and `postprocess: true` in the docking Task YAML. Direct generation can then score the retained refined complexes. Complex topology and ligand generation also benefit from postprocessing.
 
 For existing structure directories:
 
@@ -42,7 +45,10 @@ The implemented aggregate is `score = mean_log_density + ln(pair_count)` over el
 | `status`, `error` | Successful, contact-free, inapplicable or failed calculation |
 | `checkpoint`, `weights` | Model and selected parameter branch |
 
-`ok` has a finite score. `no_contact` has zero contributing pairs and an empty score. `no_interface` identifies an assembly without an eligible interface. `error` carries the reported failure.
+> [!TIP]
+> **Check contacts and status alongside the score**
+>
+> `ok` has a finite score. `no_contact` has zero contributing pairs and an empty score. `no_interface` identifies an assembly without an eligible interface. `error` carries the reported failure.
 
 `weights: raw` selects stored model parameters; `ema` selects an available EMA payload. Coordinate provenance is separate: generation records `design`, `fold` or `refined` in its source fields. In the [lactam example](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/Lactam-and-Isopeptide-Design), all ten refined structures have scoring status `ok`; bracketed sample 1 has source `refined`, 40 pairs and score 1.791393 with raw weights.
 

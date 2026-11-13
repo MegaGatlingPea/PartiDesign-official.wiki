@@ -48,10 +48,19 @@ Use `--task short_protein`, or repeat `--task` to select several tasks. Omitting
 - Use spaces for indentation and one consistent indentation width.
 - Use YAML numbers and booleans: `sample_num: 2`, `score: true`.
 - Give each mapping key once. Unknown keys, duplicate keys, and invalid types produce configuration errors.
-- Preserve the field-specific meanings of omission, `null`, `[]`, and `{}`. For example, antibody `design: {}` fixes all role sequences; an omitted antibody `design` makes all CDRs mutable.
+
+> [!IMPORTANT]
+> **Empty values have field-specific meanings**
+>
+> Preserve the meanings of omission, `null`, `[]`, and `{}`. Antibody `design: {}` fixes all role sequences. An omitted antibody `design` makes all CDRs mutable.
 
 For normal tasks, an omitted or `null` `condition` supplies no conditions. An empty `design_length: {}` is invalid; omit the field while another complete molecular fact supplies the size. Boolean fields require `true` or `false`.
 
 Task YAML contains molecular fields. The CLI supplies model locations, output roots, seeds, and execution resources. Pipeline rounds, sequence proposals, and predictor settings belong in a separate workflow configuration.
+
+> [!TIP]
+> **Draft a task with the agent skill**
+>
+> Describe the target, design chains, fixed identities and topology in your design brief. Use the [PartiDesign agent skill](Agent-Skill) to help draft the task YAML.
 
 Continue with [Inputs, Design Chains and Context](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/Task-YAML-Inputs-and-Chains), or open the [complete field index](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/Task-YAML-Complete-Syntax).

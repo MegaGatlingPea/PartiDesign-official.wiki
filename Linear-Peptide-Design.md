@@ -21,7 +21,7 @@ mdm2-linear:
 
 The [input](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/cases/mdm2-linear/inputs/mdm2.pdb) contains an 83-residue MDM2 crop, chain `A`, locally numbered 1–83. The hotspot selector follows those local numbers. Peptide chain `P` is generated around this surface. The [task](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/cases/mdm2-linear/task.yaml) uses ordinary linear polymer connectivity and supplies no secondary-structure condition.
 
-Change `design_length` to compare peptide sizes. Sparse `condition.sequence` entries can retain selected interaction anchors while allowing the remaining positions to vary. For a complete known peptide sequence, use the [docking workflow](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/Peptide-Docking), with OpenMM and PartiScore enabled.
+Change `design_length` to compare peptide sizes. Sparse `condition.sequence` entries can retain selected interaction anchors while allowing the remaining positions to vary. For a complete known peptide sequence, use the [peptide docking example](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/Peptide-Docking), with OpenMM and PartiScore enabled.
 
 ## Run
 

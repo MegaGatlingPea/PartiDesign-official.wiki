@@ -29,7 +29,10 @@ condition:
       - {resid: -2, residue: C}
 ```
 
-Sparse positions use final design numbering. They require an independent length fact, such as `design_length: {P: [15]}`. Add explicit SG–SG connectivity under `condition.bond` when those cysteines form a disulfide.
+> [!IMPORTANT]
+> **Give sparse identities a length**
+>
+> Sparse positions use final design numbering. They require an independent length fact, such as `design_length: {P: [15]}`. Add explicit SG–SG connectivity under `condition.bond` when those cysteines form a disulfide.
 
 ## Name a modified component
 
@@ -44,9 +47,12 @@ This sequence contains three residues. The local CCD supplies the component’s 
 
 ## Atomize a standard residue for a side-chain link
 
-At a newly designed position, writing `[GLU]` or `[LYS]` requests the CCD component representation. When the complete component is available, each retained heavy atom becomes a model token. The exported structure still reports the amino acid as one polymer residue.
+> [!TIP]
+> **Atomize a difficult bond endpoint**
+>
+> When polymer-token bond geometry is poor, try a bracketed standard identity such as `[GLU]` or `[LYS]` at a newly designed position. With a complete CCD component, each retained heavy atom becomes a model token. The exported structure reports the amino acid as one polymer residue.
 
-Try this representation for a lactam task when polymer-token bond geometry is poor:
+This fragment applies the representation to a lactam endpoint.
 
 ```yaml
 # Inside a length-15 peptide task.
@@ -65,4 +71,7 @@ See [Modified Peptide Motif Scaffolding](https://github.com/MegaGatlingPea/Parti
 
 ## Modified residues in a pipeline
 
-Pipeline sequence preparation requires a canonical parent for each fixed modified polymer residue, including fixed-sequence runs with MPNN count 0. The resolver reads that parent from its supported mapping and CCD metadata. Keep the exact bracketed identity in the task; the parent supports sequence preparation while the modified residue and its declared bonds remain in the product. Review the realized residue identities before expanding a campaign.
+> [!NOTE]
+> **Preserve the modified identity**
+>
+> Pipeline sequence preparation requires a canonical parent for each fixed modified polymer residue. The resolver reads that parent from its supported mapping and CCD metadata. Keep the exact bracketed identity in the task. The parent supports sequence preparation while the modified residue and its declared bonds remain in the product. Review the realized residue identities before expanding a campaign.

@@ -1,6 +1,9 @@
 # Finding and reading results
 
-Start with the result table for the stage you ran. It records the current structure paths, sample identities, processing status and measured values. Scoring and refinement can change filenames, so use the latest table when opening a structure.
+> [!IMPORTANT]
+> **Open the CIF named in the latest result table**
+>
+> Start with the result table for the stage you ran. It records current structure paths, sample identities, processing status and measured values. Scoring and refinement can change filenames, so follow the latest table when opening a structure.
 
 ## Find the right report
 
@@ -22,7 +25,10 @@ Keep saved configurations and the original inputs with a run. Validation `.state
 
 `bond_constraints`, `fixed_restypes`, motif fields and the resolved task explain the authored conditions. Inspect the CIF bond graph and coordinates when checking a connection.
 
-`postprocess_status` records OpenMM processing, while `error` describes sample-level failures. Scoring adds status and source fields. Read these before sorting numerical columns.
+> [!TIP]
+> **Check processing status before ranking**
+>
+> Read `postprocess_status`, sample `error` and the scoring status/source fields before sorting numerical columns. These fields identify which structures completed the requested processing.
 
 In the [lactam case](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/Lactam-and-Isopeptide-Design), bracketed sample 1 has these actual fields after offline relaxation:
 

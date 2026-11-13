@@ -24,11 +24,19 @@ pdz-peptide-dock:
   postprocess: true
 ```
 
-`condition.sequence` fixes all six identities while the model generates their pose. P is absent from the input structure. The prepared task contains receptor A and peptide P; the original peptide B and β-alanine C are excluded. See [Selectors](Task-YAML-Selectors#retain-a-context-region) for how source bonds affect cropping.
+> [!NOTE]
+> **Dock a new linear chain**
+>
+> `condition.sequence` fixes all six identities while the model generates their pose. P is absent from the input structure. The prepared task contains receptor A and peptide P, with the original peptide B and β-alanine C excluded. Source-bond handling is described in [Selectors](Task-YAML-Selectors#retain-a-context-region).
 
-Files: [task.yaml](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/cases/pdz-peptide-dock/task.yaml), [workflow.yaml](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/cases/pdz-peptide-dock/workflow.yaml), [run.sh](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/cases/pdz-peptide-dock/run.sh), [source complex](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/cases/pdz-peptide-dock/inputs/pep_dock_prot.cif).
+Files: [task.yaml](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/cases/pdz-peptide-dock/task.yaml), [run.sh](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/cases/pdz-peptide-dock/run.sh), [source complex](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/cases/pdz-peptide-dock/inputs/pep_dock_prot.cif).
 
 ## Run
+
+> [!IMPORTANT]
+> **Use `design` for docking**
+>
+> Keep `score: true` and `postprocess: true` in the task to run PartiScore and OpenMM on the generated poses.
 
 From the cloned Wiki root, with `MODEL_DIR` set:
 
@@ -36,15 +44,11 @@ From the cloned Wiki root, with `MODEL_DIR` set:
 cd assets/cases/pdz-peptide-dock
 partidesign design task.yaml --task pdz-peptide-dock --model-dir "$MODEL_DIR" \
   --seed 20261113 --batch-size 8 --num-workers 4 --out runs/design
-partidesign pipeline task.yaml --task pdz-peptide-dock --config workflow.yaml --model-dir "$MODEL_DIR" \
-  --seed 20261113 --batch-size 8 --num-workers 4 --worker-gpus 1 --msa off --from-run runs/design --out runs/pipeline
 ```
-
-Direct generation uses PartiScore and OpenMM. The protein pipeline retains the fixed sequence, uses MPNN count 0, and requests one final sample per selected candidate. Its single round has no between-round relaxation stage.
 
 ## Inspect the pose
 
-Start with `runs/design/pdz-peptide-dock/result.csv`. Inspect the peptide's C-terminal carboxylate, P4 Thr/P5 Glu/P6 Val, and their placement in the PDZ groove. Pipeline screening counts and retained candidates are listed in `runs/pipeline/summary.csv`; follow its reported paths to any final predictions.
+Start with `runs/design/pdz-peptide-dock/result.csv`. Inspect the peptide's C-terminal carboxylate, P4 Thr/P5 Glu/P6 Val, and their placement in the PDZ groove.
 
 To dock another sequence, change `condition.sequence.P` and `design_length.P` together. For a designed covalent cycle, add explicit endpoints and leaving atoms as shown in [Lactam and Isopeptide Design](Lactam-and-Isopeptide-Design).
 
@@ -63,20 +67,3 @@ The bundled run used seed `20261113`, 400 sampling steps, PartiScore and OpenMM.
 | 2 | 2 | [sample2_score_rank1.cif](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/cases/pdz-peptide-dock/results/recorded/pdz-peptide-dock/sample2_score_rank1.cif) | [result.csv](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/cases/pdz-peptide-dock/results/recorded/pdz-peptide-dock/result.csv) |
 
 To reuse the downloaded CIFs, run the [portable preparation command](Reading-Results#reuse-a-downloaded-case) first.
-
-<!-- BEGIN NATIVE PIPELINE RESULT pdz-peptide-dock -->
-## Pipeline result: `pdz-peptide-dock`
-
-`pipeline-curated-five-release` completed. [Native run summary](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-curated-five-release/summary.csv).
-
-| Stage | Predictor | Actual model requests | Cache hits | Passing slots | Selected |
-| --- | --- | ---: | ---: | ---: | ---: |
-| [round_1](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-curated-five-release/pdz-peptide-dock/round_1/.work/state.json) | `esmfold2-fast` | 1 | 1 | 2 | 1 |
-| [final](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-curated-five-release/pdz-peptide-dock/final/.work/state.json) | `esmfold2-standard` | 1 | 0 | 1 | 1 |
-
-[round_1 CSV](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-curated-five-release/pdz-peptide-dock/round_1/result.csv) · [round_1 selection](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-curated-five-release/pdz-peptide-dock/round_1/selection.csv) · [final CSV](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-curated-five-release/pdz-peptide-dock/final/result.csv) · [final selection](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-curated-five-release/pdz-peptide-dock/final/selection.csv) · [Final prediction CIF](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-curated-five-release/pdz-peptide-dock/final/predictions/proposal000001__sample0.cif) · [Selected final CIF](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-curated-five-release/pdz-peptide-dock/final/success/final_c0000001.cif).
-
-`round_1`: Selection excluded 1 logical slot; most frequent reason `sequence_duplicate` (1 slot).
-
-[Count definitions](Reading-Results#follow-filtering-and-selection). Rejection counts include cached slots.
-<!-- END NATIVE PIPELINE RESULT pdz-peptide-dock -->

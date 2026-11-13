@@ -2,6 +2,11 @@
 
 Generate five 40-residue protein candidates against an insulin-receptor fragment. The input contains human INSR chain E from [4ZXB](https://www.rcsb.org/structure/4ZXB); hotspots E64, E88 and E96 select the target region. The generated protein is chain P.
 
+> [!TIP]
+> **Recommended first step**
+>
+> Use the official **PartiDesign MilkyFrog agent skill** to prepare your environment and adapt this task. In Codex, open the PartiDesign checkout and invoke `$partidesign-milkyfrog`. The [agent skill guide](Agent-Skill) includes copyable requests and the information to provide.
+
 ## Prepare the environment
 
 Follow [Installation and Models](Installation-and-Models), activate that environment, and work from the PartiDesign repository root. Set `MODEL_DIR` to your model directory.
@@ -14,7 +19,10 @@ partidesign check configs/examples/protein.yaml --task protein_fixture \
   --model-dir "$MODEL_DIR"
 ```
 
-The preview resolves settings. The check reports the selected input, route and resources. The first task uses `score: false` and `postprocess: false`.
+> [!NOTE]
+> **Read the preview before generation**
+>
+> The preview resolves settings. The check reports the selected input, route and resources. This first protein task uses `score: false` and `postprocess: false`. Docking examples enable both settings.
 
 ## Read the task
 
@@ -42,6 +50,11 @@ Read `inference/first_run/protein_fixture/result.csv` for CIF filenames, sequenc
 
 ## Continue with a pipeline
 
+> [!IMPORTANT]
+> **Budget for the full workflow**
+>
+> The native protein preset uses three rounds and five final ESMFold2-standard samples per candidate. Review the plan and [resource allocation](Runtime-Pipeline) before execution. The downloadable [Protein Binder Design](Protein-Binder-Design) case uses a smaller explicit budget.
+
 Download the default soluble ProteinMPNN and both refolding models, then reuse the five existing designs:
 
 ```bash
@@ -51,7 +64,5 @@ partidesign pipeline configs/examples/protein.yaml --task protein_fixture \
 partidesign pipeline configs/examples/protein.yaml --task protein_fixture \
   --preset protein --model-dir "$MODEL_DIR" --from-run inference/first_run --run-name first_pipeline
 ```
-
-The native protein preset uses three rounds and five final ESMFold2-standard samples per candidate. Review the plan and [resource allocation](Runtime-Pipeline) before execution. For a small downloadable worked case, continue with [Protein Binder Design](Protein-Binder-Design).
 
 [Choose another task](Choosing-a-Task) · [Read outputs](Reading-Results)

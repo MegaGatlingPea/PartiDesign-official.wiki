@@ -31,16 +31,19 @@ For pipeline/screen prediction, let `C` be registered Ray CPUs, `G` visible whol
 
 Screen registers affinity-visible CPUs. Pipeline registers `min(os.cpu_count(), ceil(largest stage CPU demand))`; check this against scheduler allocation. Standalone GPU validation selects workers from GPUs/jobs, then requests CPUs and applicable MSA resources. Choose a reservation whose calculated demand fits the allocation.
 
-These calculations give scheduling capacity. Measure memory and completion time on representative inputs before reducing GPU reservations.
+> [!IMPORTANT]
+> **Measure before increasing concurrency**
+>
+> These calculations give scheduling capacity. Measure memory and completion time on representative inputs before reducing GPU reservations. Keep the task and sampling budget fixed when comparing resource settings.
 
 ## Read a real plan against its outcome
 
-The [insulin-receptor case](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/Protein-Binder-Design) uses two 80-residue starting designs, one iteration round, one MPNN proposal per parent and one final prediction. From its downloaded case directory:
+The [insulin-receptor case](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/Protein-Binder-Design) uses two 80-residue starting designs, one iteration round, one MPNN proposal per parent and one final prediction. After running the case's direct `design` command, preview reuse of its two generated candidates from the same case directory.
 
 ```bash
 partidesign pipeline task.yaml --task insr-binder --config workflow.yaml \
   --model-dir "$MODEL_DIR" --seed 20261113 --batch-size 8 --num-workers 4 \
-  --worker-gpus 1 --msa off --out runs/pipeline --plan
+  --worker-gpus 1 --msa off --from-run runs/design --out runs/pipeline --plan
 ```
 
 The showcase machine reported **RTX 4080 SUPER, 32 GiB VRAM**. The saved plan gives `2 × (GT1 + MPNN1) × 1 conformer = 4` iteration predictions. Its actual summary records:
@@ -68,20 +71,9 @@ RSS is GNU time's recorded maximum resident host-memory size. The token-dependen
 
 ### Measured pipeline costs
 
-The fixed-identity batch below reused ten generated parents with `--from-run`, MPNN count 0, one iteration and one final sample per selected candidate. It ran PDZ peptide docking, LARP1 RNA docking and three KRAS ligand tasks. Final Boltz-2 evaluation enabled native affinity prediction with five samples and 200 steps.
-
-| Workload | Evaluation slots | Uncached requests | Cache hits | Wall time | Sampled peak GPU memory | Final retained |
-| --- | ---: | ---: | ---: | --- | ---: | ---: |
-| Five fixed-identity tasks | 15 | 10 | 5 | 12 min 1.89 s | 13.97 GiB | 5 |
-| 21 tasks with sequence redesign | 144 | 137 | 7 | 53 min 42.34 s | 15.64 GiB | 38 |
-
-The 21-task batch reused 50 parents. Polymer rounds added one MPNN proposal per parent; ligand rounds retained GT only. It evaluated 92 iteration slots and 52 final slots. The final retained count combines each task's configured criteria. [Tail command and timing](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-ordinary-tail-release/driver.log) · [GPU samples](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-ordinary-tail-release/driver.gpu-memory.json) · [Stage summary](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-ordinary-tail-release/summary.csv).
-
-Wall time is the complete GNU `time -v` command, including model startup and all stages. GPU memory is whole-device usage sampled once per second; the batch ran alone with one GPU per refolding worker. Counts follow the [native request/slot definitions](Reading-Results#follow-filtering-and-selection). The native summaries retain each task's criteria.
+The insulin-receptor binder run above reused two generated parents, evaluated four iteration proposals and one final candidate, and completed in 2 min 51.82 s. GNU `time -v` recorded a maximum process RSS of 1,147,308 KiB. This timing includes model startup and the full sequence-redesign and refolding command. [Command and timing log](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-insr/driver.log) · [Stage summary](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-insr/summary.csv).
 
 Candidates sharing molecular conditions can use one task with `sample_num` and length options, sharing that stage's resident prediction workers. Separate task stages reload their model pools. For independent task sets on several GPUs, assign disjoint `CUDA_VISIBLE_DEVICES` groups and output roots as shown in [Task allocation](Runtime-Overview#select-work-before-assigning-hardware).
-
-[Command and timing log](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-curated-five-release/driver.log) · [GPU samples](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-curated-five-release/driver.gpu-memory.json) · [Stage summary](https://raw.githubusercontent.com/wiki/MegaGatlingPea/PartiDesign-official/assets/execution/pipelines/pipeline-curated-five-release/summary.csv).
 
 ## Choose a generation path and memory budget
 

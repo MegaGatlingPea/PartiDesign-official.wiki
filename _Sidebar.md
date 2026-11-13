@@ -1,6 +1,7 @@
 
 - [Home](https://github.com/MegaGatlingPea/PartiDesign-official/wiki)
 - **Getting Started**
+  - [Agent Skill · Recommended](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/Agent-Skill)
   - [Overview and Choosing a Task](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/Choosing-a-Task)
   - [Installation and Model Setup](https://github.com/MegaGatlingPea/PartiDesign-official/wiki/Installation-and-Models)
   - **Task YAML Guide**

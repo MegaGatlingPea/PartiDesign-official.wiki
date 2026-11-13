@@ -26,11 +26,17 @@ condition:
       omit_atoms: [{chain: P, resid: 9, atom: OE2}]
 ```
 
-`omit_atoms` supplies the product's leaving-atom rule. The remaining carbonyl oxygen is retained. Both complete tasks enable `postprocess: true` and `score: true`.
+> [!IMPORTANT]
+> **Declare the amide product**
+>
+> `omit_atoms` supplies the product's leaving-atom rule. The remaining carbonyl oxygen is retained. Both complete tasks enable `postprocess: true` and `score: true`.
 
 ## Atomize a difficult standard-residue endpoint
 
-When polymer-level generation gives awkward bond geometry, try bracketed standard identities such as `[GLU]`, `[LYS]` or `[ASP]`. With a complete CCD component, a de novo bracketed residue is represented by atom tokens. Its chemical identity and physical residue count stay the same, while the model receives an explicit atomic representation of the endpoint.
+> [!TIP]
+> **Use bracketed CCD identities**
+>
+> When polymer-level generation gives awkward bond geometry, try bracketed standard identities such as `[GLU]`, `[LYS]` or `[ASP]`. With a complete CCD component, a de novo bracketed residue is represented by atom tokens. Its chemical identity and physical residue count stay the same, while the model receives an explicit atomic representation of the endpoint.
 
 Use this spelling in `condition.sequence`. A copied source motif supplies its existing representation and coordinates. Coarse SS labels skip carrier tokens; explicit token or pair labels must exclude them. The isopeptide recipe includes a compatible coarse alpha condition.
 
@@ -79,7 +85,10 @@ One invocation generated five samples with ordinary `E` at P9 and five with `[GL
 | `E` | 7.130 Å | 1.544 Å | 5/5 |
 | `[GLU]` | 2.602 Å | 1.487 Å | 5/5 |
 
-The audit checks all 20 raw/refined CIFs: 15 peptide residues, 14 sequential peptide bonds, the N1–CD9 single bond and GLU9 OE2 removal. Both representations retain the physical peptide length. Their token layouts and model/RNG operations differ.
+> [!NOTE]
+> **Read the geometry with its topology audit**
+>
+> The audit checks all 20 raw/refined CIFs for 15 peptide residues, 14 sequential peptide bonds, the N1–CD9 single bond and GLU9 OE2 removal. Both representations retain the physical peptide length. Their token layouts and model/RNG operations differ.
 
 In the cloned Wiki, enter `assets/cases/lactam-atomization` and run `bash run.sh`. This bundle contains the two task YAMLs, full commands, raw/refined CIFs, native logs, exit codes, per-file distances and SHA-256 hashes.
 

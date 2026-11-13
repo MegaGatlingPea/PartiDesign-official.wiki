@@ -8,11 +8,17 @@ Start with a **Task YAML**: choose the molecules to generate, retain the context
 
 | Start here | What you will find |
 | --- | --- |
+| [Agent Skill](Agent-Skill) | Recommended guided setup, task authoring and execution |
 | [Getting Started](Getting-Started) | Installation, model setup and a first design |
 | [Task YAML Guide](Task-YAML-Basics) | Every supported task field, with complete examples |
 | [Choose a Task](Choosing-a-Task) | Applications organized around your design goal |
 | [Runtime](Runtime-Overview) | CLI commands, compute allocation and efficient execution |
 | [Read Results](Reading-Results) | CIFs, score tables, validation and candidate selection |
+
+> [!TIP]
+> **Start with the official agent skill**
+>
+> We strongly recommend **PartiDesign MilkyFrog** for preparing Task YAML, choosing commands and allocating compute. Open your PartiDesign checkout in Codex and ask for `$partidesign-milkyfrog`. Give the agent your target, molecular constraints and available hardware. [Agent skill setup and example requests](Agent-Skill).
 
 ## Applications
 
@@ -26,7 +32,10 @@ Start with a **Task YAML**: choose the molecules to generate, retain the context
 | Docking | [Peptide](Peptide-Docking), [LARP1–RNA](RNA-Docking), [ligand pose](Ligand-Structure-Docking) |
 | Existing candidates | [Optimize a complex](Existing-Complex-Optimization), [screen sequences](Sequence-Screening), [screen ligands](Ligand-Screening) |
 
-Use `postprocess: true` for docking, elaborate covalent topology and ligand generation. Add `score: true` for docking. [OpenMM](OpenMM-Relaxation) and [PartiScore](PartiScore) explain the settings and output fields.
+> [!IMPORTANT]
+> **Refine geometry and score interfaces**
+>
+> Use `postprocess: true` for docking, elaborate covalent topology and ligand generation. Docking uses `partidesign design` with `score: true` for PartiScore. [OpenMM](OpenMM-Relaxation) and [PartiScore](PartiScore) explain the settings and output fields.
 
 [Source repository](https://github.com/MegaGatlingPea/PartiDesign-official) · [CLI reference](https://github.com/MegaGatlingPea/PartiDesign-official/blob/main/docs/commands.md) · [Help](Troubleshooting)
 

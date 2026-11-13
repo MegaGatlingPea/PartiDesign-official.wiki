@@ -16,11 +16,19 @@ Start with the input you have and the result you need. Keep the biological speci
 | Apply physical filters to passing protein complexes | `postfilter` | Validation/pipeline success records |
 | Assess backbone or chemical diversity | `cluster` | Validation success records or ligand screen outputs |
 
+> [!TIP]
+> **Give the agent a resource budget**
+>
+> Tell the official agent skill your GPU count, VRAM, CPU allocation and whether you want a quick first result or sustained throughput. Ask it to explain the task count, batch size and prediction-worker reservations in the proposed command. [Agent-assisted resource planning](Agent-Skill#plan-compute-and-review-results).
+
 ## Select work before assigning hardware
 
 `design`, `pipeline`, `check`, `msa` and `screen` select named tasks with repeatable `--task NAME`. Omit it to select every task in the input. Keep antibody and ordinary generation tasks in separate submissions. Existing-result commands discover tasks from their input directories and support their own selectors.
 
-For independent experiments, assign disjoint GPU sets and output roots:
+<details>
+<summary><strong>Run two independent experiments on separate GPUs</strong></summary>
+
+Assign disjoint GPU sets and output roots.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 partidesign design tasks.yaml \
@@ -31,11 +39,16 @@ CUDA_VISIBLE_DEVICES=1 partidesign design tasks.yaml \
 
 Run these in separate terminals or scheduler jobs when concurrent execution is intended. A single native generation job uses its visible GPUs as distributed ranks. Memory must fit on each assigned device. Inspect free VRAM, CPU allocation and host RAM before sharing a machine.
 
+</details>
+
 ## Match the control to the stage
 
 Generation defaults to **batch 16 and four loader workers per rank**, with `pin_memory: false`. Four ranks therefore allow four independent batches and sixteen loader processes. Larger contexts, longer designs, atomized residues and ligand atoms increase memory demand.
 
-Prediction commands use resident workers. `--worker-gpus` reserves scheduling capacity; concurrent model copies must fit VRAM together. Defaults are 0.25 GPU for AF2, 0.5 for AF3/AF3-LA, and one for ESMFold2, Mol-1 and Boltz-2, with one CPU each.
+> [!IMPORTANT]
+> **Fit resident models in VRAM**
+>
+> Prediction commands use resident workers. `--worker-gpus` reserves scheduling capacity, and concurrent model copies must fit VRAM together. Defaults are 0.25 GPU for AF2, 0.5 for AF3/AF3-LA, and one for ESMFold2, Mol-1 and Boltz-2, with one CPU each.
 
 CPU accounting depends on the command:
 

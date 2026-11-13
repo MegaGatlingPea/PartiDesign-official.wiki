@@ -14,9 +14,17 @@ bash install.sh
 source .venv/bin/activate
 ```
 
-This recorded source revision includes the Wiki patch for verified named-CCD chemistry and predictor atom mapping. [Runtime provenance](Case-Sources#recorded-execution) records its source and patch hashes.
+> [!IMPORTANT]
+> **Use the recorded source and patch together**
+>
+> The commands above select the Wiki's recorded source revision and apply its named-CCD chemistry and predictor atom-mapping patch before installation. [Runtime provenance](Case-Sources#recorded-execution) records the source and patch hashes.
 
 The default uv installation selects CUDA 12 and creates a Python `.venv` paired with a native Conda prefix. Keep these directories together. For CUDA 13 use `bash install.sh --cuda 13`. For the explicit Conda route use `bash install.sh --installer conda`, then follow its printed activation command.
+
+> [!TIP]
+> **Let the official skill guide setup**
+>
+> Open this checkout in your coding agent and load **PartiDesign MilkyFrog**. It can read the local installer and model catalog, then prepare the commands for your machine. [Load the agent skill](Agent-Skill#load-the-skill).
 
 ## Prepare your model root
 
