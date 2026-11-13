@@ -4,6 +4,11 @@
 
 Design proteins, peptides, antibodies, nucleic acids and small molecules with explicit molecular conditions.
 
+> [!TIP]
+> **Start with the official agent skill**
+>
+> We strongly recommend **PartiDesign MilkyFrog** for Task YAML, commands and compute planning. In Codex, open the PartiDesign checkout and invoke `$partidesign-milkyfrog`. [Setup and example requests](Agent-Skill).
+
 Start with a **Task YAML**: choose the molecules to generate, retain the context you need, then specify sequence, geometry and chemical connectivity. Run `partidesign design` for direct generation or `partidesign pipeline` for sequence/structure refinement and evaluation.
 
 | Start here | What you will find |
@@ -14,11 +19,6 @@ Start with a **Task YAML**: choose the molecules to generate, retain the context
 | [Choose a Task](Choosing-a-Task) | Applications organized around your design goal |
 | [Runtime](Runtime-Overview) | CLI commands, compute allocation and efficient execution |
 | [Read Results](Reading-Results) | CIFs, score tables, validation and candidate selection |
-
-> [!TIP]
-> **Start with the official agent skill**
->
-> We strongly recommend **PartiDesign MilkyFrog** for preparing Task YAML, choosing commands and allocating compute. Open your PartiDesign checkout in Codex and ask for `$partidesign-milkyfrog`. Give the agent your target, molecular constraints and available hardware. [Agent skill setup and example requests](Agent-Skill).
 
 ## Applications
 
